@@ -32,6 +32,8 @@ public final class ModBlocks {
 
     public static final DeferredBlock<OmniGeneratorBlock> OMNI_GENERATOR = BLOCKS.registerBlock("omni_generator",
             OmniGeneratorBlock::new, machineProperties());
+    public static final DeferredBlock<xiabis.modpack.toolbox.block.NuclearFuelBlock> NUCLEAR_FUEL = ModList.get().isLoaded("mekanism")
+            ? BLOCKS.registerBlock("nuclear_fuel_synthesizer", xiabis.modpack.toolbox.block.NuclearFuelBlock::new, machineProperties()) : null;
     public static final DeferredBlock<OmniFluidTankBlock> OMNI_FLUID_TANK = BLOCKS.registerBlock("omni_fluid_tank",
             OmniFluidTankBlock::new, machineProperties());
     public static final DeferredBlock<xiabis.modpack.toolbox.block.OmniGreenhouseBlock> OMNI_GREENHOUSE =

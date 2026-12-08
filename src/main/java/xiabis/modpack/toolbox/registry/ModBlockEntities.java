@@ -16,6 +16,10 @@ public final class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, XmtMod.MOD_ID);
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<xiabis.modpack.toolbox.blockentity.NuclearFuelBlockEntity>> NUCLEAR_FUEL = ModList.get().isLoaded("mekanism")
+            ? BLOCK_ENTITIES.register("nuclear_fuel_synthesizer", () -> BlockEntityType.Builder.of(
+                    xiabis.modpack.toolbox.blockentity.NuclearFuelBlockEntity::new, ModBlocks.NUCLEAR_FUEL.get()).build(null)) : null;
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompressedCondenserBlockEntity>> COMPRESSED_CONDENSER = ModList.get().isLoaded("ae2")
             ? BLOCK_ENTITIES.register("compressed_condenser", () -> BlockEntityType.Builder.of(
                     CompressedCondenserBlockEntity::new, ModBlocks.COMPRESSED_CONDENSER.get()).build(null))

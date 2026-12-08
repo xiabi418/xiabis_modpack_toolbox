@@ -64,6 +64,8 @@ public final class ModItems {
             ? ITEMS.registerSimpleBlockItem(ModBlocks.COMPRESSED_CONDENSER) : null;
 
     public static final DeferredItem<BlockItem> OMNI_GENERATOR_ITEM = ITEMS.registerSimpleBlockItem(ModBlocks.OMNI_GENERATOR);
+    public static final DeferredItem<BlockItem> NUCLEAR_FUEL_ITEM = ModList.get().isLoaded("mekanism")
+            ? ITEMS.registerSimpleBlockItem(ModBlocks.NUCLEAR_FUEL, new Item.Properties().stacksTo(1)) : null;
 
     public static final DeferredItem<BlockItem> OMNI_FLUID_TANK_ITEM = ITEMS.registerItem("omni_fluid_tank",
             properties -> new OmniFluidTankBlockItem(ModBlocks.OMNI_FLUID_TANK.get(), properties), new Item.Properties());
@@ -146,6 +148,7 @@ public final class ModItems {
                         output.accept(MAGIC_POISON_BOTTLE.get());
                         output.accept(ADVANCED_TOTEM_OF_UNDYING.get());
                         output.accept(OMNI_GENERATOR_ITEM.get());
+                        if (NUCLEAR_FUEL_ITEM != null) output.accept(NUCLEAR_FUEL_ITEM.get());
                         output.accept(OMNI_FLUID_TANK_ITEM.get());
                         output.accept(ENERGY_CARD.get());
                         output.accept(SPEED_CARD.get());

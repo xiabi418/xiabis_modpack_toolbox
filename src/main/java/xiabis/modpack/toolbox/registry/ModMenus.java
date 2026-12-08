@@ -15,6 +15,9 @@ public final class ModMenus {
     public static final DeferredRegister<MenuType<?>> MENUS =
             DeferredRegister.create(Registries.MENU, XmtMod.MOD_ID);
 
+    public static final DeferredHolder<MenuType<?>, MenuType<xiabis.modpack.toolbox.menu.NuclearFuelMenu>> NUCLEAR_FUEL = ModList.get().isLoaded("mekanism")
+            ? MENUS.register("nuclear_fuel_synthesizer", () -> IMenuTypeExtension.create(xiabis.modpack.toolbox.menu.NuclearFuelMenu::new)) : null;
+
     public static final DeferredHolder<MenuType<?>, MenuType<FloorBuilderMenu>> FLOOR_BUILDER =
             MENUS.register("floor_builder", () -> IMenuTypeExtension.create(
                     (id, inventory, buffer) -> new FloorBuilderMenu(id, inventory, buffer.readBlockPos())));

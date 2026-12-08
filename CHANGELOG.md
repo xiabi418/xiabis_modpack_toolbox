@@ -2,6 +2,13 @@
 
 All notable changes to xiabi's modpack toolbox are recorded here.
 
+## 2.10.0
+
+- Add the optional Mekanism Nuclear Fuel Synthesizer for fissile fuel and the three Mekanism Extras fuels, with raw-material and auxiliary-chemical feeds.
+- Benchmark whole-batch consumption and energy against full speed/energy upgrades, apply installed chemical upgrades and require ionic membranes for rich fuels. Account for osmium recycling and discard excess intermediates within each batch.
+- Add adjustable nuclear fuel production from 1 to 10000 mB/t, defaulting to 1000 mB/t, with multiple whole batches per tick, retained fractional work, an actual output counter and persistent speed settings.
+- Add bulk input stores, chemical/liquid output selection, configurable faces, active transfers, container interaction, persistent inventory/progress, data-pack recipes and JEI cost examples.
+
 ## 2.9.0
 
 - Add `config/xmt_config/*.toml`. Weapon, tool, magic poison bottle, generator, greenhouse, advanced totem, omni fluid tank and infinity fluid cell values can be rebalanced without editing code.

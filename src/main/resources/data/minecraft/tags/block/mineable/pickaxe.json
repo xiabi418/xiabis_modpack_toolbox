@@ -36,6 +36,10 @@
     "xiabis_modpack_toolbox:glowing_brown_polished_concrete",
     "xiabis_modpack_toolbox:glowing_green_polished_concrete",
     "xiabis_modpack_toolbox:glowing_red_polished_concrete",
-    "xiabis_modpack_toolbox:glowing_black_polished_concrete"
+    "xiabis_modpack_toolbox:glowing_black_polished_concrete",
+    {
+      "id": "xiabis_modpack_toolbox:nuclear_fuel_synthesizer",
+      "required": false
+    }
   ]
 }

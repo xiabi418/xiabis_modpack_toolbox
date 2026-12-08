@@ -72,3 +72,17 @@ type = "optional"
 versionRange = "*"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies.xiabis_modpack_toolbox]]
+modId = "mekanism"
+type = "optional"
+versionRange = "[10.7.19,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.xiabis_modpack_toolbox]]
+modId = "mekanism_extras"
+type = "optional"
+versionRange = "[1.4.2,)"
+ordering = "AFTER"
+side = "BOTH"

@@ -1,0 +1,68 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "top": "xiabis_modpack_toolbox:block/omni_generator_top",
+    "bottom": "xiabis_modpack_toolbox:block/omni_generator_bottom",
+    "front": "xiabis_modpack_toolbox:block/omni_generator_front",
+    "side": "xiabis_modpack_toolbox:block/omni_generator_side",
+    "indicator": "minecraft:block/lime_concrete",
+    "particle": "xiabis_modpack_toolbox:block/omni_generator_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#top",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        6,
+        -0.01
+      ],
+      "to": [
+        11,
+        10,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#indicator"
+        }
+      }
+    }
+  ]
+}

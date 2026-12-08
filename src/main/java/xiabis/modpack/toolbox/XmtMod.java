@@ -40,6 +40,7 @@ public class XmtMod {
         ModItems.CREATIVE_TABS.register(modBus);
         ModPotions.POTIONS.register(modBus);
         ModRecipes.RECIPE_SERIALIZERS.register(modBus);
+        ModRecipes.RECIPE_TYPES.register(modBus);
         modBus.addListener(ModNetwork::register);
         ModWorldgen.register(modBus);
         DimensionReturnPoint.ATTACHMENTS.register(modBus);
@@ -67,6 +68,9 @@ public class XmtMod {
     }
 
     private static void registerCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
+        if (ModBlockEntities.NUCLEAR_FUEL != null) {
+            xiabis.modpack.toolbox.compat.mekanism.NuclearFuelCapabilities.register(event);
+        }
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,
                 ModBlockEntities.OMNI_DIGGER.get(), (digger, side) -> side == net.minecraft.core.Direction.UP ? null : digger.energyStorage());
         if (ModBlockEntities.COMPRESSED_CONDENSER != null) {

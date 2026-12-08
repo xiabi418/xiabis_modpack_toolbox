@@ -86,6 +86,35 @@ A fuel-powered generator with a compact control panel and configurable sides.
 - Configure each side for fluid input, item input, energy output or combined input/output. Active input and output can be toggled from the screen.
 - **Energy Cards** increase storage; **Speed Cards** increase generation. Both scale with the number installed.
 
+## Nuclear Fuel Synthesizer
+
+With Mekanism 10.7.19 or newer, this machine produces fissile fuel. Mekanism Extras 1.4.2 or newer adds naquadah uranium fuel, rich naquadah fuel and rich uranium fuel. One block combines the processing stages while retaining all input materials and energy costs.
+
+Select a fuel, then use the “Sulfur + fluorite” or “Hydrofluoric acid” button to choose the feed. The left column lists each batch input by name, exact amount and stock; the right column shows the fuel, output amount, batch energy and actual production rate. JEI uses the same input list and output layout. Supply FE and the listed inputs to process a batch. Inputs and energy costs are benchmarked against one upstream machine per stage with all eight speed and energy upgrades, using Mek's configured upgrade multiplier, energy conversion and machine energy usage. **Chemical upgrades** reduce consumption according to the actual 0–8 installed. Rich fuels require one retained **ionic membrane upgrade** and support chemical or liquid output.
+
+**Production defaults to 1000 mB/t and accepts settings from 1 to 10000 mB/t.** Enter a value at the bottom and press Enter or Apply, or use the Default and Max buttons. With the default data pack, this rate applies to all four fuels, both feeds and both output forms; chemical upgrades change inputs and energy costs. At 20 TPS, the default produces 20000 mB/s and the maximum produces 200000 mB/s. Complete batches settle together, including multiple batches in one tick at high rates. Fractional work carries over to preserve the long-term average, and changing the rate retains current progress. Actual output is averaged over the last 20 ticks, including pauses. Each batch keeps the same inputs and energy at every rate; average demand per tick rises with production.
+
+Default raw-feed batches with no chemical upgrades:
+
+| Fuel | Batch inputs | Batch output | Default production period |
+| --- | --- | ---: | ---: |
+| Fissile | 2 uranium ingots, 10 sulfur dust, 1 fluorite, 2000 mB water | 2000 mB | 2 ticks (0.1 s) |
+| Naquadah uranium | 1 uranium ingot, 10 naquadah ingots, 610 sulfur dust, 61 fluorite, 10 osmium dust, 162000 mB water | 2000 mB | 2 ticks (0.1 s) |
+| Rich naquadah | 10 naquadah ingots, 600 sulfur dust, 60 fluorite, 120000 mB water | 1000 mB | 1 tick (0.05 s) |
+| Rich uranium | 2 uranium ingots, 10 sulfur dust, 1 fluorite, 2000 mB water | 2000 mB | 2 ticks (0.1 s) |
+
+Eight chemical upgrades reduce the naquadah uranium batch to 7 sulfur dust, 7 fluorite, 10 osmium dust and 5400 mB water. Rich naquadah then requires 6 sulfur dust, 6 fluorite and 1200 mB water. Chemical feed keeps the primary ingots and accepts hydrofluoric acid directly; naquadah uranium additionally needs osmium chemical and recycling oxygen. Its no-upgrade chemical batch uses 60500 mB acid, 2000 mB osmium and 20000 mB oxygen; eight upgrades reduce those to 6500, 2000 and 2000 mB. The screen and JEI directly show batch inputs, outputs and energy costs.
+
+- Processing advances when the complete batch, energy and output space are available. Completion consumes the whole batch and produces the fuel together. Missing inputs, a full output or pausing retains progress; changing the fuel, feed, output form or batch costs resets progress.
+- Every batch in a tick checks inputs, energy and output space. Only payable batches complete. Pausing earns no work and unfulfilled whole batches do not accumulate; resuming continues at the configured rate.
+- Five material stores hold 4096 items each, preserving the specific item and components in each store. Click to add items, right-click to add one, or Shift-click to transfer. Slots show up to one normal stack; each input row shows total stock. Items unused by the selected batch remain in the storage slots at the lower left.
+- Water, three chemical input tanks, four chemical output tanks and two liquid output tanks each hold 1024000 mB. Carry a **single** container and click a water/chemical row to supply it, or the green fuel bar to collect selected fuel.
+- Configure each face for the input or output type it accepts. Active IN/OUT pulls from or pushes into adjacent containers. Output capabilities provide the selected fuel and form; switching mode retains stored fuel.
+- Base energy storage is 1 GFE. Up to 64 Energy Cards each add 1 GFE capacity. Removing cards retains stored energy and stops charging until energy falls below the new capacity.
+- Tanks store inputs and finished fuels. Hydrogen is treated as process exhaust. Osmium shards are accounted for through complete recycling, including oxygen and energy; whole auxiliary items are rounded up and excess intermediates are discarded within the batch. Dropped machines retain stores, energy, settings and progress when placed again.
+
+Crafting uses an isotopic centrifuge, chemical dissolution chamber, chemical oxidizer, chemical infuser, steel casing, two elite control circuits and two reinforced alloys. Data packs can override the eight definitions in `data/xiabis_modpack_toolbox/recipe/nuclear_fuel/`. The `uranium`, `naquadah` and `output` fields set primary inputs and output. Both scale fields default to 1: `energy_scale` scales batch energy, and `time_scale` divides the configured production rate, with an effective cap of 10000 mB/t. For each fuel/feed pair, the first recipe ID in lexicographic order is used.
+
 ## Giant Battery Box
 
 A large FE buffer with no screen. Right-click a side to switch it between input and output; all sides start as input. Sneak-right-click toggles automatic input/output. The action bar reports each change. Stored energy is retained when the block is picked up or broken.

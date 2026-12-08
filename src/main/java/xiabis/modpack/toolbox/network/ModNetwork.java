@@ -16,6 +16,11 @@ import xiabis.modpack.toolbox.util.GeneratorFaceMode;
 public final class ModNetwork {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
+        registrar.playToServer(FuelConfigPayload.TYPE, FuelConfigPayload.CODEC, ModNetwork::handleFuelConfig);
+        registrar.playToClient(FuelStatePayload.TYPE, FuelStatePayload.CODEC, (payload, context) -> context.enqueueWork(() -> {
+            if (context.player().containerMenu instanceof xiabis.modpack.toolbox.menu.NuclearFuelMenu menu
+                    && menu.containerId == payload.containerId()) menu.updateState(payload.values());
+        }));
         registrar.playToServer(SetToolModePayload.TYPE, SetToolModePayload.CODEC, ModNetwork::handle);
         registrar.playToServer(CondenserConfigPayload.TYPE, CondenserConfigPayload.CODEC,
                 ModNetwork::handleCondenserConfig);
@@ -44,6 +49,40 @@ public final class ModNetwork {
                     return;
                 }
             }
+        });
+    }
+
+    private static void handleFuelConfig(FuelConfigPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (!(context.player().containerMenu instanceof xiabis.modpack.toolbox.menu.NuclearFuelMenu menu)
+                    || menu.machine() == null || !menu.stillValid(context.player())) return;
+            var machine = menu.machine();
+            int direction = payload.direction() < 0 ? -1 : 1;
+            switch (payload.action()) {
+                case 0 -> {
+                    var values = xiabis.modpack.toolbox.fuel.FuelMode.values();
+                    for (int step = 1; step <= values.length; step++) {
+                        var mode = values[Math.floorMod(machine.mode().ordinal() + step * direction, values.length)];
+                        if (!mode.requiresExtras() || net.neoforged.fml.ModList.get().isLoaded("mekanism_extras")) { machine.setMode(mode); break; }
+                    }
+                }
+                case 1 -> machine.setFeed(machine.feed() == xiabis.modpack.toolbox.fuel.FuelFeed.RAW
+                        ? xiabis.modpack.toolbox.fuel.FuelFeed.CHEMICAL : xiabis.modpack.toolbox.fuel.FuelFeed.RAW);
+                case 2 -> { if (machine.mode().supportsLiquid()) machine.setLiquid(!machine.liquid()); }
+                case 3 -> machine.setEnabled(!machine.enabled());
+                case 4 -> machine.setActiveInput(!machine.activeInput());
+                case 5 -> machine.setActiveOutput(!machine.activeOutput());
+                case 12, 13, 14, 15, 16 -> machine.transferCarried(menu, payload.action());
+                case 17 -> machine.setProductionRate(payload.direction());
+                default -> {
+                    int side = payload.action() - 6;
+                    if (side < 0 || side >= 6) return;
+                    var worldSide = menu.guiDirection(side);
+                    machine.setFace(worldSide, machine.face(worldSide).next(direction));
+                }
+            }
+            machine.refreshPlan();
+            menu.broadcastChanges();
         });
     }
 

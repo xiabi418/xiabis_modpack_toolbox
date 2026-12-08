@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism_extras"
+    }
+  ],
+  "type": "xiabis_modpack_toolbox:nuclear_fuel",
+  "mode": "rich_uranium",
+  "feed": "raw",
+  "uranium": 2,
+  "naquadah": 0,
+  "output": 2000
+}

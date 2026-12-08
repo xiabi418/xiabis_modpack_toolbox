@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "xiabis_modpack_toolbox:nuclear_fuel",
+  "mode": "fissile",
+  "feed": "raw",
+  "uranium": 2,
+  "naquadah": 0,
+  "output": 2000
+}

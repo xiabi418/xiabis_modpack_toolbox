@@ -6,7 +6,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.148'
 }
 
-version = '2.9.0'
+version = '2.10.0'
 group = 'xiabis.modpack'
 
 base {
@@ -19,22 +19,46 @@ java {
     }
 }
 
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
+
 neoForge {
     version = '21.1.266'
 
     runs {
         client {
             client()
+            gameDirectory = layout.projectDirectory.dir('run')
+            if (providers.gradleProperty('fuelProbe').isPresent()) {
+                systemProperty 'xmt.fuelProbe', 'true'
+                systemProperty 'xmt.fuelProbeOutput', layout.buildDirectory.dir('fuel-probe').get().asFile.absolutePath
+                programArgument '--quickPlaySingleplayer'
+                programArgument 'FuelProbe'
+                programArgument '--width'
+                programArgument '1280'
+                programArgument '--height'
+                programArgument '960'
+            }
         }
         server {
             server()
             programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = layout.projectDirectory.dir('run/gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'xiabis_modpack_toolbox'
         }
     }
 
     mods {
         xiabis_modpack_toolbox {
             sourceSet sourceSets.main
+            sourceSet sourceSets.gameTest
         }
     }
 }
@@ -96,6 +120,25 @@ tasks.register('downloadCurios') {
 
 def ae2Jar = layout.projectDirectory.file('libs/ae2-19.2.20.jar')
 
+def mekanismJar = layout.projectDirectory.file('libs/Mekanism-1.21.1-10.7.19.85.jar')
+tasks.register('downloadMekanismApi') {
+    group = 'setup'
+    description = 'Downloads Mekanism for optional nuclear fuel integration compilation.'
+    outputs.file(mekanismJar)
+    onlyIf { !mekanismJar.asFile.exists() }
+    doLast {
+        mekanismJar.asFile.parentFile.mkdirs()
+        def connection = new URI('https://cdn.modrinth.com/data/Ce6I4WUE/versions/5KzzycBT/Mekanism-1.21.1-10.7.19.85.jar').toURL().openConnection()
+        connection.connectTimeout = 15000
+        connection.readTimeout = 30000
+        def partial = new File(mekanismJar.asFile.parentFile, mekanismJar.asFile.name + '.part')
+        connection.inputStream.withCloseable { input ->
+            partial.withOutputStream { output -> output << input }
+        }
+        Files.move(partial.toPath(), mekanismJar.asFile.toPath(), StandardCopyOption.REPLACE_EXISTING)
+    }
+}
+
 tasks.register('downloadAe2Api') {
     group = 'setup'
     description = 'Downloads the AE2 API jar for optional condenser compilation.'
@@ -116,8 +159,8 @@ tasks.register('downloadAe2Api') {
 }
 
 tasks.configureEach { task ->
-    if (task.name in ['compileJava', 'runClient', 'runServer', 'test']) {
-        task.dependsOn('downloadCurios', 'downloadAe2Api')
+    if (task.name in ['compileJava', 'runClient', 'runServer', 'runGameTestServer', 'test']) {
+        task.dependsOn('downloadCurios', 'downloadAe2Api', 'downloadMekanismApi')
     }
 }
 
@@ -144,6 +187,14 @@ dependencies {
         optionalDevMod('ae2-19.2.20.jar')
     }
     compileOnly files(ae2Jar)
+    compileOnly files(mekanismJar)
+    if (!providers.gradleProperty('withoutMekanism').isPresent()) {
+        runtimeOnly files(mekanismJar)
+        if (!providers.gradleProperty('withoutMekanismExtras').isPresent()) {
+            optionalDevMod('MekanismGenerators-1.21.1-10.7.19.85.jar')
+            optionalDevMod('mekanism_extras-1.21.1-1.4.2.jar')
+        }
+    }
     optionalDevMod('mezz_config-1.21.1-neoforge-0.7.1-standalone.jar')
     optionalDevMod('Placebo-1.21.1-9.9.4.jar')
     optionalDevMod('ApothicAttributes-1.21.1-2.11.0.jar')
@@ -158,7 +209,12 @@ dependencies {
     if (jeiDevJar.asFile.exists()) {
         runtimeOnly files(jeiDevJar)
     }
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
 }
+
+tasks.named('test') { useJUnitPlatform() }
 
 processResources {
     def props = [version: project.version, mod_id: 'xiabis_modpack_toolbox']

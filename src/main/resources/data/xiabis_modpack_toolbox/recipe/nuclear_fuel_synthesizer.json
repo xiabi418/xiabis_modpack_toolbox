@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CDA",
+    "ESE",
+    "AOI"
+  ],
+  "key": {
+    "C": {
+      "item": "mekanism:isotopic_centrifuge"
+    },
+    "D": {
+      "item": "mekanism:chemical_dissolution_chamber"
+    },
+    "A": {
+      "item": "mekanism:alloy_reinforced"
+    },
+    "E": {
+      "item": "mekanism:elite_control_circuit"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    },
+    "O": {
+      "item": "mekanism:chemical_oxidizer"
+    },
+    "I": {
+      "item": "mekanism:chemical_infuser"
+    }
+  },
+  "result": {
+    "id": "xiabis_modpack_toolbox:nuclear_fuel_synthesizer",
+    "count": 1
+  }
+}
