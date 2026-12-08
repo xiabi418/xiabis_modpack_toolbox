@@ -38,6 +38,7 @@ import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.minecraft.world.level.Level;
 import xiabis.modpack.toolbox.XmtMod;
+import xiabis.modpack.toolbox.config.XmtConfig;
 import xiabis.modpack.toolbox.util.KeyHints;
 import xiabis.modpack.toolbox.compat.ApotheosisCompat;
 import xiabis.modpack.toolbox.compat.StaffCompat;
@@ -50,14 +51,6 @@ import net.minecraft.world.item.Items;
 
 public class OmniToolItem extends Item {
     public static final int DURABILITY = 79_900;
-    public static final double ATTACK_DAMAGE = 4.18D;
-    public static final double ATTACK_SPEED = 418.0D;
-    /** Reach granted while the tool is held in the main hand (4.5 base + 5). */
-    public static final double BLOCK_RANGE_BONUS = 5.0D;
-    /** Iron's Spellbooks bonuses, shown by the vanilla attribute tooltip while held. */
-    private static final double SPELL_POWER_BONUS = 20.0D;
-    private static final double MAX_MANA_BONUS = 5_000.0D;
-    public static final int DEFAULT_FORTUNE = 15;
 
     private static final ResourceLocation DAMAGE_ID = XmtMod.id("omni_tool_attack_damage");
     private static final ResourceLocation SPEED_ID = XmtMod.id("omni_tool_attack_speed");
@@ -83,13 +76,15 @@ public class OmniToolItem extends Item {
     public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
         ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder()
                 .add(Attributes.ATTACK_DAMAGE,
-                        new AttributeModifier(DAMAGE_ID, ATTACK_DAMAGE - 1.0D, AttributeModifier.Operation.ADD_VALUE),
+                        new AttributeModifier(DAMAGE_ID, XmtConfig.toolAttackDamage() - 1.0D,
+                                AttributeModifier.Operation.ADD_VALUE),
                         EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ATTACK_SPEED,
-                        new AttributeModifier(SPEED_ID, ATTACK_SPEED - 4.0D, AttributeModifier.Operation.ADD_VALUE),
+                        new AttributeModifier(SPEED_ID, XmtConfig.toolAttackSpeed() - 4.0D,
+                                AttributeModifier.Operation.ADD_VALUE),
                         EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.BLOCK_INTERACTION_RANGE,
-                        new AttributeModifier(BLOCK_RANGE_ID, BLOCK_RANGE_BONUS,
+                        new AttributeModifier(BLOCK_RANGE_ID, XmtConfig.toolBlockReach(),
                                 AttributeModifier.Operation.ADD_VALUE),
                         EquipmentSlotGroup.MAINHAND);
         addIronsAttributes(builder);
@@ -114,27 +109,29 @@ public class OmniToolItem extends Item {
         Holder<Attribute> spellPower = IronsCompat.spellPower();
         if (spellPower != null) {
             builder.add(spellPower,
-                    new AttributeModifier(SPELL_POWER_ID, SPELL_POWER_BONUS,
+                    new AttributeModifier(SPELL_POWER_ID, XmtConfig.toolSpellPower(),
                             AttributeModifier.Operation.ADD_VALUE),
-                    EquipmentSlotGroup.HAND);
+                EquipmentSlotGroup.HAND);
         }
         Holder<Attribute> maxMana = IronsCompat.maxMana();
         if (maxMana != null) {
             // Max mana is a flat attribute (base 100), so a plain +5000 is what we want.
             builder.add(maxMana,
-                    new AttributeModifier(MAX_MANA_ID, MAX_MANA_BONUS, AttributeModifier.Operation.ADD_VALUE),
+                    new AttributeModifier(MAX_MANA_ID, XmtConfig.toolMaxMana(), AttributeModifier.Operation.ADD_VALUE),
                     EquipmentSlotGroup.HAND);
         }
         Holder<Attribute> cooldownReduction = IronsCompat.cooldownReduction();
         if (cooldownReduction != null) {
             builder.add(cooldownReduction,
-                    new AttributeModifier(COOLDOWN_ID, 5.0D, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                    new AttributeModifier(COOLDOWN_ID, XmtConfig.toolCooldownReduction(),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                     EquipmentSlotGroup.HAND);
         }
         Holder<Attribute> manaRegen = IronsCompat.manaRegen();
         if (manaRegen != null) {
             builder.add(manaRegen,
-                    new AttributeModifier(MANA_REGEN_ID, 5.0D, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                    new AttributeModifier(MANA_REGEN_ID, XmtConfig.toolManaRegen(),
+                            AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                     EquipmentSlotGroup.HAND);
         }
     }
@@ -182,7 +179,7 @@ public class OmniToolItem extends Item {
             stack.set(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
         }
         EnchantmentHelper.updateEnchantments(stack, mutable -> {
-            fortune.ifPresent(holder -> mutable.set(holder, silk ? 0 : DEFAULT_FORTUNE));
+            fortune.ifPresent(holder -> mutable.set(holder, silk ? 0 : XmtConfig.toolFortuneLevel()));
             silkTouch.ifPresent(holder -> mutable.set(holder, silk ? 1 : 0));
         });
     }

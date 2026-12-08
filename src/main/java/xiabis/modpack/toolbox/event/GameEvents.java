@@ -33,7 +33,9 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.common.EffectCures;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import xiabis.modpack.toolbox.XmtMod;
+import xiabis.modpack.toolbox.config.XmtConfig;
 import xiabis.modpack.toolbox.item.AdvancedTotemItem;
 import xiabis.modpack.toolbox.item.OmniToolItem;
 import xiabis.modpack.toolbox.item.OmniWeaponItem;
@@ -44,6 +46,15 @@ import xiabis.modpack.toolbox.util.ToolComponents;
 
 @EventBusSubscriber(modid = XmtMod.MOD_ID)
 public final class GameEvents {
+    /**
+     * Re-reads {@code config/xmt_config} for every server start, so a pack author can edit the
+     * files and restart the world instead of relaunching the game.
+     */
+    @SubscribeEvent
+    public static void onServerAboutToStart(ServerAboutToStartEvent event) {
+        XmtConfig.load();
+    }
+
     @SubscribeEvent
     public static void onAdvancedTotemUse(LivingDeathEvent event) {
         LivingEntity entity = event.getEntity();
@@ -169,7 +180,7 @@ public final class GameEvents {
             // Unbreakable (-1) or instantly broken (0) blocks keep their normal handling.
             return;
         }
-        event.setNewSpeed(hardness * ToolComponents.SPEED_PER_HARDNESS);
+        event.setNewSpeed(hardness * ToolComponents.speedPerHardness());
     }
 
     @SubscribeEvent

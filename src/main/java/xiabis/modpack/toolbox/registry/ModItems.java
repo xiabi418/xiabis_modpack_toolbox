@@ -113,7 +113,7 @@ public final class ModItems {
 
     public static final DeferredItem<Item> ADVANCED_TOTEM_OF_UNDYING = ITEMS.registerItem(
             "advanced_totem_of_undying", AdvancedTotemItem::new,
-            new Item.Properties().stacksTo(1).durability(AdvancedTotemItem.DURABILITY).rarity(Rarity.EPIC));
+            new Item.Properties().stacksTo(1).durability(AdvancedTotemItem.durability()).rarity(Rarity.EPIC));
 
     public static final DeferredItem<Item> MAGIC_POISON_BOTTLE = ITEMS.registerItem("magic_poison_bottle",
             MagicPoisonBottleItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE));

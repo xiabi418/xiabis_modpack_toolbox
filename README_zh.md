@@ -6,6 +6,23 @@
 
 **玩家须知：**适用于 Minecraft 1.21.1 / NeoForge 21.1.x；Curios 为必需前置。Iron's Spellbooks、神化（Apotheosis）、格雷科技现代版（GregTech Modern）、应用能源 2、精妙背包、精妙存储与神秘农业可提供可选联动或配方。
 
+## 可配置数值
+
+下列数值全部位于 `config/xmt_config/*.toml`。首次启动时会按默认值生成文件，并为每一项写好注释；服务端启动时读取，整合包作者无需改代码即可调整平衡。超出说明范围的条目会在日志中提示并回退到默认值，缺少的条目同样使用默认值。
+
+| 文件 | 控制内容 |
+| --- | --- |
+| `omni_weapon.toml` | 每模组攻击力、攻速、抢夺等级、实体触及距离 |
+| `omni_tool.toml` | 攻击力/攻速、破坏时间（tick）、时运等级、铁魔法加成、方块触及距离 |
+| `magic_poison_bottle.toml` | 标记是否消耗效果、是否有最小时长要求及该时长 |
+| `omni_generator.toml` | 每 tick 发电量 |
+| `omni_greenhouse.toml` | 每次生产的 tick、FE 与水 |
+| `advanced_totem.toml` | 最大使用次数 |
+| `omni_fluid_tank.toml` | 判定为装满（无限）所需的流体量 |
+| `infinity_fluid_cell.toml` | 单个条目转为无限所需的流体量 |
+
+改动在服务端生效，修改后请重启服务端（单人游戏请退出并重新进入世界）。
+
 ## 通用多功能工具
 
 一件物品融合镐、锹、斧、锄、剪刀、盾牌、扳手与法杖功能。

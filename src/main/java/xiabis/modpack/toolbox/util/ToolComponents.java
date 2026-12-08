@@ -6,6 +6,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.block.Blocks;
 import xiabis.modpack.toolbox.item.ToolMode;
+import xiabis.modpack.toolbox.config.XmtConfig;
 
 /** Builds the vanilla {@code Tool} component data for each {@link ToolMode}. */
 public final class ToolComponents {
@@ -16,16 +17,14 @@ public final class ToolComponents {
      */
     public static final float MINING_SPEED = 9.0F;
 
-    /** Target time to break a block, in ticks (20 ticks per second). */
-    public static final float TARGET_BREAK_TICKS = 6.0F;
-    /** Same target expressed in seconds. */
-    public static final float TARGET_BREAK_SECONDS = TARGET_BREAK_TICKS / 20.0F;
     /**
      * Vanilla progress per tick is {@code digSpeed / hardness / 30} (when the block is
-     * harvestable), so {@code digSpeed = hardness * 30 / TARGET_BREAK_TICKS} yields the
-     * requested break time for any block.
+     * harvestable), so {@code digSpeed = hardness * 30 / breakTicks} yields the configured break
+     * time for any block. Read per call so config edits apply without reloading the class.
      */
-    public static final float SPEED_PER_HARDNESS = 30.0F / TARGET_BREAK_TICKS;
+    public static float speedPerHardness() {
+        return 30.0F / XmtConfig.toolBreakTicks();
+    }
 
     public static Tool build(ToolMode mode) {
         List<Tool.Rule> rules = new ArrayList<>(9);

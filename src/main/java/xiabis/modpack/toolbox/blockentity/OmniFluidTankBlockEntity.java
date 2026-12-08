@@ -15,9 +15,13 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import xiabis.modpack.toolbox.registry.ModBlockEntities;
+import xiabis.modpack.toolbox.config.XmtConfig;
 
 public final class OmniFluidTankBlockEntity extends BlockEntity {
-    public static final int CAPACITY = 8_000;
+    /** Fluid amount that makes one entry count as infinite, from {@code omni_fluid_tank.toml}. */
+    public static int capacity() {
+        return XmtConfig.fluidTankFullAmount();
+    }
     public static final long AE2_AMOUNT = 2_100_000_000L;
     private final LinkedHashMap<Fluid, Integer> fluids = new LinkedHashMap<>();
     private final IFluidHandler handler = new Handler();
@@ -59,7 +63,7 @@ public final class OmniFluidTankBlockEntity extends BlockEntity {
             } catch (RuntimeException ignored) {
                 continue;
             }
-            int amount = Math.min(CAPACITY, Math.max(0, fluidTag.getInt("Amount")));
+            int amount = Math.min(capacity(), Math.max(0, fluidTag.getInt("Amount")));
             if (fluid != net.minecraft.world.level.material.Fluids.EMPTY && amount > 0) fluids.put(fluid, amount);
         }
     }
@@ -71,14 +75,14 @@ public final class OmniFluidTankBlockEntity extends BlockEntity {
             Fluid fluid = new ArrayList<>(fluids.keySet()).get(tank);
             return new FluidStack(fluid, fluids.get(fluid));
         }
-        @Override public int getTankCapacity(int tank) { return CAPACITY; }
+        @Override public int getTankCapacity(int tank) { return capacity(); }
         @Override public boolean isFluidValid(int tank, FluidStack stack) { return !stack.isEmpty(); }
         @Override public int fill(FluidStack resource, FluidAction action) {
             if (resource.isEmpty()) return 0;
             Fluid fluid = resource.getFluid();
             int current = fluids.getOrDefault(fluid, 0);
-            if (current >= CAPACITY) return resource.getAmount();
-            int accepted = Math.min(resource.getAmount(), CAPACITY - current);
+            if (current >= capacity()) return resource.getAmount();
+            int accepted = Math.min(resource.getAmount(), capacity() - current);
             if (action.execute() && accepted > 0) { fluids.put(fluid, current + accepted); changed(); }
             return accepted;
         }
@@ -87,8 +91,8 @@ public final class OmniFluidTankBlockEntity extends BlockEntity {
             Fluid fluid = resource.getFluid();
             int amount = resource.getAmount();
             int current = fluids.getOrDefault(fluid, 0);
-            int drained = current >= CAPACITY ? amount : Math.min(amount, current);
-            if (action.execute() && current < CAPACITY && drained > 0) {
+            int drained = current >= capacity() ? amount : Math.min(amount, current);
+            if (action.execute() && current < capacity() && drained > 0) {
                 int remaining = current - drained;
                 if (remaining == 0) fluids.remove(fluid); else fluids.put(fluid, remaining);
                 changed();

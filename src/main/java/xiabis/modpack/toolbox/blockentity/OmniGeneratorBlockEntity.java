@@ -27,6 +27,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 import xiabis.modpack.toolbox.compat.Ae2Compat;
+import xiabis.modpack.toolbox.config.XmtConfig;
 import xiabis.modpack.toolbox.compat.GtCompat;
 import xiabis.modpack.toolbox.menu.OmniGeneratorMenu;
 import xiabis.modpack.toolbox.registry.ModBlockEntities;
@@ -45,7 +46,6 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
     public static final int LAVA_MB_PER_BURN = 1000;
     public static final int BURN_TICKS_PER_BUCKET = 20_000;
     public static final int BASE_CAPACITY = 10_240;
-    public static final int BASE_GENERATION = 4_096;
     public static final int TANK_CAPACITY = 1024 * 1000;
     public static final int CARD_LIMIT = 64;
 
@@ -185,9 +185,9 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
         return (int) Math.min(Integer.MAX_VALUE, (long) BASE_CAPACITY * (1L + cacheCards()));
     }
 
-    /** FE produced per tick: 4 096 FE/t per speed card, linear. */
+    /** FE produced per tick: the configured rate per speed card, linear. */
     public int generation() {
-        return (int) Math.min(Integer.MAX_VALUE, (long) BASE_GENERATION * (1L + speedCards()));
+        return (int) Math.min(Integer.MAX_VALUE, (long) XmtConfig.generatorRate() * (1L + speedCards()));
     }
 
     // ------------------------------------------------------------------ ticking
@@ -448,7 +448,7 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
     /** Energy buffer whose capacity and transfer rate follow the installed cards. */
     public static class GeneratorEnergyStorage extends EnergyStorage {
         public GeneratorEnergyStorage() {
-            super(BASE_CAPACITY, BASE_GENERATION, BASE_GENERATION);
+            super(BASE_CAPACITY, XmtConfig.generatorRate(), XmtConfig.generatorRate());
         }
 
         public void setCapacity(int capacity) {

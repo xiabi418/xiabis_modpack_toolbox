@@ -22,8 +22,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.fml.ModList;
-import xiabis.modpack.toolbox.blockentity.OmniFluidTankBlockEntity;
 import xiabis.modpack.toolbox.registry.ModItems;
+import xiabis.modpack.toolbox.config.XmtConfig;
 
 /** AE2 drive cells. Only the fluid cell needs to persist a per-key inventory. */
 public final class InfiniteCellItem extends Item {
@@ -32,8 +32,12 @@ public final class InfiniteCellItem extends Item {
     private static final ResourceLocation CHEMICAL = ResourceLocation.fromNamespaceAndPath("appmek", "chemical");
     private static final ResourceLocation SOUL = ResourceLocation.fromNamespaceAndPath("soulplied_energistics", "soul");
     private static final ResourceLocation SOURCE = ResourceLocation.fromNamespaceAndPath("arseng", "source");
-    private static final int PRIME_AMOUNT = OmniFluidTankBlockEntity.CAPACITY;
     private final Kind kind;
+
+    /** Fluid amount that makes one entry infinite, from {@code infinity_fluid_cell.toml}. */
+    private static long fullAmount() {
+        return XmtConfig.infinityCellFullAmount();
+    }
 
     public InfiniteCellItem(Kind kind, Properties properties) {
         super(properties.stacksTo(1));
@@ -86,7 +90,7 @@ public final class InfiniteCellItem extends Item {
             if (kind == Kind.FLUIDS) {
                 for (GenericStack entry : stack.getOrDefault(AEComponents.STORAGE_CELL_INV, List.<GenericStack>of())) {
                     if (entry.amount() > 0 && accepts(kind, entry.what())) {
-                        stored.put(entry.what(), Math.min(PRIME_AMOUNT, entry.amount()));
+                        stored.put(entry.what(), Math.min(fullAmount(), entry.amount()));
                     }
                 }
             }
@@ -104,8 +108,10 @@ public final class InfiniteCellItem extends Item {
         public long insert(AEKey key, long amount, Actionable action, IActionSource source) {
             if (amount <= 0 || !accepts(kind, key) || kind == Kind.BUILD_MATERIALS) return 0;
             long current = stored.getOrDefault(key, 0L);
-            if (current == PRIME_AMOUNT) return amount;
-            long accepted = Math.min(amount, PRIME_AMOUNT - current);
+            long full = fullAmount();
+            // Already full: accept and void the surplus, as the fluid tank does.
+            if (current >= full) return amount;
+            long accepted = Math.min(amount, full - current);
             if (action == Actionable.MODULATE) update(key, current + accepted);
             return accepted;
         }
@@ -115,7 +121,7 @@ public final class InfiniteCellItem extends Item {
             if (amount <= 0 || !accepts(kind, key)) return 0;
             if (kind == Kind.BUILD_MATERIALS) return amount;
             long current = stored.getOrDefault(key, 0L);
-            if (current == PRIME_AMOUNT) return amount;
+            if (current >= fullAmount()) return amount;
             long extracted = Math.min(amount, current);
             if (action == Actionable.MODULATE && extracted > 0) update(key, current - extracted);
             return extracted;
@@ -128,7 +134,8 @@ public final class InfiniteCellItem extends Item {
                 ModItems.GLOWING_POLISHED_CONCRETE.values().forEach(item -> counter.add(AEItemKey.of(item.get()), Integer.MAX_VALUE));
                 return;
             }
-            stored.forEach((key, amount) -> counter.add(key, amount == PRIME_AMOUNT ? displayedCapacity(key) : amount));
+            long full = fullAmount();
+            stored.forEach((key, amount) -> counter.add(key, amount >= full ? displayedCapacity(key) : amount));
         }
 
         private void update(AEKey key, long amount) {

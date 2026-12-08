@@ -42,12 +42,13 @@ public final class OmniFluidTankBlockItem extends BlockItem {
                 continue;
             }
             if (fluid == net.minecraft.world.level.material.Fluids.EMPTY) continue;
-            int amount = Math.min(OmniFluidTankBlockEntity.CAPACITY, Math.max(0, entry.getInt("Amount")));
+            int capacity = OmniFluidTankBlockEntity.capacity();
+            int amount = Math.min(capacity, Math.max(0, entry.getInt("Amount")));
             if (amount <= 0) continue;
             Component name = new FluidStack(fluid, 1).getDisplayName();
-            String quantity = amount >= OmniFluidTankBlockEntity.CAPACITY
+            String quantity = amount >= capacity
                     ? "无限"
-                    : amount + "mb/" + OmniFluidTankBlockEntity.CAPACITY + "mb";
+                    : amount + "mb/" + capacity + "mb";
             tooltip.add(Component.empty().append(name).append(" ").append(quantity)
                     .withStyle(ChatFormatting.AQUA));
         }

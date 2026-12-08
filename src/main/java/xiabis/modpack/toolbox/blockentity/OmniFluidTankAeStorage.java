@@ -25,11 +25,11 @@ public final class OmniFluidTankAeStorage implements MEStorage {
     @Override public long extract(AEKey key, long amount, Actionable action, IActionSource source) {
         if (!(key instanceof AEFluidKey fluidKey) || amount <= 0) return 0;
         int stored = tank.amount(fluidKey.getFluid());
-        return stored >= OmniFluidTankBlockEntity.CAPACITY ? amount : Math.min(amount, stored);
+        return stored >= OmniFluidTankBlockEntity.capacity() ? amount : Math.min(amount, stored);
     }
     @Override public void getAvailableStacks(KeyCounter counter) {
         for (Fluid fluid : tank.fluids()) {
-            if (tank.amount(fluid) >= OmniFluidTankBlockEntity.CAPACITY) counter.add(AEFluidKey.of(fluid), OmniFluidTankBlockEntity.AE2_AMOUNT);
+            if (tank.amount(fluid) >= OmniFluidTankBlockEntity.capacity()) counter.add(AEFluidKey.of(fluid), OmniFluidTankBlockEntity.AE2_AMOUNT);
         }
     }
     @Override public Component getDescription() { return Component.translatable("block.xiabis_modpack_toolbox.omni_fluid_tank"); }

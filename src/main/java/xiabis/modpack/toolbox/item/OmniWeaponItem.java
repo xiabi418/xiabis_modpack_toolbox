@@ -45,6 +45,7 @@ import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.common.ItemAbilities;
 import org.jetbrains.annotations.Nullable;
 import xiabis.modpack.toolbox.XmtMod;
+import xiabis.modpack.toolbox.config.XmtConfig;
 import xiabis.modpack.toolbox.compat.ApotheosisCompat;
 import xiabis.modpack.toolbox.registry.ModComponents;
 
@@ -55,10 +56,6 @@ import xiabis.modpack.toolbox.registry.ModComponents;
  */
 public class OmniWeaponItem extends MaceItem {
     public static final int DURABILITY = 32_500;
-    public static final double ATTACK_SPEED = 418.0D;
-    /** Reach granted while the weapon is held in the main hand (3.0 base + 4). */
-    public static final double ENTITY_RANGE_BONUS = 4.0D;
-    public static final int DEFAULT_LOOTING = 15;
     /** Vanilla bow reaches full power after 20 ticks; quick charge shortens it. */
     public static final int BASE_CHARGE_TICKS = 20;
 
@@ -76,7 +73,7 @@ public class OmniWeaponItem extends MaceItem {
 
     /** Attack damage equals the amount of installed mods (1 mod = 1 damage point). */
     public static double attackDamage() {
-        return modCount();
+        return modCount() * XmtConfig.weaponDamagePerMod();
     }
 
     public static int modCount() {
@@ -132,7 +129,7 @@ public class OmniWeaponItem extends MaceItem {
             stack.set(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
         }
         looting.ifPresent(holder -> EnchantmentHelper.updateEnchantments(stack,
-                mutable -> mutable.set(holder, DEFAULT_LOOTING)));
+                mutable -> mutable.set(holder, XmtConfig.weaponLootingLevel())));
     }
 
     @Override
@@ -143,10 +140,11 @@ public class OmniWeaponItem extends MaceItem {
                                 AttributeModifier.Operation.ADD_VALUE),
                         EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ATTACK_SPEED,
-                        new AttributeModifier(SPEED_ID, ATTACK_SPEED - 4.0D, AttributeModifier.Operation.ADD_VALUE),
+                        new AttributeModifier(SPEED_ID, XmtConfig.weaponAttackSpeed() - 4.0D,
+                                AttributeModifier.Operation.ADD_VALUE),
                         EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ENTITY_INTERACTION_RANGE,
-                        new AttributeModifier(ENTITY_RANGE_ID, ENTITY_RANGE_BONUS,
+                        new AttributeModifier(ENTITY_RANGE_ID, XmtConfig.weaponEntityReach(),
                                 AttributeModifier.Operation.ADD_VALUE),
                         EquipmentSlotGroup.MAINHAND)
                 .build();

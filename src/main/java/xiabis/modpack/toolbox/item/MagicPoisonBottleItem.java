@@ -19,6 +19,7 @@ import net.minecraft.world.level.Level;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 import xiabis.modpack.toolbox.registry.ModComponents;
+import xiabis.modpack.toolbox.config.XmtConfig;
 
 /**
  * Marks every effect the player currently has and, while worn in a Curios charm slot, keeps all
@@ -49,7 +50,15 @@ public class MagicPoisonBottleItem extends Item implements ICurioItem {
         MarkedEffects marked = marked(stack);
         MarkedEffects updated = marked;
         List<net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>> consumed = new java.util.ArrayList<>();
+        int minimumTicks = XmtConfig.poisonMinDurationSeconds() * 20;
         for (MobEffectInstance active : player.getActiveEffects()) {
+            if (XmtConfig.poisonRequireDuration()) {
+                int remaining = active.getDuration();
+                // INFINITE_DURATION is negative and always satisfies the requirement.
+                if (remaining >= 0 && remaining < minimumTicks) {
+                    continue;
+                }
+            }
             int activeLevel = active.getAmplifier() + 1;
             MarkedEffects next = updated.mark(active.getEffect(), activeLevel);
             if (!next.equals(updated)) {
@@ -70,8 +79,10 @@ public class MagicPoisonBottleItem extends Item implements ICurioItem {
         }
 
         stack.set(ModComponents.MARKED_EFFECTS.get(), updated);
-        for (var effect : consumed) {
-            player.removeEffect(effect);
+        if (XmtConfig.poisonConsumeEffects()) {
+            for (var effect : consumed) {
+                player.removeEffect(effect);
+            }
         }
         level.playSound(null, player.blockPosition(), SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS,
                 0.7F, 1.6F);

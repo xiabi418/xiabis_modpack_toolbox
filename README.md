@@ -6,6 +6,23 @@ A collection of deliberately powerful tools, weapons, armor and machines for ski
 
 **For players:** Minecraft 1.21.1 with NeoForge 21.1.x. Curios is required. Iron's Spellbooks, Apotheosis, GregTech Modern, Applied Energistics 2, Sophisticated Backpacks Sophisticated Storage and Mystical Agriculture add optional integrations or recipes.
 
+## Configurable values
+
+Every gameplay number below lives in `config/xmt_config/*.toml`. The files are created with their defaults and a comment per entry on first start, and are read when the server starts, so a pack author can rebalance without touching code. An entry outside its documented range is reported in the log and replaced by the default; missing entries keep their default too.
+
+| File | Controls |
+| --- | --- |
+| `omni_weapon.toml` | Damage per installed mod, attack speed, looting level, entity reach |
+| `omni_tool.toml` | Attack damage/speed, break time in ticks, fortune level, Iron's Spellbooks bonuses, block reach |
+| `magic_poison_bottle.toml` | Whether marking consumes the effect, whether a minimum duration is required, that duration |
+| `omni_generator.toml` | FE per tick |
+| `omni_greenhouse.toml` | Ticks, FE and water per harvest |
+| `advanced_totem.toml` | Maximum number of uses |
+| `omni_fluid_tank.toml` | Fluid amount that counts as full (infinite) |
+| `infinity_fluid_cell.toml` | Fluid amount that makes one cell entry infinite |
+
+Changes apply on the server, so restart the server (or leave and re-enter a single-player world) after editing.
+
 ## Omni Tool
 
 One item combines a pickaxe, shovel, axe, hoe, shears, shield, wrench and staff.

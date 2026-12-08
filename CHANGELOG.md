@@ -2,6 +2,11 @@
 
 All notable changes to xiabi's modpack toolbox are recorded here.
 
+## 2.9.0
+
+- Add `config/xmt_config/*.toml`. Weapon, tool, magic poison bottle, generator, greenhouse, advanced totem, omni fluid tank and infinity fluid cell values can be rebalanced without editing code.
+- Files are generated with their defaults and comments on first start; out-of-range entries are logged and fall back to the default. Values are read when the server starts.
+
 ## 2.8.0
 
 - Add AE2-only Infinite Storage Component, Infinity Build Materials Cell and Infinity Fluid Cell.

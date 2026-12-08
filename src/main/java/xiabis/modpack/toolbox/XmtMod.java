@@ -28,6 +28,9 @@ public class XmtMod {
     public static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
     public XmtMod(IEventBus modBus, ModContainer container) {
+        // Read config/xmt_config before anything registers items: durability values are baked into
+        // the item properties at registration time.
+        xiabis.modpack.toolbox.config.XmtConfig.load();
         ModArmorMaterials.ARMOR_MATERIALS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);

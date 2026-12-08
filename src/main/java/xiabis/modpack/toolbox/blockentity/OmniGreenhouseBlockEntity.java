@@ -31,6 +31,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 import xiabis.modpack.toolbox.XmtMod;
+import xiabis.modpack.toolbox.config.XmtConfig;
 import xiabis.modpack.toolbox.menu.OmniGreenhouseMenu;
 import xiabis.modpack.toolbox.registry.ModBlockEntities;
 import xiabis.modpack.toolbox.registry.ModItems;
@@ -51,13 +52,10 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
     public static final int CARD_LIMIT = 64;
     public static final int BASE_TANK = 640 * 1000;
     public static final int BASE_CAPACITY = 64_000;
-    public static final int BASE_PERIOD = 20;
     public static final int TICKS_PER_SPEED_CARD = 2;
     public static final int SPEED_CARDS_BEFORE_EXTRA = 10;
-    public static final int FE_PER_CYCLE = 1_000;
     /** How long a blocked machine waits before it checks the output slots again. */
     private static final int RETRY_TICKS = 10;
-    public static final int MB_PER_CYCLE = 1_000;
 
     private static final Predicate<FluidStack> WATER = stack -> stack.getFluid().is(FluidTags.WATER);
 
@@ -277,7 +275,7 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
 
     /** Ticks between two harvests; never below one. */
     public int period() {
-        return Math.max(1, BASE_PERIOD - TICKS_PER_SPEED_CARD * speedCards());
+        return Math.max(1, XmtConfig.greenhousePeriodTicks() - TICKS_PER_SPEED_CARD * speedCards());
     }
 
     /** Extra harvests granted by the speed cards that no longer fit in the one second cycle. */
@@ -320,9 +318,9 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
 
     private boolean canRun() {
         return !seed.getStackInSlot(0).isEmpty()
-                && tank.getFluidAmount() >= MB_PER_CYCLE
+                && tank.getFluidAmount() >= XmtConfig.greenhouseWaterPerCycle()
                 && tank.getFluid().getFluid().is(FluidTags.WATER)
-                && energy.getEnergyStored() >= FE_PER_CYCLE;
+                && energy.getEnergyStored() >= XmtConfig.greenhouseFePerCycle();
     }
 
     /**
@@ -356,8 +354,8 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
         if (harvested.isEmpty() || !hasRoomFor(harvested)) {
             return false;
         }
-        energy.extractInternal(FE_PER_CYCLE);
-        tank.drain(MB_PER_CYCLE, IFluidHandler.FluidAction.EXECUTE);
+        energy.extractInternal(XmtConfig.greenhouseFePerCycle());
+        tank.drain(XmtConfig.greenhouseWaterPerCycle(), IFluidHandler.FluidAction.EXECUTE);
         for (ItemStack stack : harvested) {
             // hasRoomFor() already simulated the complete batch; this insert cannot spill into the world.
             ItemHandlerHelper.insertItemStacked(outputs, stack, false);
