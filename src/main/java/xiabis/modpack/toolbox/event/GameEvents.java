@@ -23,16 +23,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.LivingIncomingDamageEvent;
-import net.minecraftforge.common.EffectCures;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.tick.LevelTickEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.config.XmtConfig;
@@ -104,16 +103,14 @@ public final class GameEvents {
             return;
         }
         ItemStack right = event.getRight();
-        Map<Holder<Enchantment>, Integer> merged = new LinkedHashMap<>();
-        for (Map.Entry<Holder<Enchantment>, Integer> entry
-                : EnchantmentHelper.getEnchantmentsForCrafting(left).entrySet()) {
+        Map<Enchantment, Integer> merged = new LinkedHashMap<>();
+        for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(left).entrySet()) {
             merged.put(entry.getKey(), entry.getValue());
         }
 
         boolean changed = false;
         if (right.is(Items.ENCHANTED_BOOK) || isOmni(right)) {
-            for (Map.Entry<Holder<Enchantment>, Integer> entry
-                    : EnchantmentHelper.getEnchantmentsForCrafting(right).entrySet()) {
+            for (Map.Entry<Enchantment, Integer> entry : EnchantmentHelper.getEnchantments(right).entrySet()) {
                 int level = entry.getValue();
                 Integer existing = merged.get(entry.getKey());
                 int newLevel = existing == null ? level : Math.max(existing, level);
@@ -130,9 +127,7 @@ public final class GameEvents {
             return;
         }
         ItemStack output = left.copy();
-        ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-        merged.forEach(mutable::set);
-        EnchantmentHelper.setEnchantments(output, mutable.toImmutable());
+        EnchantmentHelper.setEnchantments(merged, output);
         event.setOutput(output);
         event.setCost(Math.max(1L, merged.values().stream().mapToLong(Integer::longValue).sum() / 2L));
         event.setMaterialCost(0);
@@ -144,7 +139,7 @@ public final class GameEvents {
      * tool is held up in shield mode the damage is swallowed and the normal block sound plays.
      */
     @SubscribeEvent
-    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+    public static void onIncomingDamage(LivingHurtEvent event) {
         if (!(event.getEntity() instanceof Player player)) {
             return;
         }
@@ -194,7 +189,10 @@ public final class GameEvents {
 
     /** Drives acceleration and refreshes its particles. */
     @SubscribeEvent
-    public static void onLevelTick(LevelTickEvent.Post event) {
+    public static void onLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
         if (!(event.getLevel() instanceof ServerLevel level)) {
             return;
         }

@@ -392,14 +392,14 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
         for (Direction direction : Direction.values()) {
             GreenhouseFaceMode mode = faceMode(direction);
             if (mode.acceptsFluid() && tank.getFluidAmount() < tank.getCapacity()) {
-                IFluidHandler source = level.getCapability(ForgeCapabilities.FLUID_HANDLER.BLOCK,
+                IFluidHandler source = level.getCapability(ForgeCapabilities.FLUID_HANDLER,
                         pos.relative(direction), direction.getOpposite());
                 if (source != null) {
                     MachineFluidTransfer.pull(source, tank, Fluids.WATER);
                 }
             }
             if (mode.acceptsEnergy() && energy.getEnergyStored() < energy.getMaxEnergyStored()) {
-                IEnergyStorage source = level.getCapability(ForgeCapabilities.ENERGY.BLOCK,
+                IEnergyStorage source = level.getCapability(ForgeCapabilities.ENERGY,
                         pos.relative(direction), direction.getOpposite());
                 if (source != null) {
                     int amount = Math.min(energy.getMaxEnergyStored() - energy.getEnergyStored(), 100_000);
@@ -420,7 +420,7 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
             if (!faceMode(direction).outputsItems()) {
                 continue;
             }
-            IItemHandler target = level.getCapability(ForgeCapabilities.ITEM_HANDLER.BLOCK,
+            IItemHandler target = level.getCapability(ForgeCapabilities.ITEM_HANDLER,
                     pos.relative(direction), direction.getOpposite());
             if (target == null) {
                 continue;
