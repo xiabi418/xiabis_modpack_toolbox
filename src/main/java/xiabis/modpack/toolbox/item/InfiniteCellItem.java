@@ -1,7 +1,6 @@
 package xiabis.modpack.toolbox.item;
 
 import appeng.api.config.Actionable;
-import appeng.api.ids.AEComponents;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.AEItemKey;
@@ -16,6 +15,9 @@ import appeng.api.storage.cells.StorageCell;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -88,9 +90,9 @@ public final class InfiniteCellItem extends Item {
             this.host = host;
             this.kind = kind;
             if (kind == Kind.FLUIDS) {
-                for (GenericStack entry : stack.getOrDefault(AEComponents.STORAGE_CELL_INV, List.<GenericStack>of())) {
-                    if (entry.amount() > 0 && accepts(kind, entry.what())) {
-                        stored.put(entry.what(), Math.min(fullAmount(), entry.amount()));
+                for (var entry : loadStored(stack).entrySet()) {
+                    if (entry.getValue() > 0 && accepts(kind, entry.getKey())) {
+                        stored.put(entry.getKey(), Math.min(fullAmount(), entry.getValue()));
                     }
                 }
             }
@@ -141,10 +143,63 @@ public final class InfiniteCellItem extends Item {
         private void update(AEKey key, long amount) {
             if (amount == 0) stored.remove(key);
             else stored.put(key, amount);
-            if (stored.isEmpty()) stack.remove(AEComponents.STORAGE_CELL_INV);
-            else stack.set(AEComponents.STORAGE_CELL_INV,
-                    stored.entrySet().stream().map(entry -> new GenericStack(entry.getKey(), entry.getValue())).toList());
+            saveStored(stack, stored);
             if (host != null) host.saveChanges();
         }
+    }
+
+    // 1.20.1 has no storage-cell data component, so the primed amounts live in NBT. Only fluid
+    // keys are restored by id; optional channel keys (chemicals, souls, source) are re-primed on
+    // the next insert because their key types are not resolvable without registry access.
+    private static final String STORED_TAG = "XmtCellStored";
+
+    private static Map<AEKey, Long> loadStored(ItemStack stack) {
+        Map<AEKey, Long> result = new LinkedHashMap<>();
+        CompoundTag tag = stack.getTag();
+        if (tag == null || !tag.contains(STORED_TAG, Tag.TAG_LIST)) {
+            return result;
+        }
+        ListTag list = tag.getList(STORED_TAG, Tag.TAG_COMPOUND);
+        for (int index = 0; index < list.size(); index++) {
+            CompoundTag entry = list.getCompound(index);
+            ResourceLocation id;
+            try {
+                id = new ResourceLocation(entry.getString("Id"));
+            } catch (RuntimeException invalid) {
+                continue;
+            }
+            long amount = entry.getLong("Amount");
+            if (amount <= 0) {
+                continue;
+            }
+            net.minecraft.world.level.material.Fluid fluid =
+                    net.minecraft.core.registries.BuiltInRegistries.FLUID.get(id);
+            if (fluid != Fluids.EMPTY) {
+                result.put(AEFluidKey.of(fluid), amount);
+            }
+        }
+        return result;
+    }
+
+    private static void saveStored(ItemStack stack, Map<AEKey, Long> stored) {
+        ListTag list = new ListTag();
+        for (var entry : stored.entrySet()) {
+            if (!(entry.getKey() instanceof AEFluidKey fluidKey)) {
+                continue;
+            }
+            CompoundTag tag = new CompoundTag();
+            tag.putString("Id", net.minecraft.core.registries.BuiltInRegistries.FLUID
+                    .getKey(fluidKey.getFluid()).toString());
+            tag.putLong("Amount", entry.getValue());
+            list.add(tag);
+        }
+        if (list.isEmpty()) {
+            CompoundTag tag = stack.getTag();
+            if (tag != null) {
+                tag.remove(STORED_TAG);
+            }
+            return;
+        }
+        stack.getOrCreateTag().put(STORED_TAG, list);
     }
 }
