@@ -253,7 +253,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
                     if (amount <= 0) continue;
                     GasStack offer = source.extractChemical(chemicalStack(CHEMICAL_INPUTS[index], amount), Action.SIMULATE);
                     long accepted = offer.getAmount() - chemicals[index].insert(offer, Action.SIMULATE, AutomationType.INTERNAL).getAmount();
-                    if (accepted > 0) chemicals[index].insert(source.extractChemical(offer.withAmount(accepted), Action.EXECUTE), Action.EXECUTE, AutomationType.INTERNAL);
+                    if (accepted > 0) chemicals[index].insert(source.extractChemical(amount(offer, accepted), Action.EXECUTE), Action.EXECUTE, AutomationType.INTERNAL);
                 }
             }
             if (face.energy() && energy.stored < energy.capacity()) {
@@ -275,7 +275,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
                     FluidStack offer = liquidFuel(mode).drain(100_000, IFluidHandler.FluidAction.SIMULATE);
                     int accepted = target.fill(offer, IFluidHandler.FluidAction.SIMULATE);
                     if (accepted > 0) {
-                        int inserted = target.fill(offer.withAmount(accepted), IFluidHandler.FluidAction.EXECUTE);
+                        int inserted = target.fill(amount(offer, accepted), IFluidHandler.FluidAction.EXECUTE);
                         liquidFuel(mode).drain(inserted, IFluidHandler.FluidAction.EXECUTE);
                     }
                 }
@@ -283,10 +283,10 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
                 IGasHandler target = xiabis.modpack.toolbox.util.Caps.get(level, mekanism.common.capabilities.Capabilities.GAS_HANDLER, worldPosition.relative(side), side.getOpposite());
                 IGasTank source = fuels[mode.ordinal()];
                 if (target != null && !source.isEmpty()) {
-                    GasStack offer = source.getStack().withAmount(Math.min(source.getStored(), 100_000));
+                    GasStack offer = amount(source.getStack(), Math.min(source.getStored(), 100_000));
                     long accepted = offer.getAmount() - target.insertChemical(offer, Action.SIMULATE).getAmount();
                     if (accepted > 0) {
-                        long inserted = accepted - target.insertChemical(offer.withAmount(accepted), Action.EXECUTE).getAmount();
+                        long inserted = accepted - target.insertChemical(amount(offer, accepted), Action.EXECUTE).getAmount();
                         source.shrinkStack(inserted, Action.EXECUTE);
                     }
                 }
@@ -370,16 +370,16 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
         ItemStack carried = menu.getCarried();
         if (carried.isEmpty() || carried.getCount() != 1) return;
         if (action == 12 || (action == 16 && liquid())) {
-            var handler = carried.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER.ITEM);
+            var handler = carried.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER_ITEM);
             if (handler == null) return;
             if (action == 12) {
                 FluidStack offer = handler.drain(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, TANK_CAPACITY), IFluidHandler.FluidAction.SIMULATE);
                 int accepted = water.fill(offer, IFluidHandler.FluidAction.SIMULATE);
-                if (accepted > 0) water.fill(handler.drain(offer.withAmount(accepted), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
+                if (accepted > 0) water.fill(handler.drain(amount(offer, accepted), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
             } else {
                 FluidStack offer = liquidFuel(mode).drain(TANK_CAPACITY, IFluidHandler.FluidAction.SIMULATE);
                 int accepted = handler.fill(offer, IFluidHandler.FluidAction.SIMULATE);
-                if (accepted > 0) liquidFuel(mode).drain(handler.fill(offer.withAmount(accepted), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
+                if (accepted > 0) liquidFuel(mode).drain(handler.fill(amount(offer, accepted), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
             }
             menu.setCarried(handler.getContainer());
         } else {
@@ -389,11 +389,11 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
                 int index = action - 13;
                 GasStack offer = handler.extractChemical(chemicalStack(CHEMICAL_INPUTS[index], chemicals[index].getNeeded()), Action.SIMULATE);
                 long accepted = offer.getAmount() - chemicals[index].insert(offer, Action.SIMULATE, AutomationType.INTERNAL).getAmount();
-                if (accepted > 0) chemicals[index].insert(handler.extractChemical(offer.withAmount(accepted), Action.EXECUTE), Action.EXECUTE, AutomationType.INTERNAL);
+                if (accepted > 0) chemicals[index].insert(handler.extractChemical(amount(offer, accepted), Action.EXECUTE), Action.EXECUTE, AutomationType.INTERNAL);
             } else if (action == 16 && !liquid()) {
                 GasStack offer = fuels[mode.ordinal()].getStack().copy();
                 long accepted = offer.getAmount() - handler.insertChemical(offer, Action.SIMULATE).getAmount();
-                if (accepted > 0) fuels[mode.ordinal()].shrinkStack(accepted - handler.insertChemical(offer.withAmount(accepted), Action.EXECUTE).getAmount(), Action.EXECUTE);
+                if (accepted > 0) fuels[mode.ordinal()].shrinkStack(accepted - handler.insertChemical(amount(offer, accepted), Action.EXECUTE).getAmount(), Action.EXECUTE);
             }
         }
         menu.broadcastChanges();
@@ -453,5 +453,36 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
         @Override public int getMaxEnergyStored() { return (int) Math.min(capacity(), Integer.MAX_VALUE); }
         @Override public boolean canExtract() { return false; }
         @Override public boolean canReceive() { return true; }
+    }
+
+    @Override
+    public <T> net.minecraftforge.common.util.LazyOptional<T> getCapability(
+            net.minecraftforge.common.capabilities.Capability<T> capability, net.minecraft.core.Direction side) {
+        if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER) {
+            return net.minecraftforge.common.util.LazyOptional.of(() -> itemHandler(side)).cast();
+        }
+        if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER) {
+            return net.minecraftforge.common.util.LazyOptional.of(() -> fluidHandler(side)).cast();
+        }
+        if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY) {
+            return net.minecraftforge.common.util.LazyOptional.of(() -> energyHandler(side)).cast();
+        }
+        if (capability == mekanism.common.capabilities.Capabilities.GAS_HANDLER) {
+            return net.minecraftforge.common.util.LazyOptional.of(() -> chemicalHandler(side)).cast();
+        }
+        return super.getCapability(capability, side);
+    }
+
+    /** 1.20.1 stacks mutate their amount, so copy before changing it. */
+    private static GasStack amount(GasStack stack, long value) {
+        GasStack copy = stack.copy();
+        copy.setAmount(value);
+        return copy;
+    }
+
+    private static FluidStack amount(FluidStack stack, int value) {
+        FluidStack copy = stack.copy();
+        copy.setAmount(value);
+        return copy;
     }
 }
