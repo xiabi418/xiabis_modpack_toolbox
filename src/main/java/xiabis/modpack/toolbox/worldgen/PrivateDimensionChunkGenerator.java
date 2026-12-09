@@ -64,7 +64,7 @@ public final class PrivateDimensionChunkGenerator extends NoiseBasedChunkGenerat
     }
 
     @Override
-    public CompletableFuture<ChunkAccess> fillFromNoise(net.minecraft.util.thread.ProcessorMailbox<Runnable> executor,
+    public CompletableFuture<ChunkAccess> fillFromNoise(java.util.concurrent.Executor executor,
             Blender blender, RandomState randomState, StructureManager structureManager, ChunkAccess chunk) {
         return super.fillFromNoise(executor, blender, randomState, structureManager, chunk)
                 .thenApply(generated -> {
@@ -94,7 +94,7 @@ public final class PrivateDimensionChunkGenerator extends NoiseBasedChunkGenerat
 
     /** The native decoration hook delegates here so biome and structure registries stay shared. */
     public boolean allowsBiomeFeature(Holder<ConfiguredFeature<?, ?>> feature) {
-        return mode != Mode.END || !(feature.is(net.minecraft.data.worldgen.features.EndFeatures.END_PLATFORM) || feature.is(EndFeatures.END_SPIKE));
+        return mode != Mode.END || !(feature.is(net.minecraft.data.worldgen.features.EndFeatures.END_PLATFORM) || feature.is(net.minecraft.data.worldgen.features.EndFeatures.END_SPIKE));
     }
 
     private static void clearAncientCitySpace(WorldGenRegion region, StructureManager structures, ChunkAccess chunk) {

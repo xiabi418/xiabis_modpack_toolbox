@@ -31,7 +31,7 @@ public final class ModBlocks {
     public static final RegistryObject<Block> TIME_LAYER = registerBlock("time_layer", Block::new,
             BlockBehaviour.Properties.of().noCollission().noOcclusion().strength(-1.0F, 3_600_000.0F)
                     .noLootTable().isViewBlocking((state, level, pos) -> false)
-                    .isSuffocating((state, level, pos) -> false).noTerrainParticles());
+                    .isSuffocating((state, level, pos) -> false));
 
     public static final RegistryObject<Block> COMPRESSED_CONDENSER = ModList.get().isLoaded("ae2")
             ? registerBlock("compressed_condenser", CompressedCondenserBlock::new,
