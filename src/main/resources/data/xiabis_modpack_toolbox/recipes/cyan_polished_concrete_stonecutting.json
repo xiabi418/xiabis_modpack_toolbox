@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:cyan_concrete"
+  },
+  "result": "xiabis_modpack_toolbox:cyan_polished_concrete",
+  "count": 1
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "xiabis_modpack_toolbox:polished_concrete"
+    },
+    "C": {
+      "item": "minecraft:cobblestone"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "xiabis_modpack_toolbox:floor_builder"
+  }
+}

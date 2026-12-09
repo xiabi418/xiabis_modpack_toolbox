@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CCC",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:magenta_concrete"
+    }
+  },
+  "result": {
+    "count": 9,
+    "item": "xiabis_modpack_toolbox:magenta_polished_concrete"
+  }
+}

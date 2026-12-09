@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CPC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:cobblestone"
+    },
+    "P": {
+      "item": "xiabis_modpack_toolbox:glowing_red_polished_concrete"
+    }
+  },
+  "result": {
+    "count": 9,
+    "item": "xiabis_modpack_toolbox:glowing_red_polished_concrete"
+  }
+}

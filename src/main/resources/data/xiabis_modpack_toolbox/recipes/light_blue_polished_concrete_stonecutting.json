@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:light_blue_concrete"
+  },
+  "result": "xiabis_modpack_toolbox:light_blue_polished_concrete",
+  "count": 1
+}

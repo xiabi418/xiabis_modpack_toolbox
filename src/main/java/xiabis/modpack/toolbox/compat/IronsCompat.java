@@ -42,7 +42,10 @@ public final class IronsCompat {
         }
     }
 
-    @SuppressWarnings("unchecked")
+    /**
+     * 1.20.1 Iron's Spellbooks exposes the attributes as {@code RegistryObject<Attribute>}, while
+     * later versions hand out the attribute (or a holder) directly. Resolve every shape.
+     */
     private static Attribute holder(Class<?> registry, String name)
             throws ReflectiveOperationException {
         Field field = registry.getField(name);
@@ -50,7 +53,17 @@ public final class IronsCompat {
             return null;
         }
         Object value = field.get(null);
-        return value instanceof Attribute attribute ? attribute : null;
+        if (value instanceof Attribute attribute) {
+            return attribute;
+        }
+        if (value instanceof net.minecraftforge.registries.RegistryObject<?> object) {
+            Object resolved = object.get();
+            return resolved instanceof Attribute attribute ? attribute : null;
+        }
+        if (value instanceof net.minecraft.core.Holder<?> holder) {
+            return holder.value() instanceof Attribute attribute ? attribute : null;
+        }
+        return null;
     }
 
     /** True when every attribute this mod wants to touch exists. */

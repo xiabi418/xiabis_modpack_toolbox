@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "xiabis_modpack_toolbox:white_polished_concrete"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "xiabis_modpack_toolbox:glowing_white_polished_concrete"
+  }
+}

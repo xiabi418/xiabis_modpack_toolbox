@@ -1,6 +1,6 @@
 {
-  "neoforge:conditions": [
-    { "type": "neoforge:mod_loaded", "modid": "apotheosis" }
+  "forge:conditions": [
+    { "type": "forge:mod_loaded", "modid": "apotheosis" }
   ],
   "values": {
     "xiabis_modpack_toolbox:omni_tool": "apotheosis:breaker",

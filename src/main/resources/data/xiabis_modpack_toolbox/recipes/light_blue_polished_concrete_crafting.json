@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CCC",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:light_blue_concrete"
+    }
+  },
+  "result": {
+    "count": 9,
+    "item": "xiabis_modpack_toolbox:light_blue_polished_concrete"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:pink_concrete"
+  },
+  "result": "xiabis_modpack_toolbox:pink_polished_concrete",
+  "count": 1
+}

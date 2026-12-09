@@ -1,0 +1,31 @@
+{
+  "type": "xiabis_modpack_toolbox:container_upgrade",
+  "category": "misc",
+  "forge:conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "sophisticatedbackpacks"
+    }
+  ],
+  "pattern": [
+    "DDD",
+    "DBD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "B": {
+      "item": "sophisticatedbackpacks:diamond_backpack"
+    }
+  },
+  "result": {
+    "count": 1,
+    "components": {
+      "sophisticatedcore:number_of_inventory_slots": 4096,
+      "sophisticatedcore:number_of_upgrade_slots": 15
+    },
+    "item": "sophisticatedbackpacks:netherite_backpack"
+  }
+}

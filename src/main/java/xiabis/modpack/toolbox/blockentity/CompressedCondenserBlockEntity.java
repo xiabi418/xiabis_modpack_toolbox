@@ -186,8 +186,9 @@ public final class CompressedCondenserBlockEntity extends AENetworkBlockEntity i
         tag.putBoolean("ActiveOutput", activeOutput);
         tag.putBoolean("Singularity", singularityMode);
     }
-    @Override public void load(CompoundTag tag) {
-        super.load(tag);
+    /** AE2 1.20.1 marks BlockEntity#load final, so it reads through AE's own loadTag hook. */
+    @Override public void loadTag(CompoundTag tag) {
+        super.loadTag(tag);
         filters.deserializeNBT(tag.getCompound("Filters"));
         cards.deserializeNBT(tag.getCompound("Cards"));
         disk = ItemStack.of(tag.getCompound("Disk"));

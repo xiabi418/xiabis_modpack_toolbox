@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:magenta_concrete"
+  },
+  "result": "xiabis_modpack_toolbox:magenta_polished_concrete",
+  "count": 1
+}

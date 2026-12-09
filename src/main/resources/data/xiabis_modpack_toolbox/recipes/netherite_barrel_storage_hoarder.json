@@ -1,0 +1,31 @@
+{
+  "type": "xiabis_modpack_toolbox:container_upgrade",
+  "category": "misc",
+  "forge:conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "sophisticatedstorage"
+    }
+  ],
+  "pattern": [
+    "DDD",
+    "DBD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "B": {
+      "item": "sophisticatedstorage:diamond_barrel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "components": {
+      "sophisticatedcore:number_of_inventory_slots": 8192,
+      "sophisticatedcore:number_of_upgrade_slots": 15
+    },
+    "item": "sophisticatedstorage:netherite_barrel"
+  }
+}

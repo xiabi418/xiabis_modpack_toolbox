@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "PEP",
+    "MQM"
+  ],
+  "key": {
+    "S": {
+      "item": "ae2:singularity"
+    },
+    "C": {
+      "item": "ae2:cell_component_256k"
+    },
+    "P": {
+      "item": "ae2:spatial_cell_component_128"
+    },
+    "E": {
+      "item": "ae2:engineering_processor"
+    },
+    "M": {
+      "item": "ae2:sky_stone_block"
+    },
+    "Q": {
+      "item": "ae2:quartz_block"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "xiabis_modpack_toolbox:infinite_storage_component"
+  },
+  "forge:conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
+}
