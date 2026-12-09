@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.PacketDistributor;
 import xiabis.modpack.toolbox.compat.mekanism.FuelIngredientRenderer;
 import xiabis.modpack.toolbox.fuel.FuelMode;
 import xiabis.modpack.toolbox.fuel.FuelProduction;
@@ -49,7 +48,7 @@ public final class NuclearFuelScreen extends AbstractContainerScreen<NuclearFuel
     private void applySpeed(int value) {
         int clamped = FuelProduction.clampRate(value);
         speed.setValue(Integer.toString(clamped)); speed.setFocused(false);
-        PacketDistributor.sendToServer(new FuelConfigPayload(17, clamped));
+        xiabis.modpack.toolbox.network.ModNetwork.sendToServer(new FuelConfigPayload(17, clamped));
     }
     private void applySpeed() { if (!speed.getValue().isEmpty()) applySpeed(Integer.parseInt(speed.getValue())); }
     public static String rate(double amount) { return String.format(Locale.ROOT, amount == Math.rint(amount) ? "%,.0f" : "%,.1f", amount); }
@@ -164,7 +163,7 @@ public final class NuclearFuelScreen extends AbstractContainerScreen<NuclearFuel
         if (control != null && (button == 0 || button == 1)) {
             if (control.action == 17) { applySpeed(); return true; }
             if (control.action == 18 || control.action == 19) { applySpeed(control.action == 18 ? FuelProduction.DEFAULT_RATE : FuelProduction.MAX_RATE); return true; }
-            if (control.action != 2 || menu.mode().supportsLiquid()) PacketDistributor.sendToServer(new FuelConfigPayload(control.action, button == 1 ? -1 : 1));
+            if (control.action != 2 || menu.mode().supportsLiquid()) xiabis.modpack.toolbox.network.ModNetwork.sendToServer(new FuelConfigPayload(control.action, button == 1 ? -1 : 1));
             return true;
         }
         if (button == 0 && !menu.getCarried().isEmpty()) {
@@ -172,11 +171,11 @@ public final class NuclearFuelScreen extends AbstractContainerScreen<NuclearFuel
             for (int index = 0; index < inputs.size(); index++) if (inside(x, y, 10, 56 + index * 18, 212, 18)) {
                 var input = inputs.get(index);
                 if (input.kind() != FuelInputDisplay.Kind.ITEM) {
-                    PacketDistributor.sendToServer(new FuelConfigPayload(input.kind() == FuelInputDisplay.Kind.WATER ? 12 : 13 + input.index(), 1));
+                    xiabis.modpack.toolbox.network.ModNetwork.sendToServer(new FuelConfigPayload(input.kind() == FuelInputDisplay.Kind.WATER ? 12 : 13 + input.index(), 1));
                     return true;
                 }
             }
-            if (inside(x, y, 230, 54, 144, 54)) { PacketDistributor.sendToServer(new FuelConfigPayload(16, 1)); return true; }
+            if (inside(x, y, 230, 54, 144, 54)) { xiabis.modpack.toolbox.network.ModNetwork.sendToServer(new FuelConfigPayload(16, 1)); return true; }
         }
         return super.mouseClicked(x, y, button);
     }

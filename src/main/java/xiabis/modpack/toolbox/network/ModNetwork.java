@@ -28,6 +28,11 @@ public final class ModNetwork {
 
     private static int nextId;
 
+    /** Convenience for client screens: 1.20.1 SimpleChannel has no sendToServer shortcut. */
+    public static void sendToServer(Object message) {
+        xiabis.modpack.toolbox.network.ModNetwork.sendToServer(message);
+    }
+
     public static void register() {
         CHANNEL.messageBuilder(SetToolModePayload.class, nextId++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(SetToolModePayload::encode).decoder(SetToolModePayload::decode)

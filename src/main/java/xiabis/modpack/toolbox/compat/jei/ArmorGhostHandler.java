@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.PacketDistributor;
 import xiabis.modpack.toolbox.client.OmniArmorScreen;
 import xiabis.modpack.toolbox.menu.OmniArmorMenu;
 import xiabis.modpack.toolbox.network.SetArmorMarkerPayload;
@@ -40,7 +39,7 @@ public class ArmorGhostHandler implements IGhostIngredientHandler<OmniArmorScree
 
                 @Override
                 public void accept(I ignored) {
-                    PacketDistributor.sendToServer(new SetArmorMarkerPayload(marker, stack.copyWithCount(1)));
+                    xiabis.modpack.toolbox.network.ModNetwork.sendToServer(new SetArmorMarkerPayload(marker, stack.copyWithCount(1)));
                 }
             });
         }

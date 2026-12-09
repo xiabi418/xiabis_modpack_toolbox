@@ -7,7 +7,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
-import net.minecraftforge.network.PacketDistributor;
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.menu.CompressedCondenserMenu;
 import xiabis.modpack.toolbox.network.CondenserConfigPayload;
@@ -40,7 +39,7 @@ final class CompressedCondenserScreen extends AEBaseScreen<CompressedCondenserMe
     }
 
     private static void send(int action) {
-        PacketDistributor.sendToServer(new CondenserConfigPayload(action));
+        xiabis.modpack.toolbox.network.ModNetwork.sendToServer(new CondenserConfigPayload(action));
     }
 
     @Override protected boolean shouldAddToolbar() { return false; }

@@ -7,7 +7,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.PacketDistributor;
 import xiabis.modpack.toolbox.item.OmniToolItem;
 import xiabis.modpack.toolbox.item.ToolMode;
 import xiabis.modpack.toolbox.network.SetToolModePayload;
@@ -75,7 +74,7 @@ public class OmniToolScreen extends Screen {
     }
 
     private void send() {
-        PacketDistributor.sendToServer(new SetToolModePayload(this.mode.ordinal(), this.silk));
+        xiabis.modpack.toolbox.network.ModNetwork.sendToServer(new SetToolModePayload(this.mode.ordinal(), this.silk));
     }
 
     @Override

@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraftforge.network.PacketDistributor;
 
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.menu.OmniGreenhouseMenu;
@@ -150,7 +149,7 @@ public class OmniGreenhouseScreen extends AbstractContainerScreen<OmniGreenhouse
         Button hovered = buttonAt(mouseX, mouseY);
         if (hovered != null && (button == 0 || button == 1) && hovered.action() != ACTION_INFO) {
             int direction = button == 1 ? -1 : 1;
-            PacketDistributor.sendToServer(new GreenhouseConfigPayload(hovered.action(), direction));
+            xiabis.modpack.toolbox.network.ModNetwork.sendToServer(new GreenhouseConfigPayload(hovered.action(), direction));
             return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);

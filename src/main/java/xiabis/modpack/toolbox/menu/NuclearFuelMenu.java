@@ -15,7 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.items.SlotItemHandler;
-import net.minecraftforge.network.PacketDistributor;
 import xiabis.modpack.toolbox.block.NuclearFuelBlock;
 import xiabis.modpack.toolbox.blockentity.NuclearFuelBlockEntity;
 import xiabis.modpack.toolbox.fuel.FuelFaceMode;

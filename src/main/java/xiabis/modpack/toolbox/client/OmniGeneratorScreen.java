@@ -9,7 +9,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraftforge.network.PacketDistributor;
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.menu.OmniGeneratorMenu;
 import xiabis.modpack.toolbox.network.GeneratorConfigPayload;
@@ -152,7 +151,7 @@ public class OmniGeneratorScreen extends AbstractContainerScreen<OmniGeneratorMe
         Button hovered = buttonAt(mouseX, mouseY);
         if (hovered != null && (button == 0 || button == 1)) {
             int direction = button == 1 ? -1 : 1;
-            PacketDistributor.sendToServer(new GeneratorConfigPayload(hovered.action(), direction));
+            xiabis.modpack.toolbox.network.ModNetwork.sendToServer(new GeneratorConfigPayload(hovered.action(), direction));
             return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);
