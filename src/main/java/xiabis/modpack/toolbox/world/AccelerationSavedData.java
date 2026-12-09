@@ -37,11 +37,10 @@ public final class AccelerationSavedData extends SavedData {
     private final Map<BlockPos, Entry> entries = new HashMap<>();
 
     public static AccelerationSavedData get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(
-                new SavedData.Factory<>(AccelerationSavedData::new, AccelerationSavedData::load), FILE_ID);
+        return level.getDataStorage().computeIfAbsent(AccelerationSavedData::load, AccelerationSavedData::new, FILE_ID);
     }
 
-    public static AccelerationSavedData load(CompoundTag tag, HolderLookup.Provider registries) {
+    public static AccelerationSavedData load(CompoundTag tag) {
         AccelerationSavedData data = new AccelerationSavedData();
         ListTag list = tag.getList("Entries", Tag.TAG_COMPOUND);
         for (int i = 0; i < list.size(); i++) {
@@ -53,7 +52,7 @@ public final class AccelerationSavedData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    public CompoundTag save(CompoundTag tag) {
         ListTag list = new ListTag();
         for (Map.Entry<BlockPos, Entry> entry : this.entries.entrySet()) {
             CompoundTag nbt = new CompoundTag();

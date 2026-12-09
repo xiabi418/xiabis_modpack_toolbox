@@ -69,10 +69,12 @@ public final class GameEvents {
             ItemStack usedTotem = totem.copy();
             EquipmentSlot slot = hand == InteractionHand.MAIN_HAND
                     ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
-            totem.hurtAndBreak(1, entity, slot);
+            totem.hurtAndBreak(1, entity, e -> { });
 
             entity.setHealth(1.0F);
-            entity.removeEffectsCuredBy(EffectCures.PROTECTED_BY_TOTEM);
+            entity.getActiveEffects().stream()
+                    .filter(effect -> effect.getEffect().getCategory() == net.minecraft.world.effect.MobEffectCategory.HARMFUL)
+                    .map(effect -> effect.getEffect()).toList().forEach(entity::removeEffect);
             entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 900, 1));
             entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
             entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 800, 0));
@@ -129,7 +131,7 @@ public final class GameEvents {
         ItemStack output = left.copy();
         EnchantmentHelper.setEnchantments(merged, output);
         event.setOutput(output);
-        event.setCost(Math.max(1L, merged.values().stream().mapToLong(Integer::longValue).sum() / 2L));
+        event.setCost((int) Math.max(1L, merged.values().stream().mapToLong(Integer::longValue).sum() / 2L));
         event.setMaterialCost(0);
     }
 
