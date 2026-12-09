@@ -52,7 +52,7 @@ public record DimensionReturnPoint(ResourceLocation dimension, double x, double 
         if (!root.contains(key)) {
             return null;
         }
-        return load(ResourceLocation.parse(key.replace('/', ':')), root.getCompound(key));
+        return load(new net.minecraft.resources.ResourceLocation(key.replace('/', ':')), root.getCompound(key));
     }
 
     public boolean teleport(ServerPlayer player) {

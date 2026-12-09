@@ -97,7 +97,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
         for (int slot = 0; slot < chemicals.length; slot++) {
             int index = slot;
             chemicals[slot] = ChemicalTankBuilder.GAS.input(TANK_CAPACITY,
-                    stack -> stack.getType().getRegistryName().toString().equals(CHEMICAL_INPUTS[index]), this::setChanged);
+                    gas -> gas.getRegistryName().toString().equals(CHEMICAL_INPUTS[index]), this::setChanged);
         }
         for (int slot = 0; slot < fuels.length; slot++) fuels[slot] = ChemicalTankBuilder.GAS.output(TANK_CAPACITY, this::setChanged);
         for (int slot = 0; slot < liquidFuels.length; slot++) {
@@ -247,13 +247,13 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
                 if (source != null) MachineFluidTransfer.pull(source, water, net.minecraft.world.level.material.Fluids.WATER);
             }
             if (face.chemical()) {
-                IGasHandler source = xiabis.modpack.toolbox.util.Caps.get(level, mekanism.common.capabilities.Capabilities.GAS_HANDLER.block(), neighbour, opposite);
+                IGasHandler source = xiabis.modpack.toolbox.util.Caps.get(level, mekanism.common.capabilities.Capabilities.GAS_HANDLER, neighbour, opposite);
                 if (source != null) for (int index = 0; index < 3; index++) {
                     long amount = Math.min(chemicals[index].getNeeded(), 100_000);
                     if (amount <= 0) continue;
                     GasStack offer = source.extractChemical(chemicalStack(CHEMICAL_INPUTS[index], amount), Action.SIMULATE);
                     long accepted = offer.getAmount() - chemicals[index].insert(offer, Action.SIMULATE, AutomationType.INTERNAL).getAmount();
-                    if (accepted > 0) chemicals[index].insert(source.extractChemical(offer.copyWithAmount(accepted), Action.EXECUTE), Action.EXECUTE, AutomationType.INTERNAL);
+                    if (accepted > 0) chemicals[index].insert(source.extractChemical(offer.withAmount(accepted), Action.EXECUTE), Action.EXECUTE, AutomationType.INTERNAL);
                 }
             }
             if (face.energy() && energy.stored < energy.capacity()) {
@@ -275,18 +275,18 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
                     FluidStack offer = liquidFuel(mode).drain(100_000, IFluidHandler.FluidAction.SIMULATE);
                     int accepted = target.fill(offer, IFluidHandler.FluidAction.SIMULATE);
                     if (accepted > 0) {
-                        int inserted = target.fill(offer.copyWithAmount(accepted), IFluidHandler.FluidAction.EXECUTE);
+                        int inserted = target.fill(offer.withAmount(accepted), IFluidHandler.FluidAction.EXECUTE);
                         liquidFuel(mode).drain(inserted, IFluidHandler.FluidAction.EXECUTE);
                     }
                 }
             } else if (!liquid() && face(side).chemicalOutput()) {
-                IGasHandler target = xiabis.modpack.toolbox.util.Caps.get(level, mekanism.common.capabilities.Capabilities.GAS_HANDLER.block(), worldPosition.relative(side), side.getOpposite());
+                IGasHandler target = xiabis.modpack.toolbox.util.Caps.get(level, mekanism.common.capabilities.Capabilities.GAS_HANDLER, worldPosition.relative(side), side.getOpposite());
                 IGasTank source = fuels[mode.ordinal()];
                 if (target != null && !source.isEmpty()) {
-                    GasStack offer = source.getStack().copyWithAmount(Math.min(source.getStored(), 100_000));
+                    GasStack offer = source.getStack().withAmount(Math.min(source.getStored(), 100_000));
                     long accepted = offer.getAmount() - target.insertChemical(offer, Action.SIMULATE).getAmount();
                     if (accepted > 0) {
-                        long inserted = accepted - target.insertChemical(offer.copyWithAmount(accepted), Action.EXECUTE).getAmount();
+                        long inserted = accepted - target.insertChemical(offer.withAmount(accepted), Action.EXECUTE).getAmount();
                         source.shrinkStack(inserted, Action.EXECUTE);
                     }
                 }
@@ -363,8 +363,8 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
         return state;
     }
     public static GasStack chemicalStack(String id, long amount) {
-        ResourceLocation key = ResourceLocation.parse(id);
-        return MekanismAPI.GAS_REGISTRY.containsKey(key) ? MekanismAPI.GAS_REGISTRY.get(key).getStack(amount) : GasStack.EMPTY;
+        ResourceLocation key = new net.minecraft.resources.ResourceLocation(id);
+        return MekanismAPI.gasRegistry().containsKey(key) ? MekanismAPI.gasRegistry().getValue(key).getStack(amount) : GasStack.EMPTY;
     }
     public void transferCarried(NuclearFuelMenu menu, int action) {
         ItemStack carried = menu.getCarried();
@@ -375,11 +375,11 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
             if (action == 12) {
                 FluidStack offer = handler.drain(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, TANK_CAPACITY), IFluidHandler.FluidAction.SIMULATE);
                 int accepted = water.fill(offer, IFluidHandler.FluidAction.SIMULATE);
-                if (accepted > 0) water.fill(handler.drain(offer.copyWithAmount(accepted), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
+                if (accepted > 0) water.fill(handler.drain(offer.withAmount(accepted), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
             } else {
                 FluidStack offer = liquidFuel(mode).drain(TANK_CAPACITY, IFluidHandler.FluidAction.SIMULATE);
                 int accepted = handler.fill(offer, IFluidHandler.FluidAction.SIMULATE);
-                if (accepted > 0) liquidFuel(mode).drain(handler.fill(offer.copyWithAmount(accepted), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
+                if (accepted > 0) liquidFuel(mode).drain(handler.fill(offer.withAmount(accepted), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
             }
             menu.setCarried(handler.getContainer());
         } else {
@@ -389,17 +389,17 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
                 int index = action - 13;
                 GasStack offer = handler.extractChemical(chemicalStack(CHEMICAL_INPUTS[index], chemicals[index].getNeeded()), Action.SIMULATE);
                 long accepted = offer.getAmount() - chemicals[index].insert(offer, Action.SIMULATE, AutomationType.INTERNAL).getAmount();
-                if (accepted > 0) chemicals[index].insert(handler.extractChemical(offer.copyWithAmount(accepted), Action.EXECUTE), Action.EXECUTE, AutomationType.INTERNAL);
+                if (accepted > 0) chemicals[index].insert(handler.extractChemical(offer.withAmount(accepted), Action.EXECUTE), Action.EXECUTE, AutomationType.INTERNAL);
             } else if (action == 16 && !liquid()) {
                 GasStack offer = fuels[mode.ordinal()].getStack().copy();
                 long accepted = offer.getAmount() - handler.insertChemical(offer, Action.SIMULATE).getAmount();
-                if (accepted > 0) fuels[mode.ordinal()].shrinkStack(accepted - handler.insertChemical(offer.copyWithAmount(accepted), Action.EXECUTE).getAmount(), Action.EXECUTE);
+                if (accepted > 0) fuels[mode.ordinal()].shrinkStack(accepted - handler.insertChemical(offer.withAmount(accepted), Action.EXECUTE).getAmount(), Action.EXECUTE);
             }
         }
         menu.broadcastChanges();
     }
     public static FluidStack liquidStack(FuelMode mode, int amount) {
-        ResourceLocation key = ResourceLocation.parse(mode.chemical());
+        ResourceLocation key = new net.minecraft.resources.ResourceLocation(mode.chemical());
         return BuiltInRegistries.FLUID.containsKey(key) ? new FluidStack(BuiltInRegistries.FLUID.get(key), amount) : FluidStack.EMPTY;
     }
     @Override public Component getDisplayName() { return Component.translatable("block.xiabis_modpack_toolbox.nuclear_fuel_synthesizer"); }

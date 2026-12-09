@@ -26,7 +26,7 @@ public final class OmniFluidTankBlockItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
         CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
         if (data == null || !data.contains("Fluids")) return;
@@ -37,7 +37,7 @@ public final class OmniFluidTankBlockItem extends BlockItem {
             Fluid fluid;
             try {
                 fluid = BuiltInRegistries.FLUID.get(
-                        net.minecraft.resources.ResourceLocation.parse(entry.getString("Id")));
+                        new net.minecraft.resources.ResourceLocation(entry.getString("Id")));
             } catch (RuntimeException ignored) {
                 continue;
             }

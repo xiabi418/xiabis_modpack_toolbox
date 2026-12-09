@@ -59,7 +59,7 @@ public final class OmniFluidTankBlockEntity extends BlockEntity {
             Fluid fluid;
             try {
                 fluid = net.minecraft.core.registries.BuiltInRegistries.FLUID.get(
-                        net.minecraft.resources.ResourceLocation.parse(fluidTag.getString("Id")));
+                        new net.minecraft.resources.ResourceLocation(fluidTag.getString("Id")));
             } catch (RuntimeException ignored) {
                 continue;
             }

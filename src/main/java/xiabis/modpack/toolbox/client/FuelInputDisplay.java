@@ -27,7 +27,7 @@ public final class FuelInputDisplay {
         public String stock() { return stored + (kind == Kind.ITEM ? "" : " mB"); }
     }
     private FuelInputDisplay() { }
-    public static ItemStack material(int index) { return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(MATERIALS[index]))); }
+    public static ItemStack material(int index) { return new ItemStack(BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(MATERIALS[index]))); }
     public static Component materialName(int index) {
         ItemStack stack = material(index);
         return stack.isEmpty() ? Component.translatable(PREFIX + "material." + index) : stack.getHoverName();

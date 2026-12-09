@@ -30,7 +30,7 @@ public final class FuelBenchmark {
                 1.0 / EnergyUnit.FORGE_ENERGY.getConversion(), costs);
     }
     private static long usage(String id, long fallback) {
-        AttributeEnergy energy = Attribute.get(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id)), AttributeEnergy.class);
+        AttributeEnergy energy = Attribute.get(BuiltInRegistries.BLOCK.get(new net.minecraft.resources.ResourceLocation(id)), AttributeEnergy.class);
         return energy == null ? fallback : energy.getUsage();
     }
 }

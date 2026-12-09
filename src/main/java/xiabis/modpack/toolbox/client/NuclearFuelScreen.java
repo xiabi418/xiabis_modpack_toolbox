@@ -85,7 +85,7 @@ public final class NuclearFuelScreen extends AbstractContainerScreen<NuclearFuel
         for (int slot = 0; slot < 8; slot++) if (!menu.getSlot(slot).hasItem()) {
             if (slot < 5 && menu.value(22 + slot) == 0) continue;
             String id = slot < 5 ? FuelInputDisplay.MATERIALS[slot] : UPGRADES[slot - 5];
-            ItemStack hint = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));
+            ItemStack hint = new ItemStack(BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(id)));
             if (!hint.isEmpty()) {
                 var target = menu.getSlot(slot);
                 graphics.renderFakeItem(hint, leftPos + target.x, topPos + target.y);

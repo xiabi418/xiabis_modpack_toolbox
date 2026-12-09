@@ -80,7 +80,7 @@ public final class NuclearFuelJei {
                 switch (input.kind()) {
                     case ITEM -> {
                         List<ItemStack> alternatives = new ArrayList<>();
-                        BuiltInRegistries.ITEM.getTag(TagKey.create(Registries.ITEM, ResourceLocation.parse(BulkFuelInventory.TAGS[input.index()])))
+                        BuiltInRegistries.ITEM.getTag(TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation(BulkFuelInventory.TAGS[input.index()])))
                                 .ifPresent(tag -> tag.forEach(item -> alternatives.add(new ItemStack(item, 1))));
                         slot.addItemStacks(alternatives).addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable(PREFIX + "jei.item_count", input.amount())));
                     }
@@ -89,9 +89,9 @@ public final class NuclearFuelJei {
                 }
             }
             if (display.upgrades() > 0) builder.addSlot(RecipeIngredientRole.CATALYST, 252, 148).setStandardSlotBackground()
-                    .addItemStack(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("mekanism:upgrade_chemical")), display.upgrades()));
+                    .addItemStack(new ItemStack(BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation("mekanism:upgrade_chemical")), display.upgrades()));
             if (display.recipe().mode().supportsLiquid()) builder.addSlot(RecipeIngredientRole.CATALYST, 280, 148).setStandardSlotBackground()
-                    .addItemStack(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("mekanism_extras:upgrade_ionic_membrane"))));
+                    .addItemStack(new ItemStack(BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation("mekanism_extras:upgrade_ionic_membrane"))));
             var output = builder.addOutputSlot(252, 32).setOutputSlotBackground();
             if (display.liquid()) {
                 var stack = NuclearFuelBlockEntity.liquidStack(display.recipe().mode(), display.recipe().output());

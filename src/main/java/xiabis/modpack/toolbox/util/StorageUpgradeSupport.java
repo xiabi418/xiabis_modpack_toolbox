@@ -35,9 +35,9 @@ public final class StorageUpgradeSupport {
             BARREL_ID, "容量不足恐惧症");
 
     private static final ResourceLocation INVENTORY_SLOTS =
-            ResourceLocation.parse("sophisticatedcore:number_of_inventory_slots");
+            new net.minecraft.resources.ResourceLocation("sophisticatedcore:number_of_inventory_slots");
     private static final ResourceLocation UPGRADE_SLOT_COUNT =
-            ResourceLocation.parse("sophisticatedcore:number_of_upgrade_slots");
+            new net.minecraft.resources.ResourceLocation("sophisticatedcore:number_of_upgrade_slots");
 
     private StorageUpgradeSupport() {
     }
@@ -76,7 +76,7 @@ public final class StorageUpgradeSupport {
         if (ModList.get() != null && !ModList.get().isLoaded(itemId.substring(0, itemId.indexOf(':')))) {
             return ItemStack.EMPTY;
         }
-        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemId));
+        Item item = BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(itemId));
         if (item == Items.AIR) {
             return ItemStack.EMPTY;
         }
