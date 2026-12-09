@@ -26,7 +26,7 @@ public final class ModPotions {
     public static final RegistryObject<Potion> FLIGHT =
             POTIONS.register("flight", () -> ApothicCompat.flyingEffect()
                     .map(effect -> new Potion(FLIGHT_NAME,
-                            new MobEffectInstance(effect, FLIGHT_DURATION_TICKS, 0)))
+                            new MobEffectInstance(effect.value(), FLIGHT_DURATION_TICKS, 0)))
                     .orElseGet(() -> new Potion(FLIGHT_NAME)));
 
     public static boolean hasFlightEffect() {

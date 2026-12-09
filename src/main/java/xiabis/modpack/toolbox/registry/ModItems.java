@@ -35,9 +35,10 @@ public final class ModItems {
         return ITEMS.register(name, () -> factory.apply(properties));
     }
 
-    private static RegistryObject<BlockItem> registerSimpleBlockItem(net.minecraft.world.level.block.Block block) {
-        return ITEMS.register(net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(block).getPath(),
-                () -> new BlockItem(block, new Item.Properties()));
+    private static RegistryObject<BlockItem> registerSimpleBlockItem(
+            net.minecraftforge.registries.RegistryObject<? extends net.minecraft.world.level.block.Block> block) {
+        return ITEMS.register(block.getId().getPath(),
+                () -> new BlockItem(block.get(), new Item.Properties()));
     }
 
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
@@ -73,7 +74,8 @@ public final class ModItems {
 
     public static final RegistryObject<BlockItem> OMNI_GENERATOR_ITEM = registerSimpleBlockItem(ModBlocks.OMNI_GENERATOR);
     public static final RegistryObject<BlockItem> NUCLEAR_FUEL_ITEM = ModList.get().isLoaded("mekanism")
-            ? registerSimpleBlockItem(ModBlocks.NUCLEAR_FUEL, new Item.Properties().stacksTo(1)) : null;
+            ? ITEMS.register("nuclear_fuel_synthesizer",
+                    () -> new BlockItem(ModBlocks.NUCLEAR_FUEL.get(), new Item.Properties().stacksTo(1))) : null;
 
     public static final RegistryObject<BlockItem> OMNI_FLUID_TANK_ITEM = registerItem("omni_fluid_tank",
             properties -> new OmniFluidTankBlockItem(ModBlocks.OMNI_FLUID_TANK.get(), properties), new Item.Properties());

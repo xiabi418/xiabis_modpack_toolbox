@@ -2,10 +2,8 @@ package xiabis.modpack.toolbox.compat;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
-import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraftforge.fml.ModList;
-import org.jetbrains.annotations.Nullable;
 
 /**
  * Reflection based access to the attributes Iron's Spellbooks registers. The dependency is
@@ -17,14 +15,10 @@ public final class IronsCompat {
             "io.redspace.ironsspellbooks.api.registry.AttributeRegistry";
 
     private static boolean resolved;
-    @Nullable
-    private static Holder<Attribute> spellPower;
-    @Nullable
-    private static Holder<Attribute> maxMana;
-    @Nullable
-    private static Holder<Attribute> cooldownReduction;
-    @Nullable
-    private static Holder<Attribute> manaRegen;
+    private static Attribute spellPower;
+    private static Attribute maxMana;
+    private static Attribute cooldownReduction;
+    private static Attribute manaRegen;
 
     private static void resolve() {
         if (resolved) {
@@ -36,10 +30,10 @@ public final class IronsCompat {
         }
         try {
             Class<?> registry = Class.forName(ATTRIBUTE_REGISTRY);
-            spellPower = holder(registry, "SPELL_POWER");
-            maxMana = holder(registry, "MAX_MANA");
-            cooldownReduction = holder(registry, "COOLDOWN_REDUCTION");
-            manaRegen = holder(registry, "MANA_REGEN");
+            spellPower = attribute(registry, "SPELL_POWER");
+            maxMana = attribute(registry, "MAX_MANA");
+            cooldownReduction = attribute(registry, "COOLDOWN_REDUCTION");
+            manaRegen = attribute(registry, "MANA_REGEN");
         } catch (ReflectiveOperationException | LinkageError exception) {
             spellPower = null;
             maxMana = null;
@@ -49,15 +43,14 @@ public final class IronsCompat {
     }
 
     @SuppressWarnings("unchecked")
-    @Nullable
-    private static Holder<Attribute> holder(Class<?> registry, String name)
+    private static Attribute holder(Class<?> registry, String name)
             throws ReflectiveOperationException {
         Field field = registry.getField(name);
         if (!Modifier.isStatic(field.getModifiers())) {
             return null;
         }
         Object value = field.get(null);
-        return value instanceof Holder<?> holder ? (Holder<Attribute>) holder : null;
+        return value instanceof Holder<?> holder ? (Attribute) holder : null;
     }
 
     /** True when every attribute this mod wants to touch exists. */
@@ -66,26 +59,22 @@ public final class IronsCompat {
         return spellPower != null && maxMana != null && cooldownReduction != null && manaRegen != null;
     }
 
-    @Nullable
-    public static Holder<Attribute> spellPower() {
+    public static Attribute spellPower() {
         resolve();
         return spellPower;
     }
 
-    @Nullable
-    public static Holder<Attribute> maxMana() {
+    public static Attribute maxMana() {
         resolve();
         return maxMana;
     }
 
-    @Nullable
-    public static Holder<Attribute> cooldownReduction() {
+    public static Attribute cooldownReduction() {
         resolve();
         return cooldownReduction;
     }
 
-    @Nullable
-    public static Holder<Attribute> manaRegen() {
+    public static Attribute manaRegen() {
         resolve();
         return manaRegen;
     }
