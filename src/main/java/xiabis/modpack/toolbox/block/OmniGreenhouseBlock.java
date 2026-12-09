@@ -87,13 +87,13 @@ public class OmniGreenhouseBlock extends BaseEntityBlock {
         }
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof OmniGreenhouseBlockEntity generator && player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(generator, buffer -> buffer.writeBlockPos(pos));
+            serverPlayer.openMenu(generator);
         }
         return InteractionResult.CONSUME;
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && !level.isClientSide()) {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity instanceof OmniGreenhouseBlockEntity generator) {

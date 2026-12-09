@@ -88,7 +88,7 @@ public class OmniDiggerBlock extends BaseEntityBlock {
         }
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof OmniDiggerBlockEntity digger && player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(digger, buffer -> buffer.writeBlockPos(pos));
+            serverPlayer.openMenu(digger);
         }
         return InteractionResult.CONSUME;
     }
@@ -102,7 +102,7 @@ public class OmniDiggerBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && !level.isClientSide()) {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity instanceof OmniDiggerBlockEntity digger) {

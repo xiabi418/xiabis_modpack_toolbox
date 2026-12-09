@@ -27,7 +27,7 @@ public final class CompressedCondenserBlock extends BaseEntityBlock {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
         if (!level.isClientSide && !state.is(replacement.getBlock())
                 && level.getBlockEntity(pos) instanceof CompressedCondenserBlockEntity condenser) {
             popResource(level, pos, condenser.takeDisk());

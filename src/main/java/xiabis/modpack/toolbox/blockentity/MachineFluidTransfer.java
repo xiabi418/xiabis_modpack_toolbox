@@ -16,7 +16,7 @@ final class MachineFluidTransfer {
         if (offer.isEmpty() || offer.getFluid() != fluid) return;
         int accepted = target.fill(offer, FluidAction.SIMULATE);
         if (accepted > 0) {
-            FluidStack drained = source.drain(offer.withAmount(accepted), FluidAction.EXECUTE);
+            FluidStack drained = source.drain(xiabis.modpack.toolbox.util.Stacks.withAmount(offer, accepted), FluidAction.EXECUTE);
             target.fill(drained, FluidAction.EXECUTE);
         }
     }
