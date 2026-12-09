@@ -27,7 +27,7 @@ public class OmniArmorItem extends ArmorItem implements ICurioItem {
     public static final int DURABILITY = 640;
 
     public OmniArmorItem(Properties properties) {
-        super(xiabis.modpack.toolbox.registry.ModArmorMaterials.OMNI_ARMOR.get(), ArmorItem.Type.HELMET, properties);
+        super(xiabis.modpack.toolbox.registry.ModArmorMaterials.OMNI_ARMOR, ArmorItem.Type.HELMET, properties);
     }
 
     @Override

@@ -50,7 +50,7 @@ public final class IronsCompat {
             return null;
         }
         Object value = field.get(null);
-        return value instanceof Holder<?> holder ? (Attribute) holder : null;
+        return value instanceof Attribute attribute ? attribute : null;
     }
 
     /** True when every attribute this mod wants to touch exists. */

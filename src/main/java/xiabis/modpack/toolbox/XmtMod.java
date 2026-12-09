@@ -10,7 +10,6 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 import xiabis.modpack.toolbox.network.ModNetwork;
-import xiabis.modpack.toolbox.registry.ModArmorMaterials;
 import xiabis.modpack.toolbox.registry.ModBlockEntities;
 import xiabis.modpack.toolbox.registry.ModBlocks;
 import xiabis.modpack.toolbox.registry.ModItems;
@@ -29,7 +28,6 @@ public class XmtMod {
         // Read config/xmt_config before anything registers items: durability values are baked into
         // the item properties at registration time.
         xiabis.modpack.toolbox.config.XmtConfig.load();
-        ModArmorMaterials.ARMOR_MATERIALS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
         ModMenus.MENUS.register(modBus);

@@ -30,7 +30,10 @@ public final class FuelBenchmark {
                 1.0D, costs);
     }
     private static long usage(String id, long fallback) {
-        AttributeEnergy energy = Attribute.get(BuiltInRegistries.BLOCK.get(new net.minecraft.resources.ResourceLocation(id)), AttributeEnergy.class);
-        return energy == null ? fallback : energy.getUsage();
+        // 1.20.1 Mekanism keeps the energy usage on the block's attribute map; fall back to the
+        // documented value when the block is absent or not a Mekanism machine.
+        var block = BuiltInRegistries.BLOCK.get(new net.minecraft.resources.ResourceLocation(id));
+        var attribute = mekanism.common.block.attribute.Attribute.get(block, mekanism.common.block.attribute.AttributeEnergy.class);
+        return attribute == null ? fallback : attribute.getUsage();
     }
 }

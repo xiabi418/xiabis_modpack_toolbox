@@ -10,7 +10,7 @@ public final class FuelProduction {
         public double rate() { return perTick / (double) UNITS_PER_MB; }
         public double batchTicks() { return perBatch / (double) perTick; }
         public long ticksRemaining(long work) {
-            long remaining = perBatch - net.minecraft.util.Mth.clamp(work, 0, perBatch - 1);
+            long remaining = perBatch - Math.max(0L, Math.min(work, perBatch - 1));
             return remaining / perTick + (remaining % perTick == 0 ? 0 : 1);
         }
     }
