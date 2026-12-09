@@ -78,12 +78,12 @@ dependencies {
     compileIfPresent('Mekanism-1.20.1-10.4.16.80.jar')
     compileIfPresent('irons_spellbooks-1.20.1-3.4.0.11.jar')
     compileIfPresent('ApothicAttributes-1.20.1-1.3.7.jar')
-    compileIfPresent('jei-1.20.1-forge-15.20.0.106.jar')
+    compileIfPresent('jei-1.20.1-forge-15.75.0.244.jar')
 
     runIfPresent('ae2-15.4.12.jar')
     runIfPresent('guideme-20.1.11.jar')
     runIfPresent('Mekanism-1.20.1-10.4.16.80.jar')
-    runIfPresent('jei-1.20.1-forge-15.20.0.106.jar')
+    runIfPresent('jei-1.20.1-forge-15.75.0.244.jar')
 }
 
 processResources {

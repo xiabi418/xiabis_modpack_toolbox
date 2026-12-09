@@ -3,7 +3,6 @@ package xiabis.modpack.toolbox.crafting;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
@@ -11,7 +10,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
-import net.minecraft.world.Container;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.level.Level;
 import xiabis.modpack.toolbox.registry.ModRecipes;
 import xiabis.modpack.toolbox.util.StorageUpgradeSupport;
@@ -39,12 +38,12 @@ public class ContainerUpgradeRecipe implements CraftingRecipe {
     }
 
     @Override
-    public boolean matches(Container input, Level level) {
+    public boolean matches(CraftingContainer input, Level level) {
         return this.compose.matches(input, level);
     }
 
     @Override
-    public ItemStack assemble(Container input, RegistryAccess registries) {
+    public ItemStack assemble(CraftingContainer input, RegistryAccess registries) {
         ItemStack result = this.compose.assemble(input, registries);
         ItemStack container = findContainer(input);
         if (!container.isEmpty() && !result.isEmpty()) {
@@ -75,7 +74,7 @@ public class ContainerUpgradeRecipe implements CraftingRecipe {
      * The container is the single ingredient of the pattern that is not a diamond block; the recipes are only
      * ever laid out as a ring of diamond blocks around it.
      */
-    private static ItemStack findContainer(Container input) {
+    private static ItemStack findContainer(CraftingContainer input) {
         for (int slot = 0; slot < input.getContainerSize(); slot++) {
             ItemStack stack = input.getItem(slot);
             if (stack.isEmpty() || stack.is(Items.DIAMOND_BLOCK)) {
@@ -92,7 +91,7 @@ public class ContainerUpgradeRecipe implements CraftingRecipe {
     }
 
     @Override
-    public NonNullList<ItemStack> getRemainingItems(Container input) {
+    public NonNullList<ItemStack> getRemainingItems(CraftingContainer input) {
         return this.compose.getRemainingItems(input);
     }
 
@@ -102,7 +101,7 @@ public class ContainerUpgradeRecipe implements CraftingRecipe {
     }
 
     @Override
-    public CraftingBookCategory craftingBookCategory() {
+    public CraftingBookCategory category() {
         return this.compose.craftingBookCategory();
     }
 
@@ -129,10 +128,5 @@ public class ContainerUpgradeRecipe implements CraftingRecipe {
     @Override
     public boolean isSpecial() {
         return false;
-    }
-
-    @Override
-    public ResourceLocation getId() {
-        return this.compose.getId();
     }
 }
