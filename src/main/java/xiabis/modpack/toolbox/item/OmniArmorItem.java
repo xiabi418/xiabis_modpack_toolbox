@@ -3,11 +3,14 @@ package xiabis.modpack.toolbox.item;
 import java.util.function.Consumer;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.Multimap;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -54,24 +57,20 @@ public class OmniArmorItem extends ArmorItem implements ICurioItem {
      * ("When on Head: +60 Armor / +60 Armor Toughness") instead of custom text.
      */
     @Override
-    public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
-        return ItemAttributeModifiers.builder()
-                .add(Attributes.ARMOR,
-                        new net.minecraft.world.entity.ai.attributes.AttributeModifier(ArmorSupport.ARMOR_ID,
-                                ArmorSupport.ARMOR_BONUS,
-                                net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
-                        EquipmentSlotGroup.HEAD)
-                .add(Attributes.ARMOR_TOUGHNESS,
-                        new net.minecraft.world.entity.ai.attributes.AttributeModifier(ArmorSupport.TOUGHNESS_ID,
-                                ArmorSupport.TOUGHNESS_BONUS,
-                                net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
-                        EquipmentSlotGroup.HEAD)
-                .build();
+    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
+        if (slot != EquipmentSlot.HEAD) {
+            return super.getDefaultAttributeModifiers(slot);
+        }
+        ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
+        builder.put(Attributes.ARMOR, new AttributeModifier(ArmorSupport.ARMOR_ID, "omni_armor_armor",
+                ArmorSupport.ARMOR_BONUS, AttributeModifier.Operation.ADDITION));
+        builder.put(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(ArmorSupport.TOUGHNESS_ID,
+                "omni_armor_toughness", ArmorSupport.TOUGHNESS_BONUS, AttributeModifier.Operation.ADDITION));
+        return builder.build();
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip,
-            TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level level, java.util.List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("tooltip.xiabis_modpack_toolbox.open_config", KeyHints.armorMenu()));
     }
 }

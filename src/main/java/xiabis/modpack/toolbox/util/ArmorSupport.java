@@ -18,11 +18,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.component.Unbreakable;
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.item.OmniArmorItem;
 
@@ -178,19 +174,17 @@ public final class ArmorSupport {
         if (seeded) {
             return;
         }
-        stack.set(DataComponents.UNBREAKABLE, new Unbreakable(true));
-        HolderLookup.RegistryLookup<net.minecraft.world.item.enchantment.Enchantment> lookup =
-                level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-        stack.set(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
-        EnchantmentHelper.updateEnchantments(stack, mutable -> {
-            mutable.set(lookup.getOrThrow(Enchantments.PROTECTION), PROTECTION_LEVEL);
-            mutable.set(lookup.getOrThrow(Enchantments.RESPIRATION), RESPIRATION_LEVEL);
-            mutable.set(lookup.getOrThrow(Enchantments.AQUA_AFFINITY), 1);
-        });
+        stack.getOrCreateTag().putBoolean("Unbreakable", true);
+        java.util.Map<net.minecraft.world.item.enchantment.Enchantment, Integer> enchantments =
+                new java.util.HashMap<>(EnchantmentHelper.getEnchantments(stack));
+        enchantments.put(Enchantments.PROTECTION, PROTECTION_LEVEL);
+        enchantments.put(Enchantments.RESPIRATION, RESPIRATION_LEVEL);
+        enchantments.put(Enchantments.AQUA_AFFINITY, 1);
+        EnchantmentHelper.setEnchantments(enchantments, stack);
         ItemData.setArmorSeeded(stack, true);
     }
 
-    public static boolean hasEffect(ServerPlayer player, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect) {
+    public static boolean hasEffect(ServerPlayer player, net.minecraft.world.effect.MobEffect effect) {
         MobEffectInstance instance = player.getEffect(effect);
         return instance != null;
     }
