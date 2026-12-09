@@ -235,7 +235,7 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
     public void setFaceMode(Direction direction, GreenhouseFaceMode mode) {
         if (faces[direction.get3DDataValue()] == mode) return;
         faces[direction.get3DDataValue()] = mode;
-        if (level != null && !level.isClientSide()) level.invalidateCapabilities(worldPosition);
+        if (level != null && !level.isClientSide()) level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
         setChanged();
     }
 
@@ -392,14 +392,14 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
         for (Direction direction : Direction.values()) {
             GreenhouseFaceMode mode = faceMode(direction);
             if (mode.acceptsFluid() && tank.getFluidAmount() < tank.getCapacity()) {
-                IFluidHandler source = level.getCapability(ForgeCapabilities.FluidHandler.BLOCK,
+                IFluidHandler source = level.getCapability(ForgeCapabilities.FLUID_HANDLER.BLOCK,
                         pos.relative(direction), direction.getOpposite());
                 if (source != null) {
                     MachineFluidTransfer.pull(source, tank, Fluids.WATER);
                 }
             }
             if (mode.acceptsEnergy() && energy.getEnergyStored() < energy.getMaxEnergyStored()) {
-                IEnergyStorage source = level.getCapability(ForgeCapabilities.EnergyStorage.BLOCK,
+                IEnergyStorage source = level.getCapability(ForgeCapabilities.ENERGY.BLOCK,
                         pos.relative(direction), direction.getOpposite());
                 if (source != null) {
                     int amount = Math.min(energy.getMaxEnergyStored() - energy.getEnergyStored(), 100_000);
@@ -420,7 +420,7 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
             if (!faceMode(direction).outputsItems()) {
                 continue;
             }
-            IItemHandler target = level.getCapability(ForgeCapabilities.ItemHandler.BLOCK,
+            IItemHandler target = level.getCapability(ForgeCapabilities.ITEM_HANDLER.BLOCK,
                     pos.relative(direction), direction.getOpposite());
             if (target == null) {
                 continue;

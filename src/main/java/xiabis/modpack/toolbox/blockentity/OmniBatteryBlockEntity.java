@@ -156,7 +156,7 @@ public class OmniBatteryBlockEntity extends BlockEntity {
         if (!this.level.isLoaded(target)) {
             return null;
         }
-        return this.level.getCapability(ForgeCapabilities.EnergyStorage.BLOCK, target, direction.getOpposite());
+        return this.level.getCapability(ForgeCapabilities.ENERGY.BLOCK, target, direction.getOpposite());
     }
 
     @Override

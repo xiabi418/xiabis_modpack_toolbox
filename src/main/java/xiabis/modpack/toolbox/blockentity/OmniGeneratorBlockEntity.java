@@ -133,7 +133,7 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
     public void setFaceMode(Direction direction, GeneratorFaceMode mode) {
         if (faces[direction.get3DDataValue()] == mode) return;
         faces[direction.get3DDataValue()] = mode;
-        if (level != null && !level.isClientSide()) level.invalidateCapabilities(worldPosition);
+        if (level != null && !level.isClientSide()) level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
         setChanged();
     }
 
@@ -240,13 +240,13 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
             BlockPos neighbour = pos.relative(direction);
             Direction opposite = direction.getOpposite();
             if (mode.acceptsItems()) {
-                IItemHandler handler = level.getCapability(ForgeCapabilities.ItemHandler.BLOCK, neighbour, opposite);
+                IItemHandler handler = level.getCapability(ForgeCapabilities.ITEM_HANDLER.BLOCK, neighbour, opposite);
                 if (handler != null) {
                     pullItems(handler);
                 }
             }
             if (mode.acceptsFluid() && tank.getFluidAmount() < tank.getCapacity()) {
-                IFluidHandler handler = level.getCapability(ForgeCapabilities.FluidHandler.BLOCK, neighbour, opposite);
+                IFluidHandler handler = level.getCapability(ForgeCapabilities.FLUID_HANDLER.BLOCK, neighbour, opposite);
                 if (handler != null) {
                     pullFluid(handler);
                 }
@@ -305,7 +305,7 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
 
     private int pushFe(Level level, BlockPos pos, Direction side, int budget) {
         net.minecraftforge.energy.IEnergyStorage storage =
-                level.getCapability(ForgeCapabilities.EnergyStorage.BLOCK, pos, side);
+                level.getCapability(ForgeCapabilities.ENERGY.BLOCK, pos, side);
         if (storage == null) {
             return 0;
         }

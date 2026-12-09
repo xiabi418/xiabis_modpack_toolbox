@@ -116,7 +116,7 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
         int cellsPerChunk = cells(level.getMinBuildHeight());
         boolean complete = earliestCursor(cellsPerChunk) == cellsPerChunk;
         if (pending.isEmpty() && complete) { status = 4; return; }
-        IItemHandler output = level.getCapability(ForgeCapabilities.ItemHandler.BLOCK, pos.above(), Direction.DOWN);
+        IItemHandler output = level.getCapability(ForgeCapabilities.ITEM_HANDLER.BLOCK, pos.above(), Direction.DOWN);
         if (output == null || !flush(output)) { status = 2; return; }
         if (complete) { status = 4; return; }
         if (energy.getEnergyStored() < FE_PER_ORE) { status = 3; return; }
