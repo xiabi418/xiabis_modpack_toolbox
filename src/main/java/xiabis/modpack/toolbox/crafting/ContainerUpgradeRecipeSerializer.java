@@ -1,27 +1,30 @@
 package xiabis.modpack.toolbox.crafting;
 
-import com.mojang.serialization.MapCodec;
-
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import com.google.gson.JsonObject;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
 /** Reads/writes {@link ContainerUpgradeRecipe} as a plain shaped recipe so recipe viewers can render it. */
 public class ContainerUpgradeRecipeSerializer implements RecipeSerializer<ContainerUpgradeRecipe> {
-    private static final MapCodec<ContainerUpgradeRecipe> CODEC =
-            ShapedRecipe.Serializer.CODEC.xmap(ContainerUpgradeRecipe::new, ContainerUpgradeRecipe::getCompose);
-
-    private static final StreamCodec<RegistryFriendlyByteBuf, ContainerUpgradeRecipe> STREAM_CODEC =
-            ShapedRecipe.Serializer.STREAM_CODEC.map(ContainerUpgradeRecipe::new, ContainerUpgradeRecipe::getCompose);
-
-    @Override
-    public MapCodec<ContainerUpgradeRecipe> codec() {
-        return CODEC;
+    @SuppressWarnings("unchecked")
+    private static RecipeSerializer<ShapedRecipe> shaped() {
+        return (RecipeSerializer<ShapedRecipe>) RecipeSerializer.SHAPED_RECIPE;
     }
 
     @Override
-    public StreamCodec<RegistryFriendlyByteBuf, ContainerUpgradeRecipe> streamCodec() {
-        return STREAM_CODEC;
+    public ContainerUpgradeRecipe fromJson(ResourceLocation id, JsonObject json) {
+        return new ContainerUpgradeRecipe(shaped().fromJson(id, json));
+    }
+
+    @Override
+    public ContainerUpgradeRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
+        return new ContainerUpgradeRecipe(shaped().fromNetwork(id, buffer));
+    }
+
+    @Override
+    public void toNetwork(FriendlyByteBuf buffer, ContainerUpgradeRecipe recipe) {
+        shaped().toNetwork(buffer, recipe.getCompose());
     }
 }
