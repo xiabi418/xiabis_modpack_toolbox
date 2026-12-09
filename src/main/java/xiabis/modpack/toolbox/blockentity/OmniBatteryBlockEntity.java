@@ -10,6 +10,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.energy.IEnergyStorage;
 
@@ -259,5 +261,13 @@ public class OmniBatteryBlockEntity extends BlockEntity {
         public boolean canReceive() {
             return OmniBatteryBlockEntity.this.mode(this.direction) == BatteryFaceMode.INPUT;
         }
+    }
+
+    @Override
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable net.minecraft.core.Direction side) {
+        if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY) {
+            return LazyOptional.of(() -> energyHandler(side)).cast();
+        }
+        return super.getCapability(capability, side);
     }
 }

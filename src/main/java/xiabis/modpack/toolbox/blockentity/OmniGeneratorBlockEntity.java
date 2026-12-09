@@ -17,6 +17,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.energy.EnergyStorage;
 import net.minecraftforge.fluids.FluidStack;
@@ -487,5 +489,19 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
         public boolean canReceive() {
             return false;
         }
+    }
+
+    @Override
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable net.minecraft.core.Direction side) {
+        if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER) {
+            return LazyOptional.of(() -> itemHandler(side)).cast();
+        }
+        if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER) {
+            return LazyOptional.of(() -> fluidHandler(side)).cast();
+        }
+        if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY) {
+            return LazyOptional.of(() -> energyHandler(side)).cast();
+        }
+        return super.getCapability(capability, side);
     }
 }

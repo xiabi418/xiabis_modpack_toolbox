@@ -27,6 +27,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.Tags;
@@ -264,5 +266,14 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
         }
         void spend() { energy -= FE_PER_ORE; }
         void restore(int stored) { energy = Mth.clamp(stored, 0, CAPACITY); }
+    }
+
+    @Override
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable net.minecraft.core.Direction side) {
+        if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY
+                && side != net.minecraft.core.Direction.UP) {
+            return LazyOptional.of(this::energyStorage).cast();
+        }
+        return super.getCapability(capability, side);
     }
 }

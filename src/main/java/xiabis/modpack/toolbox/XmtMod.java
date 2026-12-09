@@ -40,7 +40,6 @@ public class XmtMod {
         ModRecipes.RECIPE_TYPES.register(modBus);
         ModNetwork.register();
         ModWorldgen.register(modBus);
-        modBus.addListener(XmtMod::registerCapabilities);
         modBus.addListener(XmtMod::commonSetup);
     }
 
@@ -63,43 +62,7 @@ public class XmtMod {
         });
     }
 
-    private static void registerCapabilities(net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent event) {
-        if (ModBlockEntities.NUCLEAR_FUEL != null) {
-            xiabis.modpack.toolbox.compat.mekanism.NuclearFuelCapabilities.register(event);
-        }
-        event.registerBlockEntity(net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY,
-                ModBlockEntities.OMNI_DIGGER.get(), (digger, side) -> side == net.minecraft.core.Direction.UP ? null : digger.energyStorage());
-        if (ModBlockEntities.COMPRESSED_CONDENSER != null) {
-            xiabis.modpack.toolbox.blockentity.CompressedCondenserBlockEntity.registerCapabilities(event);
-        }
-        event.registerBlockEntity(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER,
-                ModBlockEntities.OMNI_GENERATOR.get(),
-                (generator, side) -> generator.itemHandler(side));
-        event.registerBlockEntity(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER,
-                ModBlockEntities.OMNI_GENERATOR.get(),
-                (generator, side) -> generator.fluidHandler(side));
-        event.registerBlockEntity(net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY,
-                ModBlockEntities.OMNI_GENERATOR.get(),
-                (generator, side) -> generator.energyHandler(side));
-        event.registerBlockEntity(net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY,
-                ModBlockEntities.OMNI_BATTERY.get(),
-                (battery, side) -> battery.energyHandler(side));
-        event.registerBlockEntity(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER,
-                ModBlockEntities.OMNI_GREENHOUSE.get(),
-                (greenhouse, side) -> greenhouse.itemHandler(side));
-        event.registerBlockEntity(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER,
-                ModBlockEntities.OMNI_GREENHOUSE.get(),
-                (greenhouse, side) -> greenhouse.fluidHandler(side));
-        event.registerBlockEntity(net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY,
-                ModBlockEntities.OMNI_GREENHOUSE.get(),
-                (greenhouse, side) -> greenhouse.energyHandler(side));
-        event.registerBlockEntity(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER,
-                ModBlockEntities.OMNI_FLUID_TANK.get(),
-                (tank, side) -> tank.fluidHandler());
-        if (ModList.get().isLoaded("ae2")) {
-            xiabis.modpack.toolbox.blockentity.OmniFluidTankAeStorage.registerCapabilities(event);
-        }
-    }
+
 
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
