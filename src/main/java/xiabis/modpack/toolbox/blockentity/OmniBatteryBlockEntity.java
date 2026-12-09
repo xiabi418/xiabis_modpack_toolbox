@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -68,7 +69,7 @@ public class OmniBatteryBlockEntity extends BlockEntity {
 
     /** Restores the charge when the block is placed from a battery item. */
     public void setStoredEnergy(long amount) {
-        this.energy = Math.clamp(amount, 0L, CAPACITY);
+        this.energy = Mth.clamp(amount, 0L, CAPACITY);
         this.setChanged();
     }
 
@@ -156,7 +157,7 @@ public class OmniBatteryBlockEntity extends BlockEntity {
         if (!this.level.isLoaded(target)) {
             return null;
         }
-        return this.level.getCapability(ForgeCapabilities.ENERGY, target, direction.getOpposite());
+        return this.xiabis.modpack.toolbox.util.Caps.at(level, target, ForgeCapabilities.ENERGY, direction.getOpposite());
     }
 
     @Override
@@ -174,7 +175,7 @@ public class OmniBatteryBlockEntity extends BlockEntity {
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        this.energy = Math.clamp(tag.getLong("Energy"), 0L, CAPACITY);
+        this.energy = Mth.clamp(tag.getLong("Energy"), 0L, CAPACITY);
         this.activeIo = tag.getBoolean("ActiveIo");
         byte[] modes = tag.getByteArray("Faces");
         for (Direction direction : Direction.values()) {

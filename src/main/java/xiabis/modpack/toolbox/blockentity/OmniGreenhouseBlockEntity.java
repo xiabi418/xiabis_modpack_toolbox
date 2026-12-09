@@ -10,6 +10,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -392,15 +393,13 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
         for (Direction direction : Direction.values()) {
             GreenhouseFaceMode mode = faceMode(direction);
             if (mode.acceptsFluid() && tank.getFluidAmount() < tank.getCapacity()) {
-                IFluidHandler source = level.getCapability(ForgeCapabilities.FLUID_HANDLER,
-                        pos.relative(direction), direction.getOpposite());
+                IFluidHandler source = xiabis.modpack.toolbox.util.Caps.at(level, pos.relative(direction), ForgeCapabilities.FLUID_HANDLER, direction.getOpposite());
                 if (source != null) {
                     MachineFluidTransfer.pull(source, tank, Fluids.WATER);
                 }
             }
             if (mode.acceptsEnergy() && energy.getEnergyStored() < energy.getMaxEnergyStored()) {
-                IEnergyStorage source = level.getCapability(ForgeCapabilities.ENERGY,
-                        pos.relative(direction), direction.getOpposite());
+                IEnergyStorage source = xiabis.modpack.toolbox.util.Caps.at(level, pos.relative(direction), ForgeCapabilities.ENERGY, direction.getOpposite());
                 if (source != null) {
                     int amount = Math.min(energy.getMaxEnergyStored() - energy.getEnergyStored(), 100_000);
                     int extracted = source.extractEnergy(amount, true);
@@ -420,8 +419,7 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
             if (!faceMode(direction).outputsItems()) {
                 continue;
             }
-            IItemHandler target = level.getCapability(ForgeCapabilities.ITEM_HANDLER,
-                    pos.relative(direction), direction.getOpposite());
+            IItemHandler target = xiabis.modpack.toolbox.util.Caps.at(level, pos.relative(direction), ForgeCapabilities.ITEM_HANDLER, direction.getOpposite());
             if (target == null) {
                 continue;
             }
@@ -491,7 +489,7 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
         tag.put("Seed", seed.serializeNBT());
         tag.put("Outputs", outputs.serializeNBT());
         tag.put("Cards", cards.serializeNBT());
-        tag.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
+        tag.put("Tank", tank.writeToNBT(new CompoundTag()));
         tag.putInt("Energy", energy.getEnergyStored());
         tag.putInt("Progress", progress);
         tag.putBoolean("ActiveInput", activeInput);
@@ -514,7 +512,7 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
             cards.deserializeNBT(tag.getCompound("Cards"));
         }
         if (tag.contains("Tank")) {
-            tank.readFromNBT(registries, tag.getCompound("Tank"));
+            tank.readFromNBT(tag.getCompound("Tank"));
         }
         energy.setStored(tag.getInt("Energy"));
         progress = tag.getInt("Progress");
@@ -542,7 +540,7 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
         }
 
         public void setStored(int stored) {
-            this.energy = Math.clamp(stored, 0, this.capacity);
+            this.energy = Mth.clamp(stored, 0, this.capacity);
         }
 
         public int insertInternal(int amount) {

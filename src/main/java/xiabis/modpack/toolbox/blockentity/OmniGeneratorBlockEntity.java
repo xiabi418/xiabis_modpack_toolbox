@@ -240,13 +240,13 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
             BlockPos neighbour = pos.relative(direction);
             Direction opposite = direction.getOpposite();
             if (mode.acceptsItems()) {
-                IItemHandler handler = level.getCapability(ForgeCapabilities.ITEM_HANDLER, neighbour, opposite);
+                IItemHandler handler = xiabis.modpack.toolbox.util.Caps.at(level, neighbour, ForgeCapabilities.ITEM_HANDLER, opposite);
                 if (handler != null) {
                     pullItems(handler);
                 }
             }
             if (mode.acceptsFluid() && tank.getFluidAmount() < tank.getCapacity()) {
-                IFluidHandler handler = level.getCapability(ForgeCapabilities.FLUID_HANDLER, neighbour, opposite);
+                IFluidHandler handler = xiabis.modpack.toolbox.util.Caps.at(level, neighbour, ForgeCapabilities.FLUID_HANDLER, opposite);
                 if (handler != null) {
                     pullFluid(handler);
                 }
@@ -305,7 +305,7 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
 
     private int pushFe(Level level, BlockPos pos, Direction side, int budget) {
         net.minecraftforge.energy.IEnergyStorage storage =
-                level.getCapability(ForgeCapabilities.ENERGY, pos, side);
+                xiabis.modpack.toolbox.util.Caps.at(level, pos, ForgeCapabilities.ENERGY, side);
         if (storage == null) {
             return 0;
         }
@@ -410,7 +410,7 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
         super.saveAdditional(tag);
         tag.put("Fuel", fuel.serializeNBT());
         tag.put("Cards", cards.serializeNBT());
-        tag.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
+        tag.put("Tank", tank.writeToNBT(new CompoundTag()));
         tag.putInt("Energy", energy.getEnergyStored());
         tag.putInt("BurnTime", burnTime);
         tag.putInt("BurnTotal", burnTotal);
@@ -432,7 +432,7 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
             cards.deserializeNBT(tag.getCompound("Cards"));
         }
         if (tag.contains("Tank")) {
-            tank.readFromNBT(registries, tag.getCompound("Tank"));
+            tank.readFromNBT(tag.getCompound("Tank"));
         }
         energy.setStored(tag.getInt("Energy"));
         burnTime = tag.getInt("BurnTime");

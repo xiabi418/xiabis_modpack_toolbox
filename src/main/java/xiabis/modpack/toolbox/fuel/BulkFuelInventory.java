@@ -5,6 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.items.IItemHandlerModifiable;
@@ -46,7 +47,7 @@ public final class BulkFuelInventory implements IItemHandlerModifiable {
         int visible = getStackInSlot(slot).getCount();
         if (!stack.isEmpty() && !isItemValid(slot, stack)) return;
         if (counts[slot] == 0 && !stack.isEmpty()) types[slot] = stack.copyWithCount(1);
-        counts[slot] = Math.clamp(counts[slot] + stack.getCount() - visible, 0, CAPACITY);
+        counts[slot] = Mth.clamp(counts[slot] + stack.getCount() - visible, 0, CAPACITY);
         if (counts[slot] == 0) types[slot] = ItemStack.EMPTY;
         changed.run();
     }
@@ -71,7 +72,7 @@ public final class BulkFuelInventory implements IItemHandlerModifiable {
             CompoundTag entry = tag.getCompound("Slot" + slot);
             types[slot] = ItemStack.of(entry.getCompound("Item"));
             counts[slot] = 0;
-            if (isItemValid(slot, types[slot])) counts[slot] = Math.clamp(entry.getInt("Count"), 0, CAPACITY);
+            if (isItemValid(slot, types[slot])) counts[slot] = Mth.clamp(entry.getInt("Count"), 0, CAPACITY);
             if (counts[slot] == 0) types[slot] = ItemStack.EMPTY;
         }
     }

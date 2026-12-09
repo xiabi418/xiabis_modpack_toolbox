@@ -16,6 +16,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -418,7 +419,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
     @Override public void load(CompoundTag tag) {
         super.load(tag);
         materials.load(registries, tag.getCompound("Materials")); upgrades.deserializeNBT(tag.getCompound("Upgrades"));
-        water.readFromNBT(registries, tag.getCompound("Water")); energy.stored = Math.clamp(tag.getLong("Energy"), 0, ENERGY_CAPACITY * 65);
+        water.readFromNBT(registries, tag.getCompound("Water")); energy.stored = Mth.clamp(tag.getLong("Energy"), 0, ENERGY_CAPACITY * 65);
         for (int slot = 0; slot < 3; slot++) chemicals[slot].deserializeNBT(registries, tag.getCompound("Chemical" + slot));
         for (int slot = 0; slot < 4; slot++) fuels[slot].deserializeNBT(registries, tag.getCompound("Fuel" + slot));
         for (int slot = 0; slot < 2; slot++) liquidFuels[slot].readFromNBT(registries, tag.getCompound("LiquidFuel" + slot));

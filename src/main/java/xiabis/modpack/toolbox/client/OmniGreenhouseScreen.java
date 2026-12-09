@@ -8,6 +8,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraftforge.network.PacketDistributor;
 
@@ -73,7 +74,7 @@ public class OmniGreenhouseScreen extends AbstractContainerScreen<OmniGreenhouse
 
         float waterRatio = menu.fluidCapacity() <= 0 ? 0.0F
                 : (float) menu.fluidAmount() / (float) menu.fluidCapacity();
-        int waterFill = Math.round(GAUGE_HEIGHT * Math.clamp(waterRatio, 0.0F, 1.0F));
+        int waterFill = Math.round(GAUGE_HEIGHT * Mth.clamp(waterRatio, 0.0F, 1.0F));
         if (waterFill > 0) {
             graphics.fill(leftPos + WATER_X, topPos + GAUGE_Y + GAUGE_HEIGHT - waterFill,
                     leftPos + WATER_X + GAUGE_WIDTH, topPos + GAUGE_Y + GAUGE_HEIGHT, 0xFF3D7BE8);
@@ -81,13 +82,13 @@ public class OmniGreenhouseScreen extends AbstractContainerScreen<OmniGreenhouse
 
         float energyRatio = menu.energyCapacity() <= 0 ? 0.0F
                 : (float) menu.energyStored() / (float) menu.energyCapacity();
-        int energyFill = Math.round(GAUGE_HEIGHT * Math.clamp(energyRatio, 0.0F, 1.0F));
+        int energyFill = Math.round(GAUGE_HEIGHT * Mth.clamp(energyRatio, 0.0F, 1.0F));
         if (energyFill > 0) {
             graphics.fill(leftPos + ENERGY_X, topPos + GAUGE_Y + GAUGE_HEIGHT - energyFill,
                     leftPos + ENERGY_X + GAUGE_WIDTH, topPos + GAUGE_Y + GAUGE_HEIGHT, 0xFF39D353);
         }
 
-        float cycleRatio = Math.clamp(menu.progress() / (float) menu.period(), 0.0F, 1.0F);
+        float cycleRatio = Mth.clamp(menu.progress() / (float) menu.period(), 0.0F, 1.0F);
         int cycleFill = Math.round(PROGRESS_WIDTH * cycleRatio);
         if (cycleFill > 0) {
             graphics.fill(leftPos + PROGRESS_X, topPos + PROGRESS_Y, leftPos + PROGRESS_X + cycleFill,

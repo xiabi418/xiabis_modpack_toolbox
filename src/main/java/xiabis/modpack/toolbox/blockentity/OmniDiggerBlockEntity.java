@@ -14,6 +14,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -116,7 +117,7 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
         int cellsPerChunk = cells(level.getMinBuildHeight());
         boolean complete = earliestCursor(cellsPerChunk) == cellsPerChunk;
         if (pending.isEmpty() && complete) { status = 4; return; }
-        IItemHandler output = level.getCapability(ForgeCapabilities.ITEM_HANDLER, pos.above(), Direction.DOWN);
+        IItemHandler output = xiabis.modpack.toolbox.util.Caps.at(level, pos.above(), ForgeCapabilities.ITEM_HANDLER, Direction.DOWN);
         if (output == null || !flush(output)) { status = 2; return; }
         if (complete) { status = 4; return; }
         if (energy.getEnergyStored() < FE_PER_ORE) { status = 3; return; }
@@ -262,6 +263,6 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
             return received;
         }
         void spend() { energy -= FE_PER_ORE; }
-        void restore(int stored) { energy = Math.clamp(stored, 0, CAPACITY); }
+        void restore(int stored) { energy = Mth.clamp(stored, 0, CAPACITY); }
     }
 }

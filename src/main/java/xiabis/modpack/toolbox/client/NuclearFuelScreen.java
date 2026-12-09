@@ -9,6 +9,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.PacketDistributor;
@@ -100,10 +101,10 @@ public final class NuclearFuelScreen extends AbstractContainerScreen<NuclearFuel
         }
         FuelIngredientRenderer.chemical(graphics, menu.mode().chemical(), leftPos + 238, topPos + 60);
         graphics.fill(leftPos + 358, topPos + 56, leftPos + 370, topPos + 108, 0xFF555D63);
-        int fuelFill = (int) (50 * Math.clamp(menu.value(16) / 1_024_000.0, 0, 1));
+        int fuelFill = (int) (50 * Mth.clamp(menu.value(16) / 1_024_000.0, 0, 1));
         graphics.fill(leftPos + 359, topPos + 107 - fuelFill, leftPos + 369, topPos + 107, 0xFF669C58);
         graphics.fill(leftPos + 12, topPos + 166, leftPos + 220, topPos + 168, 0xFF777F80);
-        int progress = (int) (208 * Math.clamp(menu.value(3) / (double) Math.max(1, menu.value(4)), 0, 1));
+        int progress = (int) (208 * Mth.clamp(menu.value(3) / (double) Math.max(1, menu.value(4)), 0, 1));
         graphics.fill(leftPos + 12, topPos + 166, leftPos + 12 + progress, topPos + 168, 0xFF328457);
     }
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
