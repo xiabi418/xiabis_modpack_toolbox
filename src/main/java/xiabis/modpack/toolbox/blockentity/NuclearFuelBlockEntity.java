@@ -370,7 +370,10 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
         ItemStack carried = menu.getCarried();
         if (carried.isEmpty() || carried.getCount() != 1) return;
         if (action == 12 || (action == 16 && liquid())) {
-            var handler = carried.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER_ITEM);
+            // 1.20.1 hands back a LazyOptional, so unwrap it before use.
+            net.minecraftforge.fluids.capability.IFluidHandlerItem handler = carried
+                    .getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER_ITEM)
+                    .orElse(null);
             if (handler == null) return;
             if (action == 12) {
                 FluidStack offer = handler.drain(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, TANK_CAPACITY), IFluidHandler.FluidAction.SIMULATE);
@@ -383,7 +386,8 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
             }
             menu.setCarried(handler.getContainer());
         } else {
-            IGasHandler handler = mekanism.common.capabilities.Capabilities.GAS_HANDLER.getCapability(carried);
+            IGasHandler handler = carried
+                    .getCapability(mekanism.common.capabilities.Capabilities.GAS_HANDLER).orElse(null);
             if (handler == null) return;
             if (action >= 13 && action <= 15) {
                 int index = action - 13;
