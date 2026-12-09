@@ -123,7 +123,7 @@ public final class AccelerationDisplay {
 
     private static CompoundTag labelTag(ServerLevel level, BlockPos pos, Component text) {
         CompoundTag tag = baseTag("minecraft:text_display", pos, LABEL_HEIGHT);
-        tag.putString("text", Component.Serializer.toJson(text, level.registryAccess()));
+        tag.putString("text", Component.Serializer.toJson(text));
         tag.putString("billboard", Display.BillboardConstraints.CENTER.getSerializedName());
         tag.putInt("background", 0x40000000);
         tag.putBoolean("see_through", true);

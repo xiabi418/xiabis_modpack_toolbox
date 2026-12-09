@@ -23,7 +23,7 @@ public final class ClientGameEvents {
         HighlightCache.tick(minecraft);
         while (ClientModEvents.OPEN_ARMOR_MENU.consumeClick()) {
             if (xiabis.modpack.toolbox.util.ArmorSupport.hasArmor(minecraft.player)) {
-                net.minecraftforge.network.PacketDistributor
+                xiabis.modpack.toolbox.network.ModNetwork
                         .sendToServer(new xiabis.modpack.toolbox.network.OpenArmorMenuPayload());
             }
         }

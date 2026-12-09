@@ -23,7 +23,7 @@ public final class FloorBuilderBlock extends Block {
         if (player instanceof ServerPlayer serverPlayer) {
             serverPlayer.openMenu(new SimpleMenuProvider(
                     (id, inventory, owner) -> new FloorBuilderMenu(id, inventory, pos),
-                    Component.translatable(getDescriptionId())), buffer -> buffer.writeBlockPos(pos));
+                    Component.translatable(getDescriptionId())));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
