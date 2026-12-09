@@ -12,7 +12,7 @@ import net.minecraft.world.effect.MobEffect;
  */
 public final class ApothicCompat {
     public static final ResourceLocation FLYING_EFFECT =
-            ResourceLocation.fromNamespaceAndPath("apothic_attributes", "flying");
+            new net.minecraft.resources.ResourceLocation("apothic_attributes", "flying");
     public static final int FLIGHT_POTION_COLOR = 0x9AD9FF;
 
     public static Optional<Holder<MobEffect>> flyingEffect() {

@@ -9,9 +9,9 @@ public final class Ae2CellIntegration {
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             StorageCellModels.registerModel(ModItems.INFINITY_BUILD_MATERIALS_CELL.get(),
-                    ResourceLocation.fromNamespaceAndPath("xiabis_modpack_toolbox", "block/drive/infinity_build_materials_cell"));
+                    new net.minecraft.resources.ResourceLocation("xiabis_modpack_toolbox", "block/drive/infinity_build_materials_cell"));
             StorageCellModels.registerModel(ModItems.INFINITY_FLUID_CELL.get(),
-                    ResourceLocation.fromNamespaceAndPath("xiabis_modpack_toolbox", "block/drive/infinity_fluid_cell"));
+                    new net.minecraft.resources.ResourceLocation("xiabis_modpack_toolbox", "block/drive/infinity_fluid_cell"));
         });
     }
 

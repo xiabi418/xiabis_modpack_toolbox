@@ -33,15 +33,9 @@ public final class HighlightRenderer {
             DefaultVertexFormat.POSITION_COLOR_NORMAL,
             VertexFormat.Mode.LINES,
             1536,
-            RenderType.CompositeState.builder()
-                    .setShaderState(RenderStateShard.RENDERTYPE_LINES_SHADER)
-                    .setLineState(new RenderStateShard.LineStateShard(OptionalDouble.of(2.0D)))
-                    .setLayeringState(RenderStateShard.VIEW_OFFSET_Z_LAYERING)
-                    .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
-                    .setDepthTestState(RenderStateShard.NO_DEPTH_TEST)
-                    .setWriteMaskState(RenderStateShard.COLOR_WRITE)
-                    .setCullState(RenderStateShard.NO_CULL)
-                    .createCompositeState(false));
+            // 1.20.1 keeps the render-state shards protected, so reuse the vanilla line type and
+            // toggle the depth/blend state around the draw call instead.
+            RenderType.LINES);
 
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {

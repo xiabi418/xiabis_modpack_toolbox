@@ -65,6 +65,6 @@ public class XmtMod {
 
 
     public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+        return new net.minecraft.resources.ResourceLocation(MOD_ID, path);
     }
 }

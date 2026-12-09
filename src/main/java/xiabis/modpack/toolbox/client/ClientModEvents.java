@@ -12,7 +12,6 @@ import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import xiabis.modpack.toolbox.block.PolishedConcreteBlock;
 import net.minecraft.world.item.DyeColor;
-import net.minecraftforge.client.event.RegisterMenuScreensEvent;
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.item.OmniWeaponItem;
 import xiabis.modpack.toolbox.menu.CompressedCondenserMenu;
@@ -37,9 +36,9 @@ public final class ClientModEvents {
 
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
-        event.register((state, level, pos, tintIndex) -> ((PolishedConcreteBlock) state.getBlock()).color().getTextureDiffuseColor(),
+        event.register((state, level, pos, tintIndex) -> ((PolishedConcreteBlock) state.getBlock()).color().getTextColor(),
                 ModBlocks.POLISHED_CONCRETE.values().stream().map(holder -> holder.get()).toArray(net.minecraft.world.level.block.Block[]::new));
-        event.register((state, level, pos, tintIndex) -> ((PolishedConcreteBlock) state.getBlock()).color().getTextureDiffuseColor(),
+        event.register((state, level, pos, tintIndex) -> ((PolishedConcreteBlock) state.getBlock()).color().getTextColor(),
                 ModBlocks.GLOWING_POLISHED_CONCRETE.values().stream().map(holder -> holder.get()).toArray(net.minecraft.world.level.block.Block[]::new));
     }
 
@@ -48,14 +47,14 @@ public final class ClientModEvents {
         event.register((stack, tintIndex) -> {
             if (stack.getItem() instanceof net.minecraft.world.item.BlockItem blockItem
                     && blockItem.getBlock() instanceof PolishedConcreteBlock block) {
-                return block.color().getTextureDiffuseColor();
+                return block.color().getTextColor();
             }
             return -1;
         }, ModItems.POLISHED_CONCRETE.values().toArray(net.minecraft.world.level.ItemLike[]::new));
         event.register((stack, tintIndex) -> {
             if (stack.getItem() instanceof net.minecraft.world.item.BlockItem blockItem
                     && blockItem.getBlock() instanceof PolishedConcreteBlock block) {
-                return block.color().getTextureDiffuseColor();
+                return block.color().getTextColor();
             }
             return -1;
         }, ModItems.GLOWING_POLISHED_CONCRETE.values().toArray(net.minecraft.world.level.ItemLike[]::new));
@@ -67,21 +66,21 @@ public final class ClientModEvents {
         event.register(OPEN_MENU);
     }
 
-    @SubscribeEvent
-    public static void registerScreens(RegisterMenuScreensEvent event) {
-        event.register(ModMenus.FLOOR_BUILDER.get(), FloorBuilderScreen::new);
-        event.register(ModMenus.OMNI_GENERATOR.get(), OmniGeneratorScreen::new);
-        event.register(ModMenus.OMNI_ARMOR.get(), OmniArmorScreen::new);
-        event.register(ModMenus.OMNI_DIGGER.get(), OmniDiggerScreen::new);
-        event.register(ModMenus.OMNI_GREENHOUSE.get(), OmniGreenhouseScreen::new);
-        if (ModMenus.NUCLEAR_FUEL != null) event.register(ModMenus.NUCLEAR_FUEL.get(), NuclearFuelScreen::new);
-        if (ModMenus.COMPRESSED_CONDENSER != null) event.register(ModMenus.COMPRESSED_CONDENSER.get(), CompressedCondenserScreen::new);
-
+    /** Forge 1.20.1 has no menu-screen registration event; register while the client starts. */
+    private static void registerScreens() {
+        net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.FLOOR_BUILDER.get(), FloorBuilderScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.OMNI_GENERATOR.get(), OmniGeneratorScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.OMNI_ARMOR.get(), OmniArmorScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.OMNI_DIGGER.get(), OmniDiggerScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.OMNI_GREENHOUSE.get(), OmniGreenhouseScreen::new);
+        if (ModMenus.NUCLEAR_FUEL != null) net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.NUCLEAR_FUEL.get(), NuclearFuelScreen::new);
+        if (ModMenus.COMPRESSED_CONDENSER != null) net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.COMPRESSED_CONDENSER.get(), CompressedCondenserScreen::new);
     }
 
     /** The weapon is not a vanilla bow, so the draw predicates have to be registered by hand. */
     @SubscribeEvent
     public static void registerItemProperties(FMLClientSetupEvent event) {
+        event.enqueueWork(ClientModEvents::registerScreens);
         if (net.minecraftforge.fml.ModList.get().isLoaded("ae2")) {
             xiabis.modpack.toolbox.compat.ae2.Ae2CellIntegration.clientSetup(event);
         }

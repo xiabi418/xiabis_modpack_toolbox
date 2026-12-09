@@ -23,9 +23,9 @@ import xiabis.modpack.toolbox.util.ItemDelegates;
 /** Generic wrench support: a tag / class-name proxy item first, then block-state rotation. */
 public final class WrenchCompat {
     private static final TagKey<Item> WRENCH_TAG =
-            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "tools/wrench"));
+            TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation("c", "tools/wrench"));
     private static final TagKey<Item> WRENCH_TAG_ALT =
-            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "wrenches"));
+            TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation("c", "wrenches"));
 
     public static InteractionResult wrench(UseOnContext context) {
         Item proxy = findProxy(WRENCH_TAG, WRENCH_TAG_ALT, "wrench", "screwdriver");
@@ -56,7 +56,7 @@ public final class WrenchCompat {
 
     public static Item findProxy(String tagNamespace, String tagPath, String... nameKeywords) {
         return findProxy(
-                TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(tagNamespace, tagPath)),
+                TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation(tagNamespace, tagPath)),
                 null,
                 nameKeywords);
     }

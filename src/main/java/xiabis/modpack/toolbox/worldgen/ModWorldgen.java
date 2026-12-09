@@ -18,7 +18,7 @@ public final class ModWorldgen {
     private static void registerChunkGenerator(RegisterEvent event) {
         if (event.getRegistryKey().equals(Registries.CHUNK_GENERATOR)) {
             event.register(Registries.CHUNK_GENERATOR,
-                    helper -> helper.register(ResourceLocation.fromNamespaceAndPath(XmtMod.MOD_ID, "private_dimension"),
+                    helper -> helper.register(new net.minecraft.resources.ResourceLocation(XmtMod.MOD_ID, "private_dimension"),
                             PrivateDimensionChunkGenerator.CODEC));
         }
     }

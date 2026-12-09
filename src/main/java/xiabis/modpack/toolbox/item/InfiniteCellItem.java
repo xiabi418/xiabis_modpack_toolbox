@@ -31,9 +31,9 @@ import xiabis.modpack.toolbox.config.XmtConfig;
 public final class InfiniteCellItem extends Item {
     public enum Kind { BUILD_MATERIALS, FLUIDS }
 
-    private static final ResourceLocation CHEMICAL = ResourceLocation.fromNamespaceAndPath("appmek", "chemical");
-    private static final ResourceLocation SOUL = ResourceLocation.fromNamespaceAndPath("soulplied_energistics", "soul");
-    private static final ResourceLocation SOURCE = ResourceLocation.fromNamespaceAndPath("arseng", "source");
+    private static final ResourceLocation CHEMICAL = new net.minecraft.resources.ResourceLocation("appmek", "chemical");
+    private static final ResourceLocation SOUL = new net.minecraft.resources.ResourceLocation("soulplied_energistics", "soul");
+    private static final ResourceLocation SOURCE = new net.minecraft.resources.ResourceLocation("arseng", "source");
     private final Kind kind;
 
     /** Fluid amount that makes one entry infinite, from {@code infinity_fluid_cell.toml}. */
