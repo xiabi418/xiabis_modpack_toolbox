@@ -27,7 +27,7 @@ public final class FuelBenchmark {
         costs.put(Stage.PURIFY, usage("mekanism:purification_chamber", 200));
         costs.put(Stage.CRUSH, usage("mekanism:crusher", 50));
         return new FuelBatchCosts.Benchmark(MekanismConfig.general.maxUpgradeMultiplier.get(),
-                1.0 / EnergyUnit.FORGE_ENERGY.getConversion(), costs);
+                1.0D, costs);
     }
     private static long usage(String id, long fallback) {
         AttributeEnergy energy = Attribute.get(BuiltInRegistries.BLOCK.get(new net.minecraft.resources.ResourceLocation(id)), AttributeEnergy.class);

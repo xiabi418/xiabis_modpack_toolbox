@@ -2,7 +2,6 @@ package xiabis.modpack.toolbox.compat.mekanism;
 
 import java.util.ArrayList;
 import java.util.List;
-import mekanism.client.recipe_viewer.jei.MekanismJEI;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
