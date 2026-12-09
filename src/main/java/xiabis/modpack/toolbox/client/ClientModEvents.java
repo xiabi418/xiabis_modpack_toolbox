@@ -34,12 +34,23 @@ public final class ClientModEvents {
             org.lwjgl.glfw.GLFW.GLFW_KEY_V,
             CATEGORY);
 
+    /** 1.20.1 wants an ARGB int; the diffuse colours are the values the block model tints with. */
+    private static int tint(PolishedConcreteBlock block) {
+        float[] rgb = block.color().getTextureDiffuseColors();
+        int r = (int) (rgb[0] * 255.0F) & 0xFF;
+        int g = (int) (rgb[1] * 255.0F) & 0xFF;
+        int b = (int) (rgb[2] * 255.0F) & 0xFF;
+        return 0xFF000000 | r << 16 | g << 8 | b;
+    }
+
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
-        event.register((state, level, pos, tintIndex) -> ((PolishedConcreteBlock) state.getBlock()).color().getTextColor(),
-                ModBlocks.POLISHED_CONCRETE.values().stream().map(holder -> holder.get()).toArray(net.minecraft.world.level.block.Block[]::new));
-        event.register((state, level, pos, tintIndex) -> ((PolishedConcreteBlock) state.getBlock()).color().getTextColor(),
-                ModBlocks.GLOWING_POLISHED_CONCRETE.values().stream().map(holder -> holder.get()).toArray(net.minecraft.world.level.block.Block[]::new));
+        event.register((state, level, pos, tintIndex) -> tint((PolishedConcreteBlock) state.getBlock()),
+                ModBlocks.POLISHED_CONCRETE.values().stream().map(net.minecraftforge.registries.RegistryObject::get)
+                        .toArray(net.minecraft.world.level.block.Block[]::new));
+        event.register((state, level, pos, tintIndex) -> tint((PolishedConcreteBlock) state.getBlock()),
+                ModBlocks.GLOWING_POLISHED_CONCRETE.values().stream().map(net.minecraftforge.registries.RegistryObject::get)
+                        .toArray(net.minecraft.world.level.block.Block[]::new));
     }
 
     @SubscribeEvent
@@ -47,17 +58,19 @@ public final class ClientModEvents {
         event.register((stack, tintIndex) -> {
             if (stack.getItem() instanceof net.minecraft.world.item.BlockItem blockItem
                     && blockItem.getBlock() instanceof PolishedConcreteBlock block) {
-                return block.color().getTextColor();
+                return tint(block);
             }
             return -1;
-        }, ModItems.POLISHED_CONCRETE.values().toArray(net.minecraft.world.level.ItemLike[]::new));
+        }, ModItems.POLISHED_CONCRETE.values().stream().map(net.minecraftforge.registries.RegistryObject::get)
+                .toArray(net.minecraft.world.item.Item[]::new));
         event.register((stack, tintIndex) -> {
             if (stack.getItem() instanceof net.minecraft.world.item.BlockItem blockItem
                     && blockItem.getBlock() instanceof PolishedConcreteBlock block) {
-                return block.color().getTextColor();
+                return tint(block);
             }
             return -1;
-        }, ModItems.GLOWING_POLISHED_CONCRETE.values().toArray(net.minecraft.world.level.ItemLike[]::new));
+        }, ModItems.GLOWING_POLISHED_CONCRETE.values().stream().map(net.minecraftforge.registries.RegistryObject::get)
+                .toArray(net.minecraft.world.item.Item[]::new));
     }
 
     @SubscribeEvent
