@@ -19,7 +19,7 @@ public final class FuelIngredientRenderer {
     }
     public static void chemical(GuiGraphics graphics, String id, int x, int y) {
         var stack = NuclearFuelBlockEntity.chemicalStack(id, 1);
-        if (!stack.isEmpty()) sprite(graphics, stack.getChemical().getIcon(), stack.getChemicalTint(), x, y);
+        if (!stack.isEmpty()) sprite(graphics, stack.getType().getIcon(), stack.getChemicalTint(), x, y);
     }
     private static void sprite(GuiGraphics graphics, ResourceLocation icon, int tint, int x, int y) {
         var sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(icon);

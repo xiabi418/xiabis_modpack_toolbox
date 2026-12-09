@@ -11,6 +11,6 @@ public final class NuclearFuelCapabilities {
         event.registerBlockEntity(ForgeCapabilities.ITEM_HANDLER, ModBlockEntities.NUCLEAR_FUEL.get(), (machine, side) -> machine.itemHandler(side));
         event.registerBlockEntity(ForgeCapabilities.FLUID_HANDLER, ModBlockEntities.NUCLEAR_FUEL.get(), (machine, side) -> machine.fluidHandler(side));
         event.registerBlockEntity(ForgeCapabilities.ENERGY, ModBlockEntities.NUCLEAR_FUEL.get(), (machine, side) -> machine.energyHandler(side));
-        event.registerBlockEntity(mekanism.common.capabilities.ForgeCapabilities.CHEMICAL.block(), ModBlockEntities.NUCLEAR_FUEL.get(), (machine, side) -> machine.chemicalHandler(side));
+        event.registerBlockEntity(mekanism.common.capabilities.mekanism.common.capabilities.Capabilities.GAS_HANDLER.block(), ModBlockEntities.NUCLEAR_FUEL.get(), (machine, side) -> machine.chemicalHandler(side));
     }
 }

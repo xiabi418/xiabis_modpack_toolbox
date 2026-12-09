@@ -14,6 +14,11 @@ public final class Caps {
     private Caps() {
     }
 
+    /** Same lookup with the NeoForge argument order, so call sites stay readable. */
+    public static <T> T get(Level level, Capability<T> capability, BlockPos pos, Direction side) {
+        return at(level, pos, capability, side);
+    }
+
     public static <T> T at(Level level, BlockPos pos, Capability<T> capability, Direction side) {
         BlockEntity entity = level.getBlockEntity(pos);
         return entity == null ? null : entity.getCapability(capability, side).orElse(null);
