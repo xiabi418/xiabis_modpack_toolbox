@@ -39,12 +39,6 @@ public class OmniBatteryBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected RenderShape getRenderShape(BlockState state) {
-        // BaseEntityBlock defaults to INVISIBLE, which is meant for blocks with a block entity
-        // renderer; both machines use a normal block model instead.
-        return RenderShape.MODEL;
-    }
 
     
 

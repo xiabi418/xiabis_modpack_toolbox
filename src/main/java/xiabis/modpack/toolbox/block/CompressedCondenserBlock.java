@@ -22,7 +22,7 @@ public final class CompressedCondenserBlock extends BaseEntityBlock {
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return ModBlockEntities.COMPRESSED_CONDENSER.get().create(pos,state); }
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof CompressedCondenserBlockEntity condenser) player.openMenu(condenser, b -> b.writeBlockPos(pos));
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof CompressedCondenserBlockEntity condenser) player.openMenu(condenser);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
     @Override

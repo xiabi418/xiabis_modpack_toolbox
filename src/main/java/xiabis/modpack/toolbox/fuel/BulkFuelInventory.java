@@ -67,13 +67,16 @@ public final class BulkFuelInventory implements IItemHandlerModifiable {
         }
         return tag;
     }
-    public void load(HolderLookup.Provider registries, CompoundTag tag) {
+    public void load(CompoundTag tag) {
         for (int slot = 0; slot < 5; slot++) {
+            counts[slot] = 0;
+            types[slot] = ItemStack.EMPTY;
+        }
+        for (int slot = 0; slot < 5; slot++) {
+            if (!tag.contains("Slot" + slot, net.minecraft.nbt.Tag.TAG_COMPOUND)) continue;
             CompoundTag entry = tag.getCompound("Slot" + slot);
             types[slot] = ItemStack.of(entry.getCompound("Item"));
-            counts[slot] = 0;
-            if (isItemValid(slot, types[slot])) counts[slot] = net.minecraft.util.Mth.clamp(entry.getInt("Count"), 0, CAPACITY);
-            if (counts[slot] == 0) types[slot] = ItemStack.EMPTY;
+            counts[slot] = Math.max(0, Math.min(CAPACITY, entry.getInt("Count")));
         }
     }
 }
