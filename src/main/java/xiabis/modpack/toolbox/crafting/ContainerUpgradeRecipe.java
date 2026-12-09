@@ -102,7 +102,7 @@ public class ContainerUpgradeRecipe implements CraftingRecipe {
 
     @Override
     public CraftingBookCategory category() {
-        return this.compose.getCategory();
+        return this.compose.category();
     }
 
     @Override
@@ -113,6 +113,11 @@ public class ContainerUpgradeRecipe implements CraftingRecipe {
     @Override
     public boolean showNotification() {
         return this.compose.showNotification();
+    }
+
+    @Override
+    public net.minecraft.resources.ResourceLocation getId() {
+        return new net.minecraft.resources.ResourceLocation("xiabis_modpack_toolbox", "container_upgrade");
     }
 
     @Override

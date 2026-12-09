@@ -60,10 +60,14 @@ public final class CompressedCondenserBlockEntity extends AENetworkBlockEntity i
         super(ModBlockEntities.COMPRESSED_CONDENSER.get(), pos, state);
     }
 
-    public static void registerCapabilities(net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent event) {
-        // AE2 15 exposes the in-world node through its own Forge capability holder.
-        event.registerBlockEntity(appeng.capabilities.Capabilities.IN_WORLD_GRID_NODE_HOST,
-                ModBlockEntities.COMPRESSED_CONDENSER.get(), (condenser, context) -> condenser);
+    /** 1.20.1 exposes the AE2 in-world node through getCapability on this block entity. */
+    @Override
+    public <T> net.minecraftforge.common.util.LazyOptional<T> getCapability(
+            net.minecraftforge.common.capabilities.Capability<T> capability, net.minecraft.core.Direction side) {
+        if (capability == appeng.capabilities.Capabilities.IN_WORLD_GRID_NODE_HOST) {
+            return net.minecraftforge.common.util.LazyOptional.of(() -> this).cast();
+        }
+        return super.getCapability(capability, side);
     }
 
     public ItemStackHandler filters() { return filters; }

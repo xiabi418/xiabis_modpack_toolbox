@@ -18,7 +18,7 @@ import xiabis.modpack.toolbox.XmtMod;
  */
 public final class ModArmorMaterials {
     public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS =
-            DeferredRegister.create(ForgeRegistries.ARMOR_MATERIALS, XmtMod.MOD_ID);
+            DeferredRegister.create(ForgeRegistries.ARMOR_MATERIAL, XmtMod.MOD_ID);
 
     public static final RegistryObject<ArmorMaterial> OMNI_ARMOR =
             ARMOR_MATERIALS.register("omni_armor", () -> new ArmorMaterial() {
