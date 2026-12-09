@@ -24,7 +24,7 @@ public final class ArmorEvents {
         if (event.phase != TickEvent.Phase.END) {
             return;
         }
-        if (!(event.getEntity() instanceof ServerPlayer player)) {
+        if (!(event.player instanceof ServerPlayer player)) {
             return;
         }
         boolean worn = ArmorSupport.worn(player);

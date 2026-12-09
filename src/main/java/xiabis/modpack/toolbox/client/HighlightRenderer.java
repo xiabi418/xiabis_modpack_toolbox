@@ -28,14 +28,7 @@ import xiabis.modpack.toolbox.XmtMod;
 public final class HighlightRenderer {
     private static final double MAX_DISTANCE_SQR = 48.0D * 48.0D;
 
-    private static final RenderType OUTLINES = RenderType.create(
-            "xmt_block_highlight",
-            DefaultVertexFormat.POSITION_COLOR_NORMAL,
-            VertexFormat.Mode.LINES,
-            1536,
-            // 1.20.1 keeps the render-state shards protected, so reuse the vanilla line type and
-            // toggle the depth/blend state around the draw call instead.
-            RenderType.LINES);
+    private static final RenderType OUTLINES = RenderType.LINES;
 
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {

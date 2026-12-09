@@ -42,10 +42,9 @@ final class CompressedCondenserScreen extends AEBaseScreen<CompressedCondenserMe
         xiabis.modpack.toolbox.network.ModNetwork.sendToServer(new CondenserConfigPayload(action));
     }
 
-    @Override protected boolean shouldAddToolbar() { return false; }
-
-    @Override public void drawBG(GuiGraphics graphics, int x, int y, int mouseX, int mouseY, float partialTick) {
-        super.drawBG(graphics, x, y, mouseX, mouseY, partialTick);
+    @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
+        int x = this.leftPos;
+        int y = this.topPos;
         for (Slot slot : menu.slots) {
             int sx = x + slot.x - 1, sy = y + slot.y - 1;
             graphics.fill(sx, sy, sx + 18, sy + 18, 0xFF8B8B8B);

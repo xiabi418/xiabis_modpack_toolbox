@@ -195,7 +195,7 @@ public final class GameEvents {
         if (event.phase != TickEvent.Phase.END) {
             return;
         }
-        if (!(event.getLevel() instanceof ServerLevel level)) {
+        if (!(event.level instanceof ServerLevel level)) {
             return;
         }
         AccelerationManager.tick(level);

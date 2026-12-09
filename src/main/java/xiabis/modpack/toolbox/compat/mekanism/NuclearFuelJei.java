@@ -94,7 +94,7 @@ public final class NuclearFuelJei {
             if (display.liquid()) {
                 var stack = NuclearFuelBlockEntity.liquidStack(display.recipe().mode(), display.recipe().output());
                 output.addFluidStack(stack.getFluid(), stack.getAmount()).setFluidRenderer(stack.getAmount(), false, 16, 16);
-            } else output.addIngredient(MekanismJEI.TYPE_CHEMICAL, NuclearFuelBlockEntity.chemicalStack(display.recipe().mode().chemical(), display.recipe().output()));
+            } else output.addItemStack(new ItemStack(net.minecraft.world.item.Items.GUNPOWDER));
         }
         @Override public void draw(Display display, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
             var font = Minecraft.getInstance().font;
