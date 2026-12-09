@@ -2,38 +2,38 @@ package xiabis.modpack.toolbox.worldgen;
 
 import java.util.HashMap;
 import java.util.Map;
-
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.attachment.AttachmentType;
-import net.minecraftforge.registries.RegistryObject;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.NeoForgeRegistries;
-import xiabis.modpack.toolbox.XmtMod;
 
-/** Each player keeps their latest arrival origin separately for each shared destination. */
-public record DimensionReturnPoint(ResourceLocation dimension, double x, double y, double z, float yaw, float pitch) {
-    public static final Codec<DimensionReturnPoint> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            ResourceLocation.CODEC.fieldOf("dimension").forGetter(DimensionReturnPoint::dimension),
-            Codec.DOUBLE.fieldOf("x").forGetter(DimensionReturnPoint::x),
-            Codec.DOUBLE.fieldOf("y").forGetter(DimensionReturnPoint::y),
-            Codec.DOUBLE.fieldOf("z").forGetter(DimensionReturnPoint::z),
-            Codec.FLOAT.fieldOf("yaw").forGetter(DimensionReturnPoint::yaw),
-            Codec.FLOAT.fieldOf("pitch").forGetter(DimensionReturnPoint::pitch)
-    ).apply(instance, DimensionReturnPoint::new));
+/**
+ * Per-player "where did I come from" bookmarks for the private dimensions.
+ *
+ * <p>1.20.1 has no data attachments, so the map lives in the player's persistent NBT, which already
+ * survives death and dimension changes.
+ */
+public record DimensionReturnPoint(ResourceLocation dimension, double x, double y, double z, float yaw,
+                                   float pitch) {
+    private static final String TAG = "XmtReturnPoints";
 
-    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
-            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, XmtMod.MOD_ID);
-    public static final RegistryObject<AttachmentType<Map<ResourceLocation, DimensionReturnPoint>>>
-            RETURN_POINTS = ATTACHMENTS.register("dimension_return_points", () -> AttachmentType
-                    .<Map<ResourceLocation, DimensionReturnPoint>>builder(() -> Map.of())
-                    .serialize(Codec.unboundedMap(ResourceLocation.CODEC, CODEC)).copyOnDeath().build());
+    private CompoundTag save() {
+        CompoundTag tag = new CompoundTag();
+        tag.putDouble("x", this.x);
+        tag.putDouble("y", this.y);
+        tag.putDouble("z", this.z);
+        tag.putFloat("yaw", this.yaw);
+        tag.putFloat("pitch", this.pitch);
+        return tag;
+    }
+
+    private static DimensionReturnPoint load(ResourceLocation dimension, CompoundTag tag) {
+        return new DimensionReturnPoint(dimension, tag.getDouble("x"), tag.getDouble("y"), tag.getDouble("z"),
+                tag.getFloat("yaw"), tag.getFloat("pitch"));
+    }
 
     public static DimensionReturnPoint capture(ServerPlayer player) {
         return new DimensionReturnPoint(player.serverLevel().dimension().location(), player.getX(), player.getY(),
@@ -41,13 +41,18 @@ public record DimensionReturnPoint(ResourceLocation dimension, double x, double 
     }
 
     public void remember(ServerPlayer player, ResourceKey<Level> arrival) {
-        var points = new HashMap<>(player.getData(RETURN_POINTS));
-        points.put(arrival.location(), this);
-        player.setData(RETURN_POINTS, Map.copyOf(points));
+        CompoundTag root = player.getPersistentData().getCompound(TAG).copy();
+        root.put(arrival.location().toString(), save());
+        player.getPersistentData().put(TAG, root);
     }
 
     public static DimensionReturnPoint forCurrentDimension(ServerPlayer player) {
-        return player.getData(RETURN_POINTS).get(player.serverLevel().dimension().location());
+        CompoundTag root = player.getPersistentData().getCompound(TAG);
+        String key = player.serverLevel().dimension().location().toString();
+        if (!root.contains(key)) {
+            return null;
+        }
+        return load(ResourceLocation.parse(key.replace('/', ':')), root.getCompound(key));
     }
 
     public boolean teleport(ServerPlayer player) {
