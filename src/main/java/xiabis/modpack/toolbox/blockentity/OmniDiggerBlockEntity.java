@@ -170,9 +170,7 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
                 continue;
             }
             ItemStack tool = new ItemStack(Items.DIAMOND_PICKAXE);
-            var enchantment = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
-                    .getOrThrow(silk ? Enchantments.SILK_TOUCH : Enchantments.BLOCK_FORTUNE);
-            tool.enchant(enchantment, silk ? 1 : 15);
+            tool.enchant(silk ? Enchantments.SILK_TOUCH : Enchantments.BLOCK_FORTUNE, silk ? 1 : 15);
             var drops = Block.getDrops(ore, level, target, level.getBlockEntity(target), actor, tool);
             // Check each output type before removing the ore. Execution may still partially accept a batch.
             if (!drops.isEmpty() && drops.stream().anyMatch(stack -> !stack.isEmpty()
@@ -253,7 +251,8 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
         ownerName = tag.getString("OwnerName");
         pending.clear();
         for (Tag drop : tag.getList("Pending", Tag.TAG_COMPOUND)) {
-            ItemStack.parse(registries, drop).filter(stack -> !stack.isEmpty()).ifPresent(pending::add);
+            ItemStack item = ItemStack.of((CompoundTag) drop);
+            if (!item.isEmpty()) pending.add(item);
         }
     }
 
