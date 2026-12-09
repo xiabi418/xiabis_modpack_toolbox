@@ -48,15 +48,14 @@ public final class NuclearFuelJei {
         if (level == null) return;
         List<Display> displays = new ArrayList<>();
         var benchmark = FuelBenchmark.read();
-        for (var holder : level.getRecipeManager().getAllRecipesFor(ModRecipes.NUCLEAR_FUEL_TYPE.get())) {
-            var recipe = holder.value();
+        for (var recipe : level.getRecipeManager().getAllRecipesFor(ModRecipes.NUCLEAR_FUEL_TYPE.get())) {
             for (int upgrades : new int[] { 0, 8 }) for (boolean liquid : recipe.mode().supportsLiquid() ? new boolean[] { false, true } : new boolean[] { false }) {
                 try {
                     var plan = FuelBatchCosts.calculate(recipe.mode(), recipe.feed(), recipe.uranium(), recipe.naquadah(), recipe.output(),
                             upgrades, liquid, recipe.energyScale(), recipe.timeScale(), benchmark);
-                    displays.add(new Display(holder.id(), recipe, upgrades, liquid, plan));
+                    displays.add(new Display(recipe.getId(), recipe, upgrades, liquid, plan));
                 } catch (ArithmeticException | IllegalArgumentException error) {
-                    XmtMod.LOGGER.warn("Cannot display nuclear fuel recipe {}: {}", holder.id(), error.getMessage());
+                    XmtMod.LOGGER.warn("Cannot display nuclear fuel recipe {}: {}", recipe.getId(), error.getMessage());
                 }
             }
         }
@@ -84,7 +83,7 @@ public final class NuclearFuelJei {
                         slot.addItemStacks(alternatives).addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable(PREFIX + "jei.item_count", input.amount())));
                     }
                     case WATER -> slot.addFluidStack(Fluids.WATER, input.amount()).setFluidRenderer(input.amount(), false, 16, 16);
-                    case CHEMICAL -> slot.addIngredient(MekanismJEI.TYPE_CHEMICAL, NuclearFuelBlockEntity.chemicalStack(FuelInputDisplay.CHEMICALS[input.index()], input.amount()));
+                    case CHEMICAL -> slot.addItemStack(new ItemStack(net.minecraft.world.item.Items.GUNPOWDER));
                 }
             }
             if (display.upgrades() > 0) builder.addSlot(RecipeIngredientRole.CATALYST, 252, 148).setStandardSlotBackground()
