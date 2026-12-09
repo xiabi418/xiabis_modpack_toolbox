@@ -72,7 +72,7 @@ public class OmniGeneratorScreen extends AbstractContainerScreen<OmniGeneratorMe
         // Lava tank, filled from the bottom of the left gauge.
         float fluidRatio = menu.fluidCapacity() <= 0 ? 0.0F
                 : (float) menu.fluidAmount() / (float) menu.fluidCapacity();
-        int fluidFill = Math.round(GAUGE_HEIGHT * Mth.clamp(fluidRatio, 0.0F, 1.0F));
+        int fluidFill = Math.round(GAUGE_HEIGHT * net.minecraft.util.Mth.clamp(fluidRatio, 0.0F, 1.0F));
         if (fluidFill > 0) {
             graphics.fill(leftPos + LAVA_X, topPos + GAUGE_Y + GAUGE_HEIGHT - fluidFill,
                     leftPos + LAVA_X + GAUGE_WIDTH, topPos + GAUGE_Y + GAUGE_HEIGHT, 0xFFD2691E);
@@ -81,7 +81,7 @@ public class OmniGeneratorScreen extends AbstractContainerScreen<OmniGeneratorMe
         // Energy buffer in the right gauge.
         float energyRatio = menu.energyCapacity() <= 0 ? 0.0F
                 : (float) menu.energyStored() / (float) menu.energyCapacity();
-        int energyFill = Math.round(GAUGE_HEIGHT * Mth.clamp(energyRatio, 0.0F, 1.0F));
+        int energyFill = Math.round(GAUGE_HEIGHT * net.minecraft.util.Mth.clamp(energyRatio, 0.0F, 1.0F));
         if (energyFill > 0) {
             graphics.fill(leftPos + ENERGY_X, topPos + GAUGE_Y + GAUGE_HEIGHT - energyFill,
                     leftPos + ENERGY_X + GAUGE_WIDTH, topPos + GAUGE_Y + GAUGE_HEIGHT,
@@ -90,7 +90,7 @@ public class OmniGeneratorScreen extends AbstractContainerScreen<OmniGeneratorMe
 
         // Fuel burn progress inside the thin bar.
         if (menu.burnTotal() > 0) {
-            int burnWidth = Math.round(BURN_WIDTH * Mth.clamp(menu.burnTime() / (float) menu.burnTotal(),
+            int burnWidth = Math.round(BURN_WIDTH * net.minecraft.util.Mth.clamp(menu.burnTime() / (float) menu.burnTotal(),
                     0.0F, 1.0F));
             if (burnWidth > 0) {
                 graphics.fill(leftPos + BURN_X, topPos + BURN_Y, leftPos + BURN_X + burnWidth,

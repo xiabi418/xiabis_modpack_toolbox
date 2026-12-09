@@ -65,14 +65,12 @@ public class OmniDiggerBlock extends BaseEntityBlock {
         return RenderShape.MODEL;
     }
 
-    @Nullable
-    @Override
+        @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new OmniDiggerBlockEntity(pos, state);
     }
 
-    @Nullable
-    @Override
+        @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (level.isClientSide() || type != ModBlockEntities.OMNI_DIGGER.get()) {
             return null;
@@ -94,7 +92,7 @@ public class OmniDiggerBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (!level.isClientSide && placer instanceof Player player && level.getBlockEntity(pos) instanceof OmniDiggerBlockEntity digger) {
             digger.setOwner(player);

@@ -30,8 +30,7 @@ public class OmniGeneratorMenu extends AbstractContainerMenu {
     private static final int PLAYER_INVENTORY_Y = 104;
     private static final int HOTBAR_Y = 162;
 
-    @Nullable
-    private final OmniGeneratorBlockEntity generator;
+        private final OmniGeneratorBlockEntity generator;
     private final BlockPos pos;
     private final ContainerData data;
 
@@ -113,8 +112,7 @@ public class OmniGeneratorMenu extends AbstractContainerMenu {
         };
     }
 
-    @Nullable
-    public OmniGeneratorBlockEntity generator() {
+        public OmniGeneratorBlockEntity generator() {
         return generator;
     }
 
@@ -208,7 +206,7 @@ public class OmniGeneratorMenu extends AbstractContainerMenu {
         return stillValid(ContainerLevelAccess.create(player.level(), pos), player, ModBlocks.OMNI_GENERATOR.get());
     }
 
-    private record ClientState(@Nullable OmniGeneratorBlockEntity generator, IItemHandler fuel, IItemHandler cards,
+    private record ClientState(OmniGeneratorBlockEntity generator, IItemHandler fuel, IItemHandler cards,
                                BlockPos pos, ContainerData data) {
     }
 }

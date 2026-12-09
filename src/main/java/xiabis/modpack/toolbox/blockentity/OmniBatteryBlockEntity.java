@@ -264,7 +264,7 @@ public class OmniBatteryBlockEntity extends BlockEntity {
     }
 
     @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable net.minecraft.core.Direction side) {
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, net.minecraft.core.Direction side) {
         if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY) {
             return LazyOptional.of(() -> energyHandler(side)).cast();
         }

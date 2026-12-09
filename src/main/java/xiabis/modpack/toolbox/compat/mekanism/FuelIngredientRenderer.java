@@ -13,7 +13,7 @@ public final class FuelIngredientRenderer {
     public static void input(GuiGraphics graphics, FuelInputDisplay.Input input, int x, int y) {
         switch (input.kind()) {
             case ITEM -> graphics.renderFakeItem(FuelInputDisplay.material(input.index()), x, y);
-            case WATER -> sprite(graphics, ResourceLocation.withDefaultNamespace("block/water_still"), 0x3F76E4, x, y);
+            case WATER -> sprite(graphics, new net.minecraft.resources.ResourceLocation("minecraft", "block/water_still"), 0x3F76E4, x, y);
             case CHEMICAL -> chemical(graphics, FuelInputDisplay.CHEMICALS[input.index()], x, y);
         }
     }

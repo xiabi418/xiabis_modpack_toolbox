@@ -542,7 +542,7 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
         }
 
         public void setStored(int stored) {
-            this.energy = Mth.clamp(stored, 0, this.capacity);
+            this.energy = net.minecraft.util.Mth.clamp(stored, 0, this.capacity);
         }
 
         public int insertInternal(int amount) {
@@ -571,7 +571,7 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
     }
 
     @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable net.minecraft.core.Direction side) {
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, net.minecraft.core.Direction side) {
         if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER) {
             return LazyOptional.of(() -> itemHandler(side)).cast();
         }

@@ -64,14 +64,12 @@ public class OmniGeneratorBlock extends BaseEntityBlock {
         return RenderShape.MODEL;
     }
 
-    @Nullable
-    @Override
+        @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new OmniGeneratorBlockEntity(pos, state);
     }
 
-    @Nullable
-    @Override
+        @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (level.isClientSide() || type != ModBlockEntities.OMNI_GENERATOR.get()) {
             return null;

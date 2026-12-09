@@ -51,7 +51,7 @@ public final class OmniDiggerScreen extends AbstractContainerScreen<OmniDiggerMe
     @Override protected void renderLabels(GuiGraphics gui, int mouseX, int mouseY) {
         gui.drawString(font, title, 10, 9, 0xffffff, false);
         gui.drawString(font, Component.translatable(KEY + "energy", menu.energy(), OmniDiggerBlockEntity.CAPACITY), 10, 24, 0xffffff, false);
-        gui.drawString(font, Component.translatable(KEY + STATUS[Mth.clamp(menu.status(), 0, STATUS.length - 1)]), 10, 51, 0xffffff, false);
+        gui.drawString(font, Component.translatable(KEY + STATUS[net.minecraft.util.Mth.clamp(menu.status(), 0, STATUS.length - 1)]), 10, 51, 0xffffff, false);
         gui.drawString(font, Component.translatable(KEY + "depth", menu.currentY(), menu.bottomY()), 10, 66, 0xffffff, false);
         gui.drawString(font, Component.translatable(KEY + "progress", menu.progress()), 10, 81, 0xffffff, false);
     }

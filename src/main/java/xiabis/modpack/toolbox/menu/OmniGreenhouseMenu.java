@@ -33,8 +33,7 @@ public class OmniGreenhouseMenu extends AbstractContainerMenu {
     private static final int PLAYER_INVENTORY_Y = 104;
     private static final int HOTBAR_Y = 162;
 
-    @Nullable
-    private final OmniGreenhouseBlockEntity greenhouse;
+        private final OmniGreenhouseBlockEntity greenhouse;
     private final BlockPos pos;
     private final ContainerData data;
 
@@ -118,8 +117,7 @@ public class OmniGreenhouseMenu extends AbstractContainerMenu {
         };
     }
 
-    @Nullable
-    public OmniGreenhouseBlockEntity greenhouse() {
+        public OmniGreenhouseBlockEntity greenhouse() {
         return greenhouse;
     }
 
@@ -208,7 +206,7 @@ public class OmniGreenhouseMenu extends AbstractContainerMenu {
         return stillValid(ContainerLevelAccess.create(player.level(), pos), player, ModBlocks.OMNI_GREENHOUSE.get());
     }
 
-    private record ClientState(@Nullable OmniGreenhouseBlockEntity greenhouse, IItemHandler seed, IItemHandler outputs,
+    private record ClientState(OmniGreenhouseBlockEntity greenhouse, IItemHandler seed, IItemHandler outputs,
                                IItemHandler cards, BlockPos pos, ContainerData data) {
     }
 }

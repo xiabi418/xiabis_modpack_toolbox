@@ -264,11 +264,11 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
             return received;
         }
         void spend() { energy -= FE_PER_ORE; }
-        void restore(int stored) { energy = Mth.clamp(stored, 0, CAPACITY); }
+        void restore(int stored) { energy = net.minecraft.util.Mth.clamp(stored, 0, CAPACITY); }
     }
 
     @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable net.minecraft.core.Direction side) {
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, net.minecraft.core.Direction side) {
         if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY
                 && side != net.minecraft.core.Direction.UP) {
             return LazyOptional.of(this::energyStorage).cast();

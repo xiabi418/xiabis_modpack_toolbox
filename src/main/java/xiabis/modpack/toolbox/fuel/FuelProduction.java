@@ -10,13 +10,13 @@ public final class FuelProduction {
         public double rate() { return perTick / (double) UNITS_PER_MB; }
         public double batchTicks() { return perBatch / (double) perTick; }
         public long ticksRemaining(long work) {
-            long remaining = perBatch - Mth.clamp(work, 0, perBatch - 1);
+            long remaining = perBatch - net.minecraft.util.Mth.clamp(work, 0, perBatch - 1);
             return remaining / perTick + (remaining % perTick == 0 ? 0 : 1);
         }
     }
 
     private FuelProduction() { }
-    public static int clampRate(int rate) { return Mth.clamp(rate, 1, MAX_RATE); }
+    public static int clampRate(int rate) { return net.minecraft.util.Mth.clamp(rate, 1, MAX_RATE); }
     public static Schedule schedule(int rate, int output, double timeScale) {
         if (output < 1 || !Double.isFinite(timeScale) || timeScale <= 0) throw new IllegalArgumentException("Invalid production schedule");
         double effectiveRate = Math.min(MAX_RATE, clampRate(rate) / timeScale);

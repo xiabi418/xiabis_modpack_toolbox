@@ -110,7 +110,7 @@ public final class OmniFluidTankBlockEntity extends BlockEntity {
 
 
     @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable net.minecraft.core.Direction side) {
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, net.minecraft.core.Direction side) {
         if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER) {
             return LazyOptional.of(this::fluidHandler).cast();
         }

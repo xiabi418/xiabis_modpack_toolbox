@@ -86,7 +86,7 @@ public final class ClientModEvents {
         }
         event.enqueueWork(() -> {
             ItemProperties.register(ModItems.OMNI_WEAPON.get(),
-                    ResourceLocation.withDefaultNamespace("pull"),
+                    new net.minecraft.resources.ResourceLocation("minecraft", "pull"),
                     (stack, level, entity, seed) -> {
                         if (entity == null || entity.getUseItem() != stack) {
                             return 0.0F;
@@ -96,7 +96,7 @@ public final class ClientModEvents {
                         return Math.min(1.0F, (float) used / (float) full);
                     });
             ItemProperties.register(ModItems.OMNI_WEAPON.get(),
-                    ResourceLocation.withDefaultNamespace("pulling"),
+                    new net.minecraft.resources.ResourceLocation("minecraft", "pulling"),
                     (stack, level, entity, seed) ->
                             entity != null && entity.getUseItem() == stack ? 1.0F : 0.0F);
         });

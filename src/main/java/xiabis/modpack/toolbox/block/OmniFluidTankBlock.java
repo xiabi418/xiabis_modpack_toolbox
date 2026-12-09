@@ -21,7 +21,7 @@ public final class OmniFluidTankBlock extends BaseEntityBlock {
     public OmniFluidTankBlock(Properties properties) { super(properties); }
     
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
-    @Nullable @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new OmniFluidTankBlockEntity(pos, state); }
+    @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new OmniFluidTankBlockEntity(pos, state); }
     @Override
     public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, BlockEntity blockEntity,
             ItemStack tool) {

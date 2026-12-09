@@ -64,14 +64,12 @@ public class OmniGreenhouseBlock extends BaseEntityBlock {
         return RenderShape.MODEL;
     }
 
-    @Nullable
-    @Override
+        @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new OmniGreenhouseBlockEntity(pos, state);
     }
 
-    @Nullable
-    @Override
+        @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (level.isClientSide() || type != ModBlockEntities.OMNI_GREENHOUSE.get()) {
             return null;
