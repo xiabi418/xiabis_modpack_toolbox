@@ -91,9 +91,9 @@ public class MagicPoisonBottleItem extends Item implements ICurioItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip,
+    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip,
                                 TooltipFlag flag) {
-        super.appendHoverText(stack, context, tooltip, flag);
+        super.appendHoverText(stack, level, tooltip, flag);
         MarkedEffects marked = marked(stack);
         if (marked.isEmpty()) {
             tooltip.add(Component.translatable(TOOLTIP_PREFIX + "empty").withStyle(ChatFormatting.DARK_GRAY));

@@ -1,77 +1,72 @@
 package xiabis.modpack.toolbox.item;
 
+import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.Multimap;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
-import net.minecraft.ChatFormatting;
-import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.Tool;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ArrowItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.UseAnim;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.ToolAction;
+import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.fml.ModList;
-import net.minecraftforge.common.ItemAbility;
-import net.minecraftforge.common.ItemAbilities;
-import org.jetbrains.annotations.Nullable;
-import xiabis.modpack.toolbox.XmtMod;
-import xiabis.modpack.toolbox.config.XmtConfig;
 import xiabis.modpack.toolbox.compat.ApotheosisCompat;
+import xiabis.modpack.toolbox.config.XmtConfig;
 import xiabis.modpack.toolbox.util.ItemData;
 
 /**
- * Universal weapon. Extends {@link MaceItem} so the whole falling smash attack
- * (damage bonus, ground/air sound, particles, area knockback, fall damage reset)
- * is the vanilla mace implementation instead of a copy of it.
+ * Universal weapon: sword sweeping, axe shield-breaking and bow/crossbow style shooting.
+ *
+ * <p>1.20.1 has no mace, so the falling smash from the 1.21 build is intentionally absent here.
  */
-public class OmniWeaponItem extends MaceItem {
+public class OmniWeaponItem extends Item {
     public static final int DURABILITY = 32_500;
     /** Vanilla bow reaches full power after 20 ticks; quick charge shortens it. */
     public static final int BASE_CHARGE_TICKS = 20;
 
-    private static final ResourceLocation DAMAGE_ID = XmtMod.id("omni_weapon_attack_damage");
-    private static final ResourceLocation SPEED_ID = XmtMod.id("omni_weapon_attack_speed");
-    private static final ResourceLocation ENTITY_RANGE_ID = XmtMod.id("omni_weapon_entity_range");
+    private static final UUID DAMAGE_ID = id("omni_weapon_attack_damage");
+    private static final UUID SPEED_ID = id("omni_weapon_attack_speed");
+    private static final UUID ENTITY_RANGE_ID = id("omni_weapon_entity_range");
+
+    private static UUID id(String path) {
+        return UUID.nameUUIDFromBytes(path.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private static final java.util.Set<String> BUILTIN_MODS = java.util.Set.of("minecraft", "forge", "java", "fml");
 
     public OmniWeaponItem(Properties properties) {
         super(properties);
     }
 
-    /** Loader / vanilla entries that are not real "installed mods". */
-    private static final java.util.Set<String> BUILTIN_MODS =
-            java.util.Set.of("minecraft", "neoforge", "java", "fml");
-
-    /** Attack damage equals the amount of installed mods (1 mod = 1 damage point). */
+    /** Attack damage equals the amount of installed mods times the configured multiplier. */
     public static double attackDamage() {
         return modCount() * XmtConfig.weaponDamagePerMod();
     }
@@ -87,79 +82,49 @@ public class OmniWeaponItem extends MaceItem {
         return (int) Math.max(1L, mods);
     }
 
-    /**
-     * The weapon deliberately has no mining function (no pickaxe/shovel/hoe/shears), matching the
-     * design: it is mace + sword + axe(shields) + bow + crossbow. It keeps the sword's block
-     * interaction, which is cobwebs at 15x and sword-efficient blocks at 1.5x, and it cannot
-     * harvest any block that needs a proper tool.
-     */
-    public static Tool weaponToolProperties() {
-        return new Tool(List.of(
-                Tool.Rule.minesAndDrops(List.of(Blocks.COBWEB), 15.0F),
-                Tool.Rule.overrideSpeed(BlockTags.SWORD_EFFICIENT, 1.5F)), 1.0F, 1);
-    }
-
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        if (level.isClientSide) {
+        if (level.isClientSide || ItemData.stateApplied(stack)) {
             return;
         }
-        // Migrates stacks from the older builds, where the weapon carried the omni tool's
-        // full mining rules (8 rules). Sword properties have exactly 2 rules.
-        Tool tool = stack.get(DataComponents.TOOL);
-        if (tool == null || tool.rules().size() != 2) {
-            stack.set(DataComponents.TOOL, weaponToolProperties());
-        }
-        if (ItemData.stateApplied(stack)) {
-            return;
-        }
-        stack.set(DataComponents.UNBREAKABLE, new Unbreakable(true));
-        seedEnchantments(stack, level.registryAccess());
+        stack.getOrCreateTag().putBoolean("Unbreakable", true);
+        seedEnchantments(stack);
         ApotheosisCompat.applyDefaults(stack);
         ItemData.setStateApplied(stack, true);
     }
 
-    private static void seedEnchantments(ItemStack stack, RegistryAccess access) {
-        Optional<HolderLookup.RegistryLookup<Enchantment>> lookup = access.lookup(Registries.ENCHANTMENT);
-        if (lookup.isEmpty()) {
-            return;
-        }
-        Optional<Holder.Reference<Enchantment>> looting = lookup.get().get(Enchantments.LOOTING);
-        if (!stack.has(DataComponents.ENCHANTMENTS)) {
-            stack.set(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
-        }
-        looting.ifPresent(holder -> EnchantmentHelper.updateEnchantments(stack,
-                mutable -> mutable.set(holder, XmtConfig.weaponLootingLevel())));
+    private static void seedEnchantments(ItemStack stack) {
+        Enchantment looting = BuiltInRegistries.ENCHANTMENT.getOrThrow(Enchantments.MOB_LOOTING);
+        Map<Enchantment, Integer> enchantments = new HashMap<>(EnchantmentHelper.getEnchantments(stack));
+        enchantments.put(looting, XmtConfig.weaponLootingLevel());
+        EnchantmentHelper.setEnchantments(enchantments, stack);
     }
 
     @Override
-    public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
-        return ItemAttributeModifiers.builder()
-                .add(Attributes.ATTACK_DAMAGE,
-                        new AttributeModifier(DAMAGE_ID, Math.max(0.0D, attackDamage() - 1.0D),
-                                AttributeModifier.Operation.ADD_VALUE),
-                        EquipmentSlotGroup.MAINHAND)
-                .add(Attributes.ATTACK_SPEED,
-                        new AttributeModifier(SPEED_ID, XmtConfig.weaponAttackSpeed() - 4.0D,
-                                AttributeModifier.Operation.ADD_VALUE),
-                        EquipmentSlotGroup.MAINHAND)
-                .add(Attributes.ENTITY_INTERACTION_RANGE,
-                        new AttributeModifier(ENTITY_RANGE_ID, XmtConfig.weaponEntityReach(),
-                                AttributeModifier.Operation.ADD_VALUE),
-                        EquipmentSlotGroup.MAINHAND)
-                .build();
+    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
+        if (slot != EquipmentSlot.MAINHAND) {
+            return super.getDefaultAttributeModifiers(slot);
+        }
+        ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
+        builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(DAMAGE_ID, "omni_weapon_attack_damage",
+                Math.max(0.0D, attackDamage() - 1.0D), AttributeModifier.Operation.ADDITION));
+        builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(SPEED_ID, "omni_weapon_attack_speed",
+                XmtConfig.weaponAttackSpeed() - 4.0D, AttributeModifier.Operation.ADDITION));
+        builder.put(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(ENTITY_RANGE_ID,
+                "omni_weapon_entity_range", XmtConfig.weaponEntityReach(), AttributeModifier.Operation.ADDITION));
+        return builder.build();
     }
 
     @Override
-    public boolean canPerformAction(ItemStack stack, ItemAbility ability) {
-        if (ability == ItemAbilities.SWORD_DIG || ability == ItemAbilities.SWORD_SWEEP) {
+    public boolean canPerformAction(ItemStack stack, ToolAction action) {
+        if (action == ToolActions.SWORD_DIG || action == ToolActions.SWORD_SWEEP) {
             return true;
         }
-        if (ability == ItemAbilities.AXE_STRIP || ability == ItemAbilities.AXE_SCRAPE
-                || ability == ItemAbilities.AXE_WAX_OFF) {
+        if (action == ToolActions.AXE_STRIP || action == ToolActions.AXE_SCRAPE
+                || action == ToolActions.AXE_WAX_OFF) {
             return true;
         }
-        return super.canPerformAction(stack, ability);
+        return super.canPerformAction(stack, action);
     }
 
     @Override
@@ -184,37 +149,15 @@ public class OmniWeaponItem extends MaceItem {
     }
 
     @Override
-    public int getUseDuration(ItemStack stack, LivingEntity entity) {
+    public int getUseDuration(ItemStack stack) {
         return 72_000;
     }
 
     /** Ticks needed for a full draw, shortened by quick charge (like a crossbow). */
-    public static int fullChargeTicks(ItemStack stack, @Nullable Level level) {
-        int quickCharge = enchantLevel(stack, level, Enchantments.QUICK_CHARGE);
+    public static int fullChargeTicks(ItemStack stack) {
+        int quickCharge = EnchantmentHelper.getItemEnchantmentLevel(
+                BuiltInRegistries.ENCHANTMENT.getOrThrow(Enchantments.QUICK_CHARGE), stack);
         return Math.max(3, BASE_CHARGE_TICKS - 5 * quickCharge);
-    }
-
-    /**
-     * Reads an enchantment level straight off the stack, so it also works on the client where no
-     * level (and therefore no registry access) is available while the item is being rendered.
-     */
-    private static int enchantLevel(ItemStack stack, @Nullable Level level, ResourceKey<Enchantment> key) {
-        if (level != null) {
-            Optional<HolderLookup.RegistryLookup<Enchantment>> lookup =
-                    level.registryAccess().lookup(Registries.ENCHANTMENT);
-            if (lookup.isPresent()) {
-                return lookup.get().get(key)
-                        .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, stack))
-                        .orElse(0);
-            }
-        }
-        ItemEnchantments enchantments = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
-        for (Holder<Enchantment> holder : enchantments.keySet()) {
-            if (holder.unwrapKey().map(key::equals).orElse(false)) {
-                return enchantments.getLevel(holder);
-            }
-        }
-        return 0;
     }
 
     @Override
@@ -222,8 +165,8 @@ public class OmniWeaponItem extends MaceItem {
         if (!(entity instanceof Player player)) {
             return;
         }
-        int used = this.getUseDuration(stack, entity) - timeLeft;
-        float charge = Math.min(1.0F, (float) used / (float) fullChargeTicks(stack, level));
+        int used = this.getUseDuration(stack) - timeLeft;
+        float charge = Math.min(1.0F, (float) used / (float) fullChargeTicks(stack));
         float power = (charge * charge + 2.0F * charge) / 3.0F;
         if (power < 0.1F) {
             return;
@@ -244,8 +187,8 @@ public class OmniWeaponItem extends MaceItem {
             sign = -sign;
             ItemStack projectile = ammo.copyWithCount(1);
             AbstractArrow arrow = projectile.getItem() instanceof ArrowItem arrowItem
-                    ? arrowItem.createArrow(serverLevel, projectile, player, stack)
-                    : new net.minecraft.world.entity.projectile.Arrow(serverLevel, player, projectile, stack);
+                    ? arrowItem.createArrow(serverLevel, projectile, player)
+                    : new net.minecraft.world.entity.projectile.Arrow(serverLevel, player, projectile);
             arrow.shootFromRotation(player, player.getXRot(), player.getYRot() + offset, 0.0F, power * 3.0F, 1.0F);
             if (charge >= 1.0F) {
                 arrow.setCritArrow(true);
@@ -256,7 +199,8 @@ public class OmniWeaponItem extends MaceItem {
             serverLevel.addFreshEntity(arrow);
         }
         serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARROW_SHOOT,
-                SoundSource.PLAYERS, 1.0F, 1.0F / (serverLevel.getRandom().nextFloat() * 0.4F + 1.2F) + power * 0.5F);
+                SoundSource.PLAYERS, 1.0F,
+                1.0F / (serverLevel.getRandom().nextFloat() * 0.4F + 1.2F) + power * 0.5F);
         if (!player.getAbilities().instabuild) {
             ammo.shrink(1);
         }
@@ -273,13 +217,28 @@ public class OmniWeaponItem extends MaceItem {
         return player.getAbilities().instabuild ? new ItemStack(Items.ARROW) : ItemStack.EMPTY;
     }
 
+    /** Sword interaction only: cobwebs at 15x, sword-efficient blocks at 1.5x, nothing else. */
     @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        if (state.is(Blocks.COBWEB)) {
+            return 15.0F;
+        }
+        return state.is(BlockTags.SWORD_EFFICIENT) ? 1.5F : 1.0F;
+    }
+
+    @Override
+    public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
+        return state.is(Blocks.COBWEB) || state.is(BlockTags.SWORD_EFFICIENT)
+                || !state.requiresCorrectToolForDrops();
+    }
+
+    @Override
+    public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
         return true;
     }
 
     @Override
-    public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+    public boolean isEnchantable(ItemStack stack) {
         return true;
     }
 

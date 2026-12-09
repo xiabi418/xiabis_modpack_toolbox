@@ -70,7 +70,8 @@ def runIfPresent = { String fileName ->
 
 dependencies {
     // Required at runtime.
-    runIfPresent('curios-forge-1.20.1-5.9.1.jar')
+    runIfPresent('curios-forge-5.14.1+1.20.1.jar')
+    compileIfPresent('curios-forge-5.14.1+1.20.1.jar')
 
     // Optional integrations compiled against directly.
     compileIfPresent('ae2-15.4.6.jar')
