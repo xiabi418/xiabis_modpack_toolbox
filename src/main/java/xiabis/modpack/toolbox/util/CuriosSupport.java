@@ -19,10 +19,13 @@ public final class CuriosSupport {
             return null;
         }
         try {
-            return top.theillusivec4.curios.api.CuriosApi.getCuriosHelper().getCuriosHandler(player)
-                    .flatMap(handler -> handler.getStacksHandler(SLOT))
-                    .map(top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler::getStacks)
-                    .orElse(null);
+            var handler = top.theillusivec4.curios.api.CuriosApi.getCuriosHelper()
+                    .getCuriosHandler(player).orElse(null);
+            if (handler == null) {
+                return null;
+            }
+            var stacks = handler.getStacksHandler(SLOT).orElse(null);
+            return stacks == null ? null : stacks.getStacks();
         } catch (RuntimeException | LinkageError ignored) {
             return null;
         }

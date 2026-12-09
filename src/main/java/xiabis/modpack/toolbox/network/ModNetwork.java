@@ -60,6 +60,18 @@ public final class ModNetwork {
                 .consumerMainThread(ModNetwork::handleFuelState).add();
     }
 
+    private static void handleFuelState(FuelStatePayload payload, Supplier<NetworkEvent.Context> contextSupplier) {
+        NetworkEvent.Context context = contextSupplier.get();
+        context.enqueueWork(() -> {
+            var player = net.minecraft.client.Minecraft.getInstance().player;
+            if (player != null && player.containerMenu instanceof xiabis.modpack.toolbox.menu.NuclearFuelMenu menu
+                    && menu.containerId == payload.containerId()) {
+                menu.updateState(payload.values());
+            }
+        });
+        context.setPacketHandled(true);
+    }
+
     private static void handle(SetToolModePayload payload, Supplier<NetworkEvent.Context> contextSupplier) {
         NetworkEvent.Context context = contextSupplier.get();
         context.enqueueWork(() -> {
@@ -200,9 +212,10 @@ public final class ModNetwork {
     private static void handleOpenArmorMenu(OpenArmorMenuPayload payload, Supplier<NetworkEvent.Context> contextSupplier) {
         NetworkEvent.Context context = contextSupplier.get();
         context.enqueueWork(() -> {
-            if (!(context.getSender() instanceof net.minecraft.server.level.ServerPlayer player)) {
+            if (!(context.getSender() instanceof net.minecraft.server.level.ServerPlayer)) {
                 return;
             }
+            net.minecraft.server.level.ServerPlayer player = context.getSender();
             if (!xiabis.modpack.toolbox.util.ArmorSupport.hasArmor(player)) {
                 return;
             }

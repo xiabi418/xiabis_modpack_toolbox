@@ -91,8 +91,8 @@ public final class ClientModEvents {
                         if (entity == null || entity.getUseItem() != stack) {
                             return 0.0F;
                         }
-                        int used = stack.getUseDuration(entity) - entity.getUseItemRemainingTicks();
-                        int full = OmniWeaponItem.fullChargeTicks(stack, level);
+                        int used = stack.getUseDuration() - entity.getUseItemRemainingTicks();
+                        int full = OmniWeaponItem.fullChargeTicks(stack);
                         return Math.min(1.0F, (float) used / (float) full);
                     });
             ItemProperties.register(ModItems.OMNI_WEAPON.get(),

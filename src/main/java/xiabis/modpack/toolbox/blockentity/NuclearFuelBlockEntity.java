@@ -423,7 +423,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
     }
     @Override public void load(CompoundTag tag) {
         super.load(tag);
-        materials.load(tag.getCompound("Materials")); upgrades.deserializeNBT(tag.getCompound("Upgrades"));
+        materials.deserializeNBT(tag.getCompound("Materials")); upgrades.deserializeNBT(tag.getCompound("Upgrades"));
         water.readFromNBT(tag.getCompound("Water")); energy.stored = Math.max(0L, Math.min(tag.getLong("Energy"), ENERGY_CAPACITY * 65L));
         for (int slot = 0; slot < 3; slot++) chemicals[slot].deserializeNBT(tag.getCompound("Chemical" + slot));
         for (int slot = 0; slot < 4; slot++) fuels[slot].deserializeNBT(tag.getCompound("Fuel" + slot));

@@ -1,7 +1,6 @@
 package xiabis.modpack.toolbox.compat;
 
 import java.util.Optional;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
@@ -15,9 +14,9 @@ public final class ApothicCompat {
             new net.minecraft.resources.ResourceLocation("apothic_attributes", "flying");
     public static final int FLIGHT_POTION_COLOR = 0x9AD9FF;
 
-    public static Optional<Holder<MobEffect>> flyingEffect() {
-        Optional<Holder.Reference<MobEffect>> holder = BuiltInRegistries.MOB_EFFECT.getHolder(FLYING_EFFECT);
-        return holder.isPresent() ? Optional.of(holder.get()) : Optional.empty();
+    public static Optional<MobEffect> flyingEffect() {
+        // 1.20.1 returns the effect itself rather than a holder.
+        return Optional.ofNullable(BuiltInRegistries.MOB_EFFECT.get(FLYING_EFFECT));
     }
 
 
