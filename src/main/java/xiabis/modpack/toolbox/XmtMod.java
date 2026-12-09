@@ -3,7 +3,6 @@ package xiabis.modpack.toolbox;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModContainer;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -24,7 +23,10 @@ public class XmtMod {
     /** Shared logger, used for the occasional diagnostic message. */
     public static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
-    public XmtMod(IEventBus modBus, ModContainer container) {
+    public XmtMod() {
+        // 1.20.1 Forge instantiates the mod with a no-argument constructor and exposes the mod
+        // event bus through FMLJavaModLoadingContext.
+        IEventBus modBus = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
         // Read config/xmt_config before anything registers items: durability values are baked into
         // the item properties at registration time.
         xiabis.modpack.toolbox.config.XmtConfig.load();
