@@ -1,7 +1,6 @@
 package xiabis.modpack.toolbox.item;
 
 import java.util.function.Consumer;
-import net.minecraft.core.Holder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -28,7 +27,7 @@ public class OmniArmorItem extends ArmorItem implements ICurioItem {
     public static final int DURABILITY = 640;
 
     public OmniArmorItem(Properties properties) {
-        super(xiabis.modpack.toolbox.registry.ModArmorMaterials.OMNI_ARMOR, ArmorItem.Type.HELMET, properties);
+        super(xiabis.modpack.toolbox.registry.ModArmorMaterials.OMNI_ARMOR.get(), ArmorItem.Type.HELMET, properties);
     }
 
     @Override
@@ -43,12 +42,12 @@ public class OmniArmorItem extends ArmorItem implements ICurioItem {
 
     /** The pack is about convenience, so every enchantment is allowed. */
     @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+    public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
         return true;
     }
 
     @Override
-    public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+    public boolean isEnchantable(ItemStack stack) {
         return true;
     }
 

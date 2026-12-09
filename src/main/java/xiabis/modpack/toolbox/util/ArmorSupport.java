@@ -32,8 +32,8 @@ public final class ArmorSupport {
     public static final int RESPIRATION_LEVEL = 20;
 
     /** Ids of the armor/toughness modifiers. */
-    public static final ResourceLocation ARMOR_ID = XmtMod.id("omni_armor_armor");
-    public static final ResourceLocation TOUGHNESS_ID = XmtMod.id("omni_armor_toughness");
+    public static final java.util.UUID ARMOR_ID = java.util.UUID.nameUUIDFromBytes("omni_armor_armor".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    public static final java.util.UUID TOUGHNESS_ID = java.util.UUID.nameUUIDFromBytes("omni_armor_toughness".getBytes(java.nio.charset.StandardCharsets.UTF_8));
     private static final ResourceLocation CURIO_ARMOR_ID = XmtMod.id("omni_armor_curio_armor");
     private static final ResourceLocation CURIO_TOUGHNESS_ID = XmtMod.id("omni_armor_curio_toughness");
 

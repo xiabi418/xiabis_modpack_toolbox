@@ -49,7 +49,7 @@ public class MagicPoisonBottleItem extends Item implements ICurioItem {
 
         MarkedEffects marked = marked(stack);
         MarkedEffects updated = marked;
-        List<net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>> consumed = new java.util.ArrayList<>();
+        List<net.minecraft.world.effect.MobEffect> consumed = new java.util.ArrayList<>();
         int minimumTicks = XmtConfig.poisonMinDurationSeconds() * 20;
         for (MobEffectInstance active : player.getActiveEffects()) {
             if (XmtConfig.poisonRequireDuration()) {
@@ -101,7 +101,7 @@ public class MagicPoisonBottleItem extends Item implements ICurioItem {
             tooltip.add(Component.translatable(TOOLTIP_PREFIX + "marked").withStyle(ChatFormatting.GOLD));
             for (MarkedEffects.MarkedEffect entry : marked.sorted()) {
                 MutableComponent line = Component.literal("  ").withStyle(ChatFormatting.DARK_GRAY)
-                        .append(Component.translatable(entry.effect().value().getDescriptionId())
+                        .append(Component.translatable(entry.effect().getDescriptionId())
                                 .withStyle(ChatFormatting.AQUA));
                 if (entry.level() > 1) {
                     line.append(CommonComponents.SPACE).append(levelName(entry.level()));

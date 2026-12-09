@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -29,7 +29,7 @@ public record MarkedEffects(List<MarkedEffect> entries) {
         return this.entries.isEmpty();
     }
 
-    public Optional<MarkedEffect> find(Holder<MobEffect> effect) {
+    public Optional<MarkedEffect> find(MobEffect effect) {
         return this.entries.stream().filter(entry -> entry.effect().equals(effect)).findFirst();
     }
 
@@ -37,7 +37,7 @@ public record MarkedEffects(List<MarkedEffect> entries) {
      * Adds the given effect, or upgrades an already marked entry when {@code level} is higher.
      * Returns {@code this} when nothing changed.
      */
-    public MarkedEffects mark(Holder<MobEffect> effect, int level) {
+    public MarkedEffects mark(MobEffect effect, int level) {
         if (level <= 0) {
             return this;
         }
@@ -61,7 +61,7 @@ public record MarkedEffects(List<MarkedEffect> entries) {
     /** Marked effects sorted by their translation key so the tooltip order is stable. */
     public List<MarkedEffect> sorted() {
         return this.entries.stream()
-                .sorted(Comparator.comparing(entry -> entry.effect().value().getDescriptionId()))
+                .sorted(Comparator.comparing(entry -> entry.effect().getDescriptionId()))
                 .toList();
     }
 
@@ -69,7 +69,7 @@ public record MarkedEffects(List<MarkedEffect> entries) {
     public CompoundTag save() {
         ListTag list = new ListTag();
         for (MarkedEffect entry : this.entries) {
-            ResourceLocation id = BuiltInRegistries.MOB_EFFECT.getKey(entry.effect().value());
+            ResourceLocation id = BuiltInRegistries.MOB_EFFECT.getKey(entry.effect());
             if (id == null) {
                 continue;
             }
@@ -94,13 +94,15 @@ public record MarkedEffects(List<MarkedEffect> entries) {
             } catch (RuntimeException invalid) {
                 continue;
             }
-            Optional<Holder.Reference<MobEffect>> effect = BuiltInRegistries.MOB_EFFECT.getHolder(id);
+            MobEffect effect = BuiltInRegistries.MOB_EFFECT.get(id);
             int level = Math.max(1, Math.min(256, entry.getInt("level")));
-            effect.ifPresent(holder -> entries.add(new MarkedEffect(holder, level)));
+            if (effect != null) {
+                entries.add(new MarkedEffect(effect, level));
+            }
         }
         return entries.isEmpty() ? EMPTY : new MarkedEffects(entries);
     }
 
-    public record MarkedEffect(Holder<MobEffect> effect, int level) {
+    public record MarkedEffect(MobEffect effect, int level) {
     }
 }
