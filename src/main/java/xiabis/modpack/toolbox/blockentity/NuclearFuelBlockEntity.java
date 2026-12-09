@@ -230,7 +230,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
             Direction opposite = side.getOpposite();
             FuelFaceMode face = face(side);
             if (face.items()) {
-                IItemHandler source = level.getCapability(net.minecraftforge.common.capabilities.Capabilities.ItemHandler.BLOCK, neighbour, opposite);
+                IItemHandler source = level.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ItemHandler.BLOCK, neighbour, opposite);
                 if (source != null && source.getSlots() > 0) for (int scanned = 0; scanned < Math.min(32, source.getSlots()); scanned++) {
                     int slot = Math.floorMod(itemPullCursor[side.get3DDataValue()]++, source.getSlots());
                     ItemStack offer = source.extractItem(slot, 64, true);
@@ -240,7 +240,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
                 }
             }
             if (face.fluid()) {
-                IFluidHandler source = level.getCapability(net.minecraftforge.common.capabilities.Capabilities.FluidHandler.BLOCK, neighbour, opposite);
+                IFluidHandler source = level.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FluidHandler.BLOCK, neighbour, opposite);
                 if (source != null) MachineFluidTransfer.pull(source, water, net.minecraft.world.level.material.Fluids.WATER);
             }
             if (face.chemical()) {
@@ -254,7 +254,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
                 }
             }
             if (face.energy() && energy.stored < energy.capacity()) {
-                IEnergyStorage source = level.getCapability(net.minecraftforge.common.capabilities.Capabilities.EnergyStorage.BLOCK, neighbour, opposite);
+                IEnergyStorage source = level.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.EnergyStorage.BLOCK, neighbour, opposite);
                 if (source != null) {
                     int available = source.extractEnergy((int) Math.min(1_000_000, energy.capacity() - energy.stored), true);
                     if (available > 0) energy.receiveEnergy(source.extractEnergy(available, false), false);
@@ -266,7 +266,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
         if (level == null) return;
         for (Direction side : Direction.values()) {
             if (liquid() && face(side).fluidOutput()) {
-                IFluidHandler target = level.getCapability(net.minecraftforge.common.capabilities.Capabilities.FluidHandler.BLOCK,
+                IFluidHandler target = level.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FluidHandler.BLOCK,
                         worldPosition.relative(side), side.getOpposite());
                 if (target != null) {
                     FluidStack offer = liquidFuel(mode).drain(100_000, IFluidHandler.FluidAction.SIMULATE);
@@ -367,7 +367,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
         ItemStack carried = menu.getCarried();
         if (carried.isEmpty() || carried.getCount() != 1) return;
         if (action == 12 || (action == 16 && liquid())) {
-            var handler = carried.getCapability(net.minecraftforge.common.capabilities.Capabilities.FluidHandler.ITEM);
+            var handler = carried.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FluidHandler.ITEM);
             if (handler == null) return;
             if (action == 12) {
                 FluidStack offer = handler.drain(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, TANK_CAPACITY), IFluidHandler.FluidAction.SIMULATE);

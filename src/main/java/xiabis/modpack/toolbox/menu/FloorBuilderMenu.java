@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.GameMasterBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.NeoForge;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.level.BlockEvent;
 import xiabis.modpack.toolbox.registry.ModBlocks;
 import xiabis.modpack.toolbox.registry.ModMenus;
@@ -83,7 +83,7 @@ public final class FloorBuilderMenu extends AbstractContainerMenu {
             BlockState state = level.getBlockState(pos);
             if (state.isAir() || state == floorAt(pos, border, fill)) continue;
             if (!replace) return fail(player, "occupied");
-            if (!canRemove(level, pos, state) || NeoForge.EVENT_BUS.post(
+            if (!canRemove(level, pos, state) || MinecraftForge.EVENT_BUS.post(
                     new BlockEvent.BreakEvent(level, pos.immutable(), state, player)).isCanceled()) {
                 return fail(player, "protected");
             }

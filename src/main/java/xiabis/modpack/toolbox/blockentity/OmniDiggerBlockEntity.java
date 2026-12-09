@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.common.capabilities.Capabilities;
-import net.minecraftforge.common.NeoForge;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.energy.EnergyStorage;
@@ -162,13 +162,13 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
                 cursor++;
                 continue;
             }
-            if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, target, ore, actor)).isCanceled()) {
+            if (MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, target, ore, actor)).isCanceled()) {
                 cursor++;
                 continue;
             }
             ItemStack tool = new ItemStack(Items.DIAMOND_PICKAXE);
             var enchantment = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
-                    .getOrThrow(silk ? Enchantments.SILK_TOUCH : Enchantments.FORTUNE);
+                    .getOrThrow(silk ? Enchantments.SILK_TOUCH : Enchantments.BLOCK_FORTUNE);
             tool.enchant(enchantment, silk ? 1 : 15);
             var drops = Block.getDrops(ore, level, target, level.getBlockEntity(target), actor, tool);
             // Check each output type before removing the ore. Execution may still partially accept a batch.
