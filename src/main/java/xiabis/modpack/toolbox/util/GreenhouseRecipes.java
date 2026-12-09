@@ -165,7 +165,7 @@ public final class GreenhouseRecipes {
     }
 
     private static Block findBlock(String namespace, String path) {
-        Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(namespace, path));
+        Block block = BuiltInRegistries.BLOCK.get(new ResourceLocation(namespace, path));
         return block == Blocks.AIR ? null : block;
     }
 
@@ -224,10 +224,10 @@ public final class GreenhouseRecipes {
     private static List<ItemStack> rollLootTable(ServerLevel level, LootParams.Builder builder, BlockState state,
             RandomSource random, Block block) {
         try {
-            LootTable table = level.getServer().reloadableRegistries().getLootTable(block.getLootTable());
+            LootTable table = level.getServer().getLootData().getLootTable(block.getLootTable());
             LootParams params = builder.withParameter(LootContextParams.BLOCK_STATE, state)
                     .create(LootContextParamSets.BLOCK);
-            List<ItemStack> stacks = new ArrayList<>(table.getRandomItems(params, random));
+            List<ItemStack> stacks = new ArrayList<>(table.getRandomItems(params));
             stacks.removeIf(ItemStack::isEmpty);
             return stacks;
         } catch (RuntimeException exception) {
@@ -267,15 +267,15 @@ public final class GreenhouseRecipes {
         String wood = path.endsWith("_sapling")
                 ? path.substring(0, path.length() - "_sapling".length())
                 : path.substring(0, path.length() - "_propagule".length());
-        Item log = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(namespace, wood + "_log"));
+        Item log = BuiltInRegistries.ITEM.get(new ResourceLocation(namespace, wood + "_log"));
         if (log == Items.AIR) {
-            log = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("minecraft", wood + "_log"));
+            log = BuiltInRegistries.ITEM.get(new ResourceLocation("minecraft", wood + "_log"));
         }
         List<ItemStack> drops = new ArrayList<>(2);
         if (log != Items.AIR) {
             drops.add(new ItemStack(log, 1 + random.nextInt(3)));
         } else {
-            Item self = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(namespace, path));
+            Item self = BuiltInRegistries.ITEM.get(new ResourceLocation(namespace, path));
             drops.add(new ItemStack(self == Items.AIR ? Items.OAK_SAPLING : self));
         }
         int sticks = random.nextInt(3);

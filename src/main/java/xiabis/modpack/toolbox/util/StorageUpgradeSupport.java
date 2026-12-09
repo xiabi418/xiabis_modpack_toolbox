@@ -3,7 +3,6 @@ package xiabis.modpack.toolbox.util;
 import java.util.Map;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -53,8 +52,7 @@ public final class StorageUpgradeSupport {
                 .append(marker.copy())
                 .append(Component.literal(name).withStyle(ChatFormatting.RED, ChatFormatting.BOLD))
                 .append(marker.copy());
-        stack.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
-                display.withStyle(Style.EMPTY.withItalic(false)));
+        stack.setHoverName(display.withStyle(Style.EMPTY.withItalic(false)));
     }
 
     /** Writes the oversized slot counts, ignoring the call when the Sophisticated components are absent. */
@@ -86,11 +84,8 @@ public final class StorageUpgradeSupport {
         return stack;
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
     private static void setInt(ItemStack stack, ResourceLocation id, int value) {
-        DataComponentType type = BuiltInRegistries.DATA_COMPONENT_TYPE.get(id);
-        if (type != null) {
-            stack.set(type, value);
-        }
+        // 1.20.1 keeps the Sophisticated slot counts in the stack's NBT.
+        stack.getOrCreateTag().putInt(id.getPath(), value);
     }
 }
