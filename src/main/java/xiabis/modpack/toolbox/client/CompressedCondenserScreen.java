@@ -7,7 +7,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.network.PacketDistributor;
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.menu.CompressedCondenserMenu;
 import xiabis.modpack.toolbox.network.CondenserConfigPayload;

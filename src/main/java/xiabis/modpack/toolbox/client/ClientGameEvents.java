@@ -2,10 +2,10 @@ package xiabis.modpack.toolbox.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.client.event.ClientTickEvent;
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.item.OmniToolItem;
 
@@ -20,7 +20,7 @@ public final class ClientGameEvents {
         HighlightCache.tick(minecraft);
         while (ClientModEvents.OPEN_ARMOR_MENU.consumeClick()) {
             if (xiabis.modpack.toolbox.util.ArmorSupport.hasArmor(minecraft.player)) {
-                net.neoforged.neoforge.network.PacketDistributor
+                net.minecraftforge.network.PacketDistributor
                         .sendToServer(new xiabis.modpack.toolbox.network.OpenArmorMenuPayload());
             }
         }

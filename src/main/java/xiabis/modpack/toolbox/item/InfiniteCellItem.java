@@ -21,7 +21,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 import xiabis.modpack.toolbox.registry.ModItems;
 import xiabis.modpack.toolbox.config.XmtConfig;
 

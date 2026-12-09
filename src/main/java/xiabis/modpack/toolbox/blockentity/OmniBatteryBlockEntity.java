@@ -9,8 +9,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.minecraftforge.common.capabilities.Capabilities;
+import net.minecraftforge.energy.IEnergyStorage;
 
 import xiabis.modpack.toolbox.registry.ModBlockEntities;
 import xiabis.modpack.toolbox.util.BatteryFaceMode;

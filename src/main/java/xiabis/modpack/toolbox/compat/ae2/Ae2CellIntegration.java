@@ -2,7 +2,7 @@ package xiabis.modpack.toolbox.compat.ae2;
 
 import appeng.api.client.StorageCellModels;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import xiabis.modpack.toolbox.registry.ModItems;
 
 public final class Ae2CellIntegration {

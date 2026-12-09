@@ -2,7 +2,7 @@ package xiabis.modpack.toolbox.compat;
 
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 
 /**
  * Optional Apotheosis integration. The loot category mapping is data driven

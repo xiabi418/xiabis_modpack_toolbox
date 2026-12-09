@@ -25,7 +25,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.Unbreakable;
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.item.OmniArmorItem;
-import xiabis.modpack.toolbox.registry.ModComponents;
 
 /**
  * Shared omni armor logic: who wears it, the attribute bonuses and the default enchantments.
@@ -175,7 +174,7 @@ public final class ArmorSupport {
         if (!isArmor(stack) || level == null) {
             return;
         }
-        boolean seeded = stack.getOrDefault(ModComponents.ARMOR_SEEDED.get(), false);
+        boolean seeded = ItemData.armorSeeded(stack);
         if (seeded) {
             return;
         }
@@ -188,7 +187,7 @@ public final class ArmorSupport {
             mutable.set(lookup.getOrThrow(Enchantments.RESPIRATION), RESPIRATION_LEVEL);
             mutable.set(lookup.getOrThrow(Enchantments.AQUA_AFFINITY), 1);
         });
-        stack.set(ModComponents.ARMOR_SEEDED.get(), true);
+        ItemData.setArmorSeeded(stack, true);
     }
 
     public static boolean hasEffect(ServerPlayer player, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect) {

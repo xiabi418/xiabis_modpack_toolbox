@@ -4,7 +4,7 @@ import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.registries.DeferredRegister;
 
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.crafting.ContainerUpgradeRecipeSerializer;
@@ -12,8 +12,7 @@ import xiabis.modpack.toolbox.crafting.ContainerUpgradeRecipeSerializer;
 public final class ModRecipes {
     public static final DeferredRegister<net.minecraft.world.item.crafting.RecipeType<?>> RECIPE_TYPES =
             DeferredRegister.create(Registries.RECIPE_TYPE, XmtMod.MOD_ID);
-    public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>,
-            net.minecraft.world.item.crafting.RecipeType<xiabis.modpack.toolbox.crafting.NuclearFuelRecipe>> NUCLEAR_FUEL_TYPE =
+    public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.item.crafting.RecipeType<xiabis.modpack.toolbox.crafting.NuclearFuelRecipe>> NUCLEAR_FUEL_TYPE =
             RECIPE_TYPES.register("nuclear_fuel", () -> new net.minecraft.world.item.crafting.RecipeType<>() {
                 @Override public String toString() { return XmtMod.MOD_ID + ":nuclear_fuel"; }
             });

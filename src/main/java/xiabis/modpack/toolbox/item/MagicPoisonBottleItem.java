@@ -18,8 +18,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
-import xiabis.modpack.toolbox.registry.ModComponents;
 import xiabis.modpack.toolbox.config.XmtConfig;
+import xiabis.modpack.toolbox.util.ItemData;
 
 /**
  * Marks every effect the player currently has and, while worn in a Curios charm slot, keeps all
@@ -34,7 +34,7 @@ public class MagicPoisonBottleItem extends Item implements ICurioItem {
     }
 
     public static MarkedEffects marked(ItemStack stack) {
-        return stack.getOrDefault(ModComponents.MARKED_EFFECTS.get(), MarkedEffects.EMPTY);
+        return ItemData.markedEffects(stack);
     }
 
     @Override
@@ -78,7 +78,7 @@ public class MagicPoisonBottleItem extends Item implements ICurioItem {
             return InteractionResultHolder.sidedSuccess(stack, false);
         }
 
-        stack.set(ModComponents.MARKED_EFFECTS.get(), updated);
+        ItemData.setMarkedEffects(stack, updated);
         if (XmtConfig.poisonConsumeEffects()) {
             for (var effect : consumed) {
                 player.removeEffect(effect);

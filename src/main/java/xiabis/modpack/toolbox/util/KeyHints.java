@@ -1,7 +1,7 @@
 package xiabis.modpack.toolbox.util;
 
 import net.minecraft.network.chat.Component;
-import net.neoforged.fml.loading.FMLEnvironment;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import xiabis.modpack.toolbox.client.ClientKeyHints;
 
 /**

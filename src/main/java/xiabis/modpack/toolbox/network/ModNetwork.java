@@ -4,14 +4,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import net.minecraftforge.network.event.RegisterPayloadHandlersEvent;
+import net.minecraftforge.network.handling.IPayloadContext;
+import net.minecraftforge.network.registration.PayloadRegistrar;
 import xiabis.modpack.toolbox.blockentity.OmniGeneratorBlockEntity;
 import xiabis.modpack.toolbox.item.OmniToolItem;
 import xiabis.modpack.toolbox.menu.OmniGeneratorMenu;
-import xiabis.modpack.toolbox.registry.ModComponents;
 import xiabis.modpack.toolbox.util.GeneratorFaceMode;
+import xiabis.modpack.toolbox.util.ItemData;
 
 public final class ModNetwork {
     public static void register(RegisterPayloadHandlersEvent event) {
@@ -40,8 +40,8 @@ public final class ModNetwork {
             for (InteractionHand hand : InteractionHand.values()) {
                 ItemStack stack = player.getItemInHand(hand);
                 if (stack.getItem() instanceof OmniToolItem) {
-                    stack.set(ModComponents.TOOL_MODE, payload.mode());
-                    stack.set(ModComponents.SILK_MODE, payload.silk());
+                    ItemData.setToolMode(stack, payload.mode());
+                    ItemData.setSilkMode(stack, payload.silk());
                     if (player.level() instanceof ServerLevel serverLevel) {
                         OmniToolItem.applyState(stack, serverLevel.registryAccess());
                     }
@@ -63,7 +63,7 @@ public final class ModNetwork {
                     var values = xiabis.modpack.toolbox.fuel.FuelMode.values();
                     for (int step = 1; step <= values.length; step++) {
                         var mode = values[Math.floorMod(machine.mode().ordinal() + step * direction, values.length)];
-                        if (!mode.requiresExtras() || net.neoforged.fml.ModList.get().isLoaded("mekanism_extras")) { machine.setMode(mode); break; }
+                        if (!mode.requiresExtras() || net.minecraftforge.fml.ModList.get().isLoaded("mekanism_extras")) { machine.setMode(mode); break; }
                     }
                 }
                 case 1 -> machine.setFeed(machine.feed() == xiabis.modpack.toolbox.fuel.FuelFeed.RAW

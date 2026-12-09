@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.network.PacketDistributor;
 import xiabis.modpack.toolbox.client.OmniArmorScreen;
 import xiabis.modpack.toolbox.menu.OmniArmorMenu;
 import xiabis.modpack.toolbox.network.SetArmorMarkerPayload;

@@ -1,12 +1,15 @@
 package xiabis.modpack.toolbox.item;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 
 /**
@@ -17,9 +20,6 @@ import net.minecraft.world.effect.MobEffect;
 public record MarkedEffects(List<MarkedEffect> entries) {
     public static final int MAX_ENTRIES = 16;
     public static final MarkedEffects EMPTY = new MarkedEffects(List.of());
-
-    public static final Codec<MarkedEffects> CODEC = MarkedEffect.CODEC.listOf()
-            .xmap(MarkedEffects::new, MarkedEffects::entries);
 
     public MarkedEffects {
         entries = List.copyOf(entries);
@@ -65,10 +65,42 @@ public record MarkedEffects(List<MarkedEffect> entries) {
                 .toList();
     }
 
+    /** Writes the marked effects into NBT, replacing the 1.21.1 data-component codec. */
+    public CompoundTag save() {
+        ListTag list = new ListTag();
+        for (MarkedEffect entry : this.entries) {
+            ResourceLocation id = BuiltInRegistries.MOB_EFFECT.getKey(entry.effect().value());
+            if (id == null) {
+                continue;
+            }
+            CompoundTag tag = new CompoundTag();
+            tag.putString("effect", id.toString());
+            tag.putInt("level", entry.level());
+            list.add(tag);
+        }
+        CompoundTag out = new CompoundTag();
+        out.put("entries", list);
+        return out;
+    }
+
+    public static MarkedEffects load(CompoundTag tag) {
+        ListTag list = tag.getList("entries", Tag.TAG_COMPOUND);
+        List<MarkedEffect> entries = new ArrayList<>(list.size());
+        for (int index = 0; index < list.size(); index++) {
+            CompoundTag entry = list.getCompound(index);
+            ResourceLocation id;
+            try {
+                id = new ResourceLocation(entry.getString("effect"));
+            } catch (RuntimeException invalid) {
+                continue;
+            }
+            Optional<Holder.Reference<MobEffect>> effect = BuiltInRegistries.MOB_EFFECT.getHolder(id);
+            int level = Math.max(1, Math.min(256, entry.getInt("level")));
+            effect.ifPresent(holder -> entries.add(new MarkedEffect(holder, level)));
+        }
+        return entries.isEmpty() ? EMPTY : new MarkedEffects(entries);
+    }
+
     public record MarkedEffect(Holder<MobEffect> effect, int level) {
-        public static final Codec<MarkedEffect> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                MobEffect.CODEC.fieldOf("effect").forGetter(MarkedEffect::effect),
-                Codec.intRange(1, 256).fieldOf("level").forGetter(MarkedEffect::level)
-        ).apply(instance, MarkedEffect::new));
     }
 }

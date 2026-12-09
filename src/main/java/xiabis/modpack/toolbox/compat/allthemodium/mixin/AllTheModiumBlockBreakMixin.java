@@ -3,7 +3,7 @@ package xiabis.modpack.toolbox.compat.allthemodium.mixin;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.event.level.BlockEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Unique;
@@ -18,7 +18,7 @@ abstract class AllTheModiumBlockBreakMixin {
     @Unique
     private static final TagKey<Block> XMT_ATM_ORES = TagKey.create(Registries.BLOCK, XmtMod.id("allthemodium_ores"));
 
-    @Inject(method = "on(Lnet/neoforged/neoforge/event/level/BlockEvent$BreakEvent;)V",
+    @Inject(method = "on(Lnet/minecraftforge/event/level/BlockEvent$BreakEvent;)V",
             at = @At("HEAD"), cancellable = true)
     private static void xmt$skipOreRestriction(BlockEvent.BreakEvent event, CallbackInfo callback) {
         if (event.getState().is(XMT_ATM_ORES)) {

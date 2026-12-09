@@ -11,10 +11,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.minecraftforge.common.attachment.AttachmentType;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.NeoForgeRegistries;
 import xiabis.modpack.toolbox.XmtMod;
 
 /** Each player keeps their latest arrival origin separately for each shared destination. */
@@ -30,7 +30,7 @@ public record DimensionReturnPoint(ResourceLocation dimension, double x, double 
 
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, XmtMod.MOD_ID);
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Map<ResourceLocation, DimensionReturnPoint>>>
+    public static final RegistryObject<AttachmentType<Map<ResourceLocation, DimensionReturnPoint>>>
             RETURN_POINTS = ATTACHMENTS.register("dimension_return_points", () -> AttachmentType
                     .<Map<ResourceLocation, DimensionReturnPoint>>builder(() -> Map.of())
                     .serialize(Codec.unboundedMap(ResourceLocation.CODEC, CODEC)).copyOnDeath().build());

@@ -34,8 +34,8 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.neoforged.neoforge.common.ItemAbility;
-import net.neoforged.neoforge.common.ItemAbilities;
+import net.minecraftforge.common.ItemAbility;
+import net.minecraftforge.common.ItemAbilities;
 import net.minecraft.world.level.Level;
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.config.XmtConfig;
@@ -43,11 +43,11 @@ import xiabis.modpack.toolbox.util.KeyHints;
 import xiabis.modpack.toolbox.compat.ApotheosisCompat;
 import xiabis.modpack.toolbox.compat.StaffCompat;
 import xiabis.modpack.toolbox.compat.WrenchCompat;
-import xiabis.modpack.toolbox.registry.ModComponents;
 import xiabis.modpack.toolbox.util.ItemDelegates;
 import xiabis.modpack.toolbox.compat.IronsCompat;
 import xiabis.modpack.toolbox.util.ToolComponents;
 import net.minecraft.world.item.Items;
+import xiabis.modpack.toolbox.util.ItemData;
 
 public class OmniToolItem extends Item {
     public static final int DURABILITY = 79_900;
@@ -65,11 +65,11 @@ public class OmniToolItem extends Item {
     }
 
     public static ToolMode mode(ItemStack stack) {
-        return ToolMode.byOrdinal(stack.getOrDefault(ModComponents.TOOL_MODE, 0));
+        return ToolMode.byOrdinal(ItemData.toolMode(stack));
     }
 
     public static boolean silkMode(ItemStack stack) {
-        return stack.getOrDefault(ModComponents.SILK_MODE, false);
+        return ItemData.silkMode(stack);
     }
 
     @Override
@@ -152,7 +152,7 @@ public class OmniToolItem extends Item {
         boolean upToDate = current != null
                 && current.value() == wanted
                 && stack.has(DataComponents.TOOL)
-                && stack.getOrDefault(ModComponents.STATE_APPLIED, false);
+                && ItemData.stateApplied(stack);
         if (upToDate) {
             return;
         }
@@ -161,7 +161,7 @@ public class OmniToolItem extends Item {
         stack.set(DataComponents.UNBREAKABLE, new Unbreakable(true));
         applyEnchantments(stack, access, silk);
         ApotheosisCompat.applyDefaults(stack);
-        stack.set(ModComponents.STATE_APPLIED, true);
+        ItemData.setStateApplied(stack, true);
     }
 
     private static void applyEnchantments(ItemStack stack, RegistryAccess access, boolean silk) {

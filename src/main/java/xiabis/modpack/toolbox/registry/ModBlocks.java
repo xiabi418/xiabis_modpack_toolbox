@@ -6,9 +6,11 @@ import java.util.Map;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import java.util.function.Function;
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.block.DimensionTeleportBlock;
 import xiabis.modpack.toolbox.block.ReturnDimensionBlock;
@@ -18,53 +20,59 @@ import xiabis.modpack.toolbox.block.OmniGeneratorBlock;
 import xiabis.modpack.toolbox.block.PolishedConcreteBlock;
 
 public final class ModBlocks {
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(XmtMod.MOD_ID);
+    public static final DeferredRegister<Block> BLOCKS =
+            DeferredRegister.create(ForgeRegistries.BLOCKS, XmtMod.MOD_ID);
 
-    public static final DeferredBlock<Block> TIME_LAYER = BLOCKS.registerBlock("time_layer", Block::new,
+    private static <T extends Block> RegistryObject<T> registerBlock(String name,
+            Function<BlockBehaviour.Properties, T> factory, BlockBehaviour.Properties properties) {
+        return BLOCKS.register(name, () -> factory.apply(properties));
+    }
+
+    public static final RegistryObject<Block> TIME_LAYER = registerBlock("time_layer", Block::new,
             BlockBehaviour.Properties.of().noCollission().noOcclusion().strength(-1.0F, 3_600_000.0F)
                     .noLootTable().isViewBlocking((state, level, pos) -> false)
                     .isSuffocating((state, level, pos) -> false).noTerrainParticles());
 
-    public static final DeferredBlock<Block> COMPRESSED_CONDENSER = ModList.get().isLoaded("ae2")
-            ? BLOCKS.registerBlock("compressed_condenser", CompressedCondenserBlock::new,
+    public static final RegistryObject<Block> COMPRESSED_CONDENSER = ModList.get().isLoaded("ae2")
+            ? registerBlock("compressed_condenser", CompressedCondenserBlock::new,
                     BlockBehaviour.Properties.of().strength(4.0F, 9.0F).requiresCorrectToolForDrops().noOcclusion())
             : null;
 
-    public static final DeferredBlock<OmniGeneratorBlock> OMNI_GENERATOR = BLOCKS.registerBlock("omni_generator",
+    public static final RegistryObject<OmniGeneratorBlock> OMNI_GENERATOR = registerBlock("omni_generator",
             OmniGeneratorBlock::new, machineProperties());
-    public static final DeferredBlock<xiabis.modpack.toolbox.block.NuclearFuelBlock> NUCLEAR_FUEL = ModList.get().isLoaded("mekanism")
-            ? BLOCKS.registerBlock("nuclear_fuel_synthesizer", xiabis.modpack.toolbox.block.NuclearFuelBlock::new, machineProperties()) : null;
-    public static final DeferredBlock<OmniFluidTankBlock> OMNI_FLUID_TANK = BLOCKS.registerBlock("omni_fluid_tank",
+    public static final RegistryObject<xiabis.modpack.toolbox.block.NuclearFuelBlock> NUCLEAR_FUEL = ModList.get().isLoaded("mekanism")
+            ? registerBlock("nuclear_fuel_synthesizer", xiabis.modpack.toolbox.block.NuclearFuelBlock::new, machineProperties()) : null;
+    public static final RegistryObject<OmniFluidTankBlock> OMNI_FLUID_TANK = registerBlock("omni_fluid_tank",
             OmniFluidTankBlock::new, machineProperties());
-    public static final DeferredBlock<xiabis.modpack.toolbox.block.OmniGreenhouseBlock> OMNI_GREENHOUSE =
-            BLOCKS.registerBlock("omni_greenhouse", xiabis.modpack.toolbox.block.OmniGreenhouseBlock::new, machineProperties());
-    public static final DeferredBlock<xiabis.modpack.toolbox.block.OmniDiggerBlock> OMNI_DIGGER =
-            BLOCKS.registerBlock("omni_digger", xiabis.modpack.toolbox.block.OmniDiggerBlock::new, machineProperties());
-    public static final DeferredBlock<Block> OMNI_BATTERY = BLOCKS.registerBlock("omni_battery",
+    public static final RegistryObject<xiabis.modpack.toolbox.block.OmniGreenhouseBlock> OMNI_GREENHOUSE =
+            registerBlock("omni_greenhouse", xiabis.modpack.toolbox.block.OmniGreenhouseBlock::new, machineProperties());
+    public static final RegistryObject<xiabis.modpack.toolbox.block.OmniDiggerBlock> OMNI_DIGGER =
+            registerBlock("omni_digger", xiabis.modpack.toolbox.block.OmniDiggerBlock::new, machineProperties());
+    public static final RegistryObject<Block> OMNI_BATTERY = registerBlock("omni_battery",
             xiabis.modpack.toolbox.block.OmniBatteryBlock::new, machineProperties());
 
-    public static final DeferredBlock<Block> FLOOR_BUILDER = BLOCKS.registerBlock("floor_builder",
+    public static final RegistryObject<Block> FLOOR_BUILDER = registerBlock("floor_builder",
             xiabis.modpack.toolbox.block.FloorBuilderBlock::new, machineProperties());
 
-    public static final DeferredBlock<DimensionTeleportBlock> OVERWORLD_TELEPORT = BLOCKS.registerBlock(
+    public static final RegistryObject<DimensionTeleportBlock> OVERWORLD_TELEPORT = registerBlock(
             "overworld_teleport", DimensionTeleportBlock::new, machineProperties());
-    public static final DeferredBlock<DimensionTeleportBlock> NETHER_TELEPORT = BLOCKS.registerBlock(
+    public static final RegistryObject<DimensionTeleportBlock> NETHER_TELEPORT = registerBlock(
             "nether_teleport", DimensionTeleportBlock::new, machineProperties());
-    public static final DeferredBlock<DimensionTeleportBlock> END_TELEPORT = BLOCKS.registerBlock(
+    public static final RegistryObject<DimensionTeleportBlock> END_TELEPORT = registerBlock(
             "end_teleport", DimensionTeleportBlock::new, machineProperties());
-    public static final DeferredBlock<ReturnDimensionBlock> RETURN_DIMENSION = BLOCKS.registerBlock(
+    public static final RegistryObject<ReturnDimensionBlock> RETURN_DIMENSION = registerBlock(
             "return_dimension", ReturnDimensionBlock::new,
             BlockBehaviour.Properties.of().strength(-1.0F, 3_600_000.0F).noLootTable().noOcclusion());
 
-    public static final Map<DyeColor, DeferredBlock<PolishedConcreteBlock>> POLISHED_CONCRETE = new EnumMap<>(DyeColor.class);
-    public static final Map<DyeColor, DeferredBlock<PolishedConcreteBlock>> GLOWING_POLISHED_CONCRETE = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, RegistryObject<PolishedConcreteBlock>> POLISHED_CONCRETE = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, RegistryObject<PolishedConcreteBlock>> GLOWING_POLISHED_CONCRETE = new EnumMap<>(DyeColor.class);
 
     static {
         for (DyeColor color : DyeColor.values()) {
             String name = color.getName();
-            POLISHED_CONCRETE.put(color, BLOCKS.registerBlock(name + "_polished_concrete",
+            POLISHED_CONCRETE.put(color, registerBlock(name + "_polished_concrete",
                     properties -> new PolishedConcreteBlock(properties, color, false), concreteProperties()));
-            GLOWING_POLISHED_CONCRETE.put(color, BLOCKS.registerBlock("glowing_" + name + "_polished_concrete",
+            GLOWING_POLISHED_CONCRETE.put(color, registerBlock("glowing_" + name + "_polished_concrete",
                     properties -> new PolishedConcreteBlock(properties, color, true), concreteProperties()));
         }
     }

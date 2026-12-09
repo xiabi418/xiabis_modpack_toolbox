@@ -3,8 +3,8 @@ package xiabis.modpack.toolbox.registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.alchemy.Potion;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.compat.ApothicCompat;
 
@@ -23,7 +23,7 @@ public final class ModPotions {
     public static final DeferredRegister<Potion> POTIONS =
             DeferredRegister.create(Registries.POTION, XmtMod.MOD_ID);
 
-    public static final DeferredHolder<Potion, Potion> FLIGHT =
+    public static final RegistryObject<Potion> FLIGHT =
             POTIONS.register("flight", () -> ApothicCompat.flyingEffect()
                     .map(effect -> new Potion(FLIGHT_NAME,
                             new MobEffectInstance(effect, FLIGHT_DURATION_TICKS, 0)))

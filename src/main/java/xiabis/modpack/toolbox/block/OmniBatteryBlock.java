@@ -24,8 +24,8 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import xiabis.modpack.toolbox.blockentity.OmniBatteryBlockEntity;
 import xiabis.modpack.toolbox.registry.ModBlockEntities;
-import xiabis.modpack.toolbox.registry.ModComponents;
 import xiabis.modpack.toolbox.util.BatteryFaceMode;
+import xiabis.modpack.toolbox.util.ItemData;
 
 /**
  * The giant battery box: an unbounded FE buffer without a GUI. Right clicking a face flips it between input and
@@ -77,7 +77,7 @@ public class OmniBatteryBlock extends BaseEntityBlock {
             if (stored > 0L) {
                 for (ItemStack stack : drops) {
                     if (stack.is(this.asItem())) {
-                        stack.set(ModComponents.STORED_ENERGY.get(), stored);
+                        ItemData.setStoredEnergy(stack, stored);
                     }
                 }
             }
@@ -91,8 +91,8 @@ public class OmniBatteryBlock extends BaseEntityBlock {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (!level.isClientSide
                 && level.getBlockEntity(pos) instanceof OmniBatteryBlockEntity battery
-                && stack.has(ModComponents.STORED_ENERGY)) {
-            battery.setStoredEnergy(stack.getOrDefault(ModComponents.STORED_ENERGY, 0L));
+                && ItemData.hasStoredEnergy(stack)) {
+            battery.setStoredEnergy(ItemData.storedEnergy(stack));
         }
     }
 

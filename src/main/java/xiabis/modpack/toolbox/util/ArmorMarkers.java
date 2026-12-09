@@ -7,7 +7,6 @@ import java.util.Set;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import xiabis.modpack.toolbox.registry.ModComponents;
 
 /**
  * Helpers for the fixed-size marker slot list stored on an omni armor stack.
@@ -22,11 +21,11 @@ public final class ArmorMarkers {
         if (armor.isEmpty()) {
             return normalize(List.of());
         }
-        return normalize(armor.getOrDefault(ModComponents.MARKER_SLOTS.get(), List.of()));
+        return normalize(ItemData.markerSlots(armor));
     }
 
     public static void set(ItemStack armor, List<ItemStack> items) {
-        armor.set(ModComponents.MARKER_SLOTS.get(), List.copyOf(normalize(items)));
+        ItemData.setMarkerSlots(armor, List.copyOf(normalize(items)));
     }
 
     public static List<ItemStack> normalize(List<ItemStack> items) {

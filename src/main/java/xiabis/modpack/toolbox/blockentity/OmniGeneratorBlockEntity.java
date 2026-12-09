@@ -17,15 +17,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.EnergyStorage;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.wrapper.RangedWrapper;
+import net.minecraftforge.common.capabilities.Capabilities;
+import net.minecraftforge.energy.EnergyStorage;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraftforge.items.ItemStackHandler;
+import net.minecraftforge.items.wrapper.RangedWrapper;
 import xiabis.modpack.toolbox.compat.Ae2Compat;
 import xiabis.modpack.toolbox.config.XmtConfig;
 import xiabis.modpack.toolbox.compat.GtCompat;
@@ -304,7 +304,7 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
     }
 
     private int pushFe(Level level, BlockPos pos, Direction side, int budget) {
-        net.neoforged.neoforge.energy.IEnergyStorage storage =
+        net.minecraftforge.energy.IEnergyStorage storage =
                 level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, side);
         if (storage == null) {
             return 0;
@@ -362,7 +362,7 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
         return null;
     }
 
-    public net.neoforged.neoforge.energy.IEnergyStorage energyHandler(Direction side) {
+    public net.minecraftforge.energy.IEnergyStorage energyHandler(Direction side) {
         if (side == null) {
             return energy;
         }

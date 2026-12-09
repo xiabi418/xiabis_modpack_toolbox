@@ -2,8 +2,8 @@ package xiabis.modpack.toolbox.worldgen;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.RegisterEvent;
 import xiabis.modpack.toolbox.XmtMod;
 
 /** Registers the codec referenced by the server-side dimension JSON files. */

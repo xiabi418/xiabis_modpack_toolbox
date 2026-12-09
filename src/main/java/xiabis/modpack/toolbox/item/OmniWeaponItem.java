@@ -40,14 +40,14 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.common.ItemAbility;
-import net.neoforged.neoforge.common.ItemAbilities;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.common.ItemAbility;
+import net.minecraftforge.common.ItemAbilities;
 import org.jetbrains.annotations.Nullable;
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.config.XmtConfig;
 import xiabis.modpack.toolbox.compat.ApotheosisCompat;
-import xiabis.modpack.toolbox.registry.ModComponents;
+import xiabis.modpack.toolbox.util.ItemData;
 
 /**
  * Universal weapon. Extends {@link MaceItem} so the whole falling smash attack
@@ -110,13 +110,13 @@ public class OmniWeaponItem extends MaceItem {
         if (tool == null || tool.rules().size() != 2) {
             stack.set(DataComponents.TOOL, weaponToolProperties());
         }
-        if (stack.getOrDefault(ModComponents.STATE_APPLIED, false)) {
+        if (ItemData.stateApplied(stack)) {
             return;
         }
         stack.set(DataComponents.UNBREAKABLE, new Unbreakable(true));
         seedEnchantments(stack, level.registryAccess());
         ApotheosisCompat.applyDefaults(stack);
-        stack.set(ModComponents.STATE_APPLIED, true);
+        ItemData.setStateApplied(stack, true);
     }
 
     private static void seedEnchantments(ItemStack stack, RegistryAccess access) {

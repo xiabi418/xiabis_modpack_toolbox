@@ -4,15 +4,15 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import xiabis.modpack.toolbox.block.PolishedConcreteBlock;
 import net.minecraft.world.item.DyeColor;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.minecraftforge.client.event.RegisterMenuScreensEvent;
 import xiabis.modpack.toolbox.XmtMod;
 import xiabis.modpack.toolbox.item.OmniWeaponItem;
 import xiabis.modpack.toolbox.menu.CompressedCondenserMenu;
@@ -82,7 +82,7 @@ public final class ClientModEvents {
     /** The weapon is not a vanilla bow, so the draw predicates have to be registered by hand. */
     @SubscribeEvent
     public static void registerItemProperties(FMLClientSetupEvent event) {
-        if (net.neoforged.fml.ModList.get().isLoaded("ae2")) {
+        if (net.minecraftforge.fml.ModList.get().isLoaded("ae2")) {
             xiabis.modpack.toolbox.compat.ae2.Ae2CellIntegration.clientSetup(event);
         }
         event.enqueueWork(() -> {

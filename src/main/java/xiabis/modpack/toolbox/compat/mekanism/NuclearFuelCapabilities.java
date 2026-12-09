@@ -1,7 +1,7 @@
 package xiabis.modpack.toolbox.compat.mekanism;
 
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.minecraftforge.common.capabilities.Capabilities;
+import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import xiabis.modpack.toolbox.registry.ModBlockEntities;
 
 /** Loaded only after Mekanism has been detected. */
