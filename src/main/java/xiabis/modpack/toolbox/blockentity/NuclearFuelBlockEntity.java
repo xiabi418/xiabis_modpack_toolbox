@@ -411,10 +411,10 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.put("Materials", materials.save(new CompoundTag())); tag.put("Upgrades", upgrades.serializeNBT());
-        tag.put("Water", water.writeToNBT(registries, new CompoundTag())); tag.putLong("Energy", energy.stored);
-        for (int slot = 0; slot < 3; slot++) tag.put("Chemical" + slot, chemicals[slot].serializeNBT(registries));
-        for (int slot = 0; slot < 4; slot++) tag.put("Fuel" + slot, fuels[slot].serializeNBT(registries));
-        for (int slot = 0; slot < 2; slot++) tag.put("LiquidFuel" + slot, liquidFuels[slot].writeToNBT(registries, new CompoundTag()));
+        tag.put("Water", water.writeToNBT(new CompoundTag())); tag.putLong("Energy", energy.stored);
+        for (int slot = 0; slot < 3; slot++) tag.put("Chemical" + slot, chemicals[slot].serializeNBT());
+        for (int slot = 0; slot < 4; slot++) tag.put("Fuel" + slot, fuels[slot].serializeNBT());
+        for (int slot = 0; slot < 2; slot++) tag.put("LiquidFuel" + slot, liquidFuels[slot].writeToNBT(new CompoundTag()));
         tag.putString("Mode", mode.id()); tag.putString("Feed", feed.id()); tag.putBoolean("Liquid", liquid);
         tag.putBoolean("ActiveInput", activeInput); tag.putBoolean("ActiveOutput", activeOutput); tag.putBoolean("Enabled", enabled);
         tag.putLong("ProductionWork", progress); tag.putInt("ProductionRate", productionRate);
@@ -423,11 +423,11 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
     }
     @Override public void load(CompoundTag tag) {
         super.load(tag);
-        materials.load(registries, tag.getCompound("Materials")); upgrades.deserializeNBT(tag.getCompound("Upgrades"));
-        water.readFromNBT(registries, tag.getCompound("Water")); energy.stored = Mth.clamp(tag.getLong("Energy"), 0, ENERGY_CAPACITY * 65);
-        for (int slot = 0; slot < 3; slot++) chemicals[slot].deserializeNBT(registries, tag.getCompound("Chemical" + slot));
-        for (int slot = 0; slot < 4; slot++) fuels[slot].deserializeNBT(registries, tag.getCompound("Fuel" + slot));
-        for (int slot = 0; slot < 2; slot++) liquidFuels[slot].readFromNBT(registries, tag.getCompound("LiquidFuel" + slot));
+        materials.deserializeNBT(tag.getCompound("Materials")); upgrades.deserializeNBT(tag.getCompound("Upgrades"));
+        water.readFromNBT(tag.getCompound("Water")); energy.stored = Math.max(0L, Math.min(tag.getLong("Energy"), ENERGY_CAPACITY * 65L));
+        for (int slot = 0; slot < 3; slot++) chemicals[slot].deserializeNBT(tag.getCompound("Chemical" + slot));
+        for (int slot = 0; slot < 4; slot++) fuels[slot].deserializeNBT(tag.getCompound("Fuel" + slot));
+        for (int slot = 0; slot < 2; slot++) liquidFuels[slot].readFromNBT(tag.getCompound("LiquidFuel" + slot));
         try { mode = FuelMode.byId(tag.getString("Mode")); feed = FuelFeed.byId(tag.getString("Feed")); } catch (IllegalArgumentException ignored) { }
         liquid = tag.getBoolean("Liquid"); activeInput = !tag.contains("ActiveInput") || tag.getBoolean("ActiveInput");
         activeOutput = !tag.contains("ActiveOutput") || tag.getBoolean("ActiveOutput"); enabled = !tag.contains("Enabled") || tag.getBoolean("Enabled");
