@@ -1,14 +1,15 @@
 package xiabis.modpack.toolbox.network;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import xiabis.modpack.toolbox.XmtMod;
+import net.minecraft.network.FriendlyByteBuf;
 
-public record FuelConfigPayload(int action, int direction) implements CustomPacketPayload {
-    public static final Type<FuelConfigPayload> TYPE = new Type<>(XmtMod.id("fuel_config"));
-    public static final StreamCodec<RegistryFriendlyByteBuf, FuelConfigPayload> CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT, FuelConfigPayload::action, ByteBufCodecs.VAR_INT, FuelConfigPayload::direction, FuelConfigPayload::new);
-    @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+/** A GUI click on the nuclear fuel synthesizer screen. */
+public record FuelConfigPayload(int action, int direction) {
+    public static FuelConfigPayload decode(FriendlyByteBuf buffer) {
+        return new FuelConfigPayload(buffer.readVarInt(), buffer.readVarInt());
+    }
+
+    public void encode(FriendlyByteBuf buffer) {
+        buffer.writeVarInt(this.action);
+        buffer.writeVarInt(this.direction);
+    }
 }

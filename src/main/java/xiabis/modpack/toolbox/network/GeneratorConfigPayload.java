@@ -1,11 +1,7 @@
 package xiabis.modpack.toolbox.network;
 
 import net.minecraft.core.Direction;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import xiabis.modpack.toolbox.XmtMod;
+import net.minecraft.network.FriendlyByteBuf;
 
 /**
  * A GUI click on the omni generator screen.
@@ -14,22 +10,11 @@ import xiabis.modpack.toolbox.XmtMod;
  * 3..8 = cycle the face mode of GUI face {@code action - 3}. {@code value} is +1 for a left click and
  * -1 for a right click.</p>
  */
-public record GeneratorConfigPayload(int action, int value) implements CustomPacketPayload {
+public record GeneratorConfigPayload(int action, int value) {
     public static final int ACTION_ACTIVE_OUTPUT = 0;
     public static final int ACTION_ACTIVE_INPUT = 1;
     public static final int ACTION_ENERGY_TYPE = 2;
     public static final int ACTION_FACE_BASE = 3;
-
-    public static final Type<GeneratorConfigPayload> TYPE = new Type<>(XmtMod.id("generator_config"));
-    public static final StreamCodec<RegistryFriendlyByteBuf, GeneratorConfigPayload> CODEC =
-            StreamCodec.composite(ByteBufCodecs.VAR_INT, GeneratorConfigPayload::action,
-                    ByteBufCodecs.VAR_INT, GeneratorConfigPayload::value,
-                    GeneratorConfigPayload::new);
-
-    @Override
-    public Type<? extends CustomPacketPayload> type() {
-        return TYPE;
-    }
 
     public static GeneratorConfigPayload face(int guiFaceIndex, int direction) {
         return new GeneratorConfigPayload(ACTION_FACE_BASE + guiFaceIndex, direction);
@@ -45,5 +30,14 @@ public record GeneratorConfigPayload(int action, int value) implements CustomPac
             case WEST -> "W";
             case EAST -> "E";
         };
+    }
+
+    public static GeneratorConfigPayload decode(FriendlyByteBuf buffer) {
+        return new GeneratorConfigPayload(buffer.readVarInt(), buffer.readVarInt());
+    }
+
+    public void encode(FriendlyByteBuf buffer) {
+        buffer.writeVarInt(this.action);
+        buffer.writeVarInt(this.value);
     }
 }

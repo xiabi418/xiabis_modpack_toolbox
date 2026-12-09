@@ -1,22 +1,15 @@
 package xiabis.modpack.toolbox.network;
 
-import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import xiabis.modpack.toolbox.XmtMod;
+import net.minecraft.network.FriendlyByteBuf;
 
-public record SetToolModePayload(int mode, boolean silk) implements CustomPacketPayload {
-    public static final CustomPacketPayload.Type<SetToolModePayload> TYPE =
-            new CustomPacketPayload.Type<>(XmtMod.id("set_tool_mode"));
+/** Client tells the server which omni tool mode was selected. */
+public record SetToolModePayload(int mode, boolean silk) {
+    public static SetToolModePayload decode(FriendlyByteBuf buffer) {
+        return new SetToolModePayload(buffer.readVarInt(), buffer.readBoolean());
+    }
 
-    public static final StreamCodec<ByteBuf, SetToolModePayload> CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT, SetToolModePayload::mode,
-            ByteBufCodecs.BOOL, SetToolModePayload::silk,
-            SetToolModePayload::new);
-
-    @Override
-    public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
-        return TYPE;
+    public void encode(FriendlyByteBuf buffer) {
+        buffer.writeVarInt(this.mode);
+        buffer.writeBoolean(this.silk);
     }
 }

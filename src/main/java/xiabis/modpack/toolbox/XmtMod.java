@@ -39,7 +39,7 @@ public class XmtMod {
         ModPotions.POTIONS.register(modBus);
         ModRecipes.RECIPE_SERIALIZERS.register(modBus);
         ModRecipes.RECIPE_TYPES.register(modBus);
-        modBus.addListener(ModNetwork::register);
+        ModNetwork.register();
         ModWorldgen.register(modBus);
         DimensionReturnPoint.ATTACHMENTS.register(modBus);
         modBus.addListener(XmtMod::registerCapabilities);
