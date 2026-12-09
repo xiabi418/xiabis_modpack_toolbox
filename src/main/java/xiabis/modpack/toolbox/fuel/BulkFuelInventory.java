@@ -57,11 +57,11 @@ public final class BulkFuelInventory implements IItemHandlerModifiable {
         if (counts[slot] == 0) types[slot] = ItemStack.EMPTY;
         if (amount > 0) changed.run();
     }
-    public CompoundTag save(HolderLookup.Provider registries) {
+    public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         for (int slot = 0; slot < 5; slot++) if (counts[slot] > 0) {
             CompoundTag entry = new CompoundTag();
-            entry.put("Item", types[slot].save(registries));
+            entry.put("Item", types[slot].save(new CompoundTag()));
             entry.putInt("Count", counts[slot]);
             tag.put("Slot" + slot, entry);
         }
