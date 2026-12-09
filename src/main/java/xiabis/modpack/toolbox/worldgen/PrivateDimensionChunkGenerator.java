@@ -64,11 +64,6 @@ public final class PrivateDimensionChunkGenerator extends NoiseBasedChunkGenerat
     }
 
     @Override
-    protected MapCodec<? extends net.minecraft.world.level.chunk.ChunkGenerator> codec() {
-        return CODEC;
-    }
-
-    @Override
     public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState randomState,
             StructureManager structureManager, ChunkAccess chunk) {
         return super.fillFromNoise(blender, randomState, structureManager, chunk)

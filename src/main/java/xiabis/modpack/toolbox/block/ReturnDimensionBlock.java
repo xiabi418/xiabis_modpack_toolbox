@@ -42,7 +42,12 @@ public final class ReturnDimensionBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+            BlockHitResult hit) {
+        return use(state, level, pos, player, hit);
+    }
+
+    private InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
             BlockHitResult hit) {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
