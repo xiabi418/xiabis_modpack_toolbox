@@ -142,11 +142,11 @@ public final class ArmorSupport {
         AttributeInstance toughness = player.getAttribute(Attributes.ARMOR_TOUGHNESS);
         if (needed) {
             if (armor != null) {
-                armor.addOrUpdateTransientModifier(
+                armor.addTransientModifier(
                         new AttributeModifier(CURIO_ARMOR_ID, "omni_armor_curio_armor", ARMOR_BONUS, Operation.ADDITION));
             }
             if (toughness != null) {
-                toughness.addOrUpdateTransientModifier(
+                toughness.addTransientModifier(
                         new AttributeModifier(CURIO_TOUGHNESS_ID, "omni_armor_curio_toughness", TOUGHNESS_BONUS, Operation.ADDITION));
             }
         } else {

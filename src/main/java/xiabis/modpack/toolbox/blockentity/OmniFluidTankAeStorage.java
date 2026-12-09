@@ -1,6 +1,5 @@
 package xiabis.modpack.toolbox.blockentity;
 
-import appeng.api.AECapabilities;
 import appeng.api.config.Actionable;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEFluidKey;
@@ -18,7 +17,7 @@ public final class OmniFluidTankAeStorage implements MEStorage {
     public OmniFluidTankAeStorage(OmniFluidTankBlockEntity tank) { this.tank = tank; }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(AECapabilities.ME_STORAGE, ModBlockEntities.OMNI_FLUID_TANK.get(),
+        event.registerBlockEntity(appeng.capabilities.Capabilities.ME_STORAGE, ModBlockEntities.OMNI_FLUID_TANK.get(),
                 (tank, side) -> new OmniFluidTankAeStorage(tank));
     }
     @Override public long insert(AEKey key, long amount, Actionable action, IActionSource source) { return 0; }
