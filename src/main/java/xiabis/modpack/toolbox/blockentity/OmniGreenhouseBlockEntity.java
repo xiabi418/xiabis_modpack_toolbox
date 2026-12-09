@@ -488,9 +488,9 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        tag.put("Seed", seed.serializeNBT(registries));
-        tag.put("Outputs", outputs.serializeNBT(registries));
-        tag.put("Cards", cards.serializeNBT(registries));
+        tag.put("Seed", seed.serializeNBT());
+        tag.put("Outputs", outputs.serializeNBT());
+        tag.put("Cards", cards.serializeNBT());
         tag.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
         tag.putInt("Energy", energy.getEnergyStored());
         tag.putInt("Progress", progress);
@@ -505,13 +505,13 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
     public void load(CompoundTag tag) {
         super.load(tag);
         if (tag.contains("Seed")) {
-            seed.deserializeNBT(registries, tag.getCompound("Seed"));
+            seed.deserializeNBT(tag.getCompound("Seed"));
         }
         if (tag.contains("Outputs")) {
-            outputs.deserializeNBT(registries, tag.getCompound("Outputs"));
+            outputs.deserializeNBT(tag.getCompound("Outputs"));
         }
         if (tag.contains("Cards")) {
-            cards.deserializeNBT(registries, tag.getCompound("Cards"));
+            cards.deserializeNBT(tag.getCompound("Cards"));
         }
         if (tag.contains("Tank")) {
             tank.readFromNBT(registries, tag.getCompound("Tank"));

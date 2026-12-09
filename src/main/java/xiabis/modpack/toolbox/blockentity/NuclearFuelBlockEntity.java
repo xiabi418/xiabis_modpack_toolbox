@@ -403,7 +403,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
     @Override public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) { return new NuclearFuelMenu(id, inventory, this); }
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        tag.put("Materials", materials.save(registries)); tag.put("Upgrades", upgrades.serializeNBT(registries));
+        tag.put("Materials", materials.save(new CompoundTag())); tag.put("Upgrades", upgrades.serializeNBT());
         tag.put("Water", water.writeToNBT(registries, new CompoundTag())); tag.putLong("Energy", energy.stored);
         for (int slot = 0; slot < 3; slot++) tag.put("Chemical" + slot, chemicals[slot].serializeNBT(registries));
         for (int slot = 0; slot < 4; slot++) tag.put("Fuel" + slot, fuels[slot].serializeNBT(registries));
@@ -416,7 +416,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
     }
     @Override public void load(CompoundTag tag) {
         super.load(tag);
-        materials.load(registries, tag.getCompound("Materials")); upgrades.deserializeNBT(registries, tag.getCompound("Upgrades"));
+        materials.load(registries, tag.getCompound("Materials")); upgrades.deserializeNBT(tag.getCompound("Upgrades"));
         water.readFromNBT(registries, tag.getCompound("Water")); energy.stored = Math.clamp(tag.getLong("Energy"), 0, ENERGY_CAPACITY * 65);
         for (int slot = 0; slot < 3; slot++) chemicals[slot].deserializeNBT(registries, tag.getCompound("Chemical" + slot));
         for (int slot = 0; slot < 4; slot++) fuels[slot].deserializeNBT(registries, tag.getCompound("Fuel" + slot));

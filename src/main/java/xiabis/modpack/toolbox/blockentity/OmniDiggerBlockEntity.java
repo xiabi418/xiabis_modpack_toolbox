@@ -224,7 +224,7 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
             tag.putString("OwnerName", ownerName);
         }
         var drops = new ListTag();
-        for (ItemStack stack : pending) drops.add(stack.save(registries));
+        for (ItemStack stack : pending) drops.add(stack.save(new CompoundTag()));
         tag.put("Pending", drops);
     }
 

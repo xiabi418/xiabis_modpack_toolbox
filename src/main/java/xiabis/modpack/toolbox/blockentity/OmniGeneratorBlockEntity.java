@@ -408,8 +408,8 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        tag.put("Fuel", fuel.serializeNBT(registries));
-        tag.put("Cards", cards.serializeNBT(registries));
+        tag.put("Fuel", fuel.serializeNBT());
+        tag.put("Cards", cards.serializeNBT());
         tag.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
         tag.putInt("Energy", energy.getEnergyStored());
         tag.putInt("BurnTime", burnTime);
@@ -426,10 +426,10 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
     public void load(CompoundTag tag) {
         super.load(tag);
         if (tag.contains("Fuel")) {
-            fuel.deserializeNBT(registries, tag.getCompound("Fuel"));
+            fuel.deserializeNBT(tag.getCompound("Fuel"));
         }
         if (tag.contains("Cards")) {
-            cards.deserializeNBT(registries, tag.getCompound("Cards"));
+            cards.deserializeNBT(tag.getCompound("Cards"));
         }
         if (tag.contains("Tank")) {
             tank.readFromNBT(registries, tag.getCompound("Tank"));

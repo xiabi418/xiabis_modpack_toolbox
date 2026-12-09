@@ -14,7 +14,7 @@ import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.MEStorage;
 import appeng.api.storage.StorageCells;
 import appeng.api.storage.cells.StorageCell;
-import appeng.blockentity.grid.AENetworkedBlockEntity;
+import appeng.blockentity.grid.AENetworkBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -31,7 +31,7 @@ import net.minecraftforge.items.ItemStackHandler;
 import xiabis.modpack.toolbox.menu.CompressedCondenserMenu;
 import xiabis.modpack.toolbox.registry.ModBlockEntities;
 
-public final class CompressedCondenserBlockEntity extends AENetworkedBlockEntity implements net.minecraft.world.MenuProvider {
+public final class CompressedCondenserBlockEntity extends AENetworkBlockEntity implements net.minecraft.world.MenuProvider {
     public static final int FILTER_SLOTS = 27;
     public static final int CARD_SLOTS = 6;
     public static final long BASE_RATE = 102_400L;
@@ -61,7 +61,8 @@ public final class CompressedCondenserBlockEntity extends AENetworkedBlockEntity
     }
 
     public static void registerCapabilities(net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(appeng.api.AECapabilities.IN_WORLD_GRID_NODE_HOST,
+        // AE2 15 exposes the in-world node through its own Forge capability holder.
+        event.registerBlockEntity(appeng.capabilities.Capabilities.IN_WORLD_GRID_NODE_HOST,
                 ModBlockEntities.COMPRESSED_CONDENSER.get(), (condenser, context) -> condenser);
     }
 
@@ -174,18 +175,18 @@ public final class CompressedCondenserBlockEntity extends AENetworkedBlockEntity
     @Override public void saveChanges() { setChanged(); }
     @Override public void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        tag.put("Filters", filters.serializeNBT(registries));
-        tag.put("Cards", cards.serializeNBT(registries));
-        if (!disk.isEmpty()) tag.put("Disk", disk.save(registries));
+        tag.put("Filters", filters.serializeNBT());
+        tag.put("Cards", cards.serializeNBT());
+        if (!disk.isEmpty()) tag.put("Disk", disk.save(new CompoundTag()));
         tag.putLong("StoredValue", storedValue);
         tag.putBoolean("ActiveOutput", activeOutput);
         tag.putBoolean("Singularity", singularityMode);
     }
-    @Override public void loadTag(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadTag(tag, registries);
-        filters.deserializeNBT(registries, tag.getCompound("Filters"));
-        cards.deserializeNBT(registries, tag.getCompound("Cards"));
-        disk = ItemStack.parseOptional(registries, tag.getCompound("Disk"));
+    @Override public void load(CompoundTag tag) {
+        super.load(tag);
+        filters.deserializeNBT(tag.getCompound("Filters"));
+        cards.deserializeNBT(tag.getCompound("Cards"));
+        disk = ItemStack.of(tag.getCompound("Disk"));
         storedValue = Math.max(0, tag.getLong("StoredValue"));
         activeOutput = tag.getBoolean("ActiveOutput");
         singularityMode = tag.getBoolean("Singularity");
