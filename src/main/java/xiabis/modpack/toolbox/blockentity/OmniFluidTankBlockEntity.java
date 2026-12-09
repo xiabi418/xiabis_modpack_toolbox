@@ -37,8 +37,8 @@ public final class OmniFluidTankBlockEntity extends BlockEntity {
     private void changed() { setChanged(); if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         ListTag entries = new ListTag();
         for (Map.Entry<Fluid, Integer> entry : fluids.entrySet()) {
             CompoundTag fluid = new CompoundTag();
@@ -50,8 +50,8 @@ public final class OmniFluidTankBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         fluids.clear();
         ListTag entries = tag.getList("Fluids", Tag.TAG_COMPOUND);
         for (int i = 0; i < entries.size(); i++) {

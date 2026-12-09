@@ -9,7 +9,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.Capabilities;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.energy.IEnergyStorage;
 
 import xiabis.modpack.toolbox.registry.ModBlockEntities;
@@ -156,12 +156,12 @@ public class OmniBatteryBlockEntity extends BlockEntity {
         if (!this.level.isLoaded(target)) {
             return null;
         }
-        return this.level.getCapability(Capabilities.EnergyStorage.BLOCK, target, direction.getOpposite());
+        return this.level.getCapability(ForgeCapabilities.EnergyStorage.BLOCK, target, direction.getOpposite());
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putLong("Energy", this.energy);
         tag.putBoolean("ActiveIo", this.activeIo);
         byte[] modes = new byte[6];
@@ -172,8 +172,8 @@ public class OmniBatteryBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         this.energy = Math.clamp(tag.getLong("Energy"), 0L, CAPACITY);
         this.activeIo = tag.getBoolean("ActiveIo");
         byte[] modes = tag.getByteArray("Faces");

@@ -244,7 +244,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
                 if (source != null) MachineFluidTransfer.pull(source, water, net.minecraft.world.level.material.Fluids.WATER);
             }
             if (face.chemical()) {
-                IChemicalHandler source = level.getCapability(Capabilities.CHEMICAL.block(), neighbour, opposite);
+                IChemicalHandler source = level.getCapability(ForgeCapabilities.CHEMICAL.block(), neighbour, opposite);
                 if (source != null) for (int index = 0; index < 3; index++) {
                     long amount = Math.min(chemicals[index].getNeeded(), 100_000);
                     if (amount <= 0) continue;
@@ -277,7 +277,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
                     }
                 }
             } else if (!liquid() && face(side).chemicalOutput()) {
-                IChemicalHandler target = level.getCapability(Capabilities.CHEMICAL.block(), worldPosition.relative(side), side.getOpposite());
+                IChemicalHandler target = level.getCapability(ForgeCapabilities.CHEMICAL.block(), worldPosition.relative(side), side.getOpposite());
                 IChemicalTank source = fuels[mode.ordinal()];
                 if (target != null && !source.isEmpty()) {
                     ChemicalStack offer = source.getStack().copyWithAmount(Math.min(source.getStored(), 100_000));
@@ -380,7 +380,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
             }
             menu.setCarried(handler.getContainer());
         } else {
-            IChemicalHandler handler = Capabilities.CHEMICAL.getCapability(carried);
+            IChemicalHandler handler = ForgeCapabilities.CHEMICAL.getCapability(carried);
             if (handler == null) return;
             if (action >= 13 && action <= 15) {
                 int index = action - 13;
@@ -401,8 +401,8 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
     }
     @Override public Component getDisplayName() { return Component.translatable("block.xiabis_modpack_toolbox.nuclear_fuel_synthesizer"); }
     @Override public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) { return new NuclearFuelMenu(id, inventory, this); }
-    @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    @Override protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.put("Materials", materials.save(registries)); tag.put("Upgrades", upgrades.serializeNBT(registries));
         tag.put("Water", water.writeToNBT(registries, new CompoundTag())); tag.putLong("Energy", energy.stored);
         for (int slot = 0; slot < 3; slot++) tag.put("Chemical" + slot, chemicals[slot].serializeNBT(registries));
@@ -414,8 +414,8 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
         tag.putString("PlanFingerprint", fingerprint(recipe, plan));
         for (int side = 0; side < 6; side++) tag.putInt("Face" + side, faces[side].ordinal());
     }
-    @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    @Override public void load(CompoundTag tag) {
+        super.load(tag);
         materials.load(registries, tag.getCompound("Materials")); upgrades.deserializeNBT(registries, tag.getCompound("Upgrades"));
         water.readFromNBT(registries, tag.getCompound("Water")); energy.stored = Math.clamp(tag.getLong("Energy"), 0, ENERGY_CAPACITY * 65);
         for (int slot = 0; slot < 3; slot++) chemicals[slot].deserializeNBT(registries, tag.getCompound("Chemical" + slot));

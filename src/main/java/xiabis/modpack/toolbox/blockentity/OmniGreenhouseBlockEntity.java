@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraftforge.common.capabilities.Capabilities;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.energy.EnergyStorage;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.fluids.FluidStack;
@@ -392,14 +392,14 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
         for (Direction direction : Direction.values()) {
             GreenhouseFaceMode mode = faceMode(direction);
             if (mode.acceptsFluid() && tank.getFluidAmount() < tank.getCapacity()) {
-                IFluidHandler source = level.getCapability(Capabilities.FluidHandler.BLOCK,
+                IFluidHandler source = level.getCapability(ForgeCapabilities.FluidHandler.BLOCK,
                         pos.relative(direction), direction.getOpposite());
                 if (source != null) {
                     MachineFluidTransfer.pull(source, tank, Fluids.WATER);
                 }
             }
             if (mode.acceptsEnergy() && energy.getEnergyStored() < energy.getMaxEnergyStored()) {
-                IEnergyStorage source = level.getCapability(Capabilities.EnergyStorage.BLOCK,
+                IEnergyStorage source = level.getCapability(ForgeCapabilities.EnergyStorage.BLOCK,
                         pos.relative(direction), direction.getOpposite());
                 if (source != null) {
                     int amount = Math.min(energy.getMaxEnergyStored() - energy.getEnergyStored(), 100_000);
@@ -420,7 +420,7 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
             if (!faceMode(direction).outputsItems()) {
                 continue;
             }
-            IItemHandler target = level.getCapability(Capabilities.ItemHandler.BLOCK,
+            IItemHandler target = level.getCapability(ForgeCapabilities.ItemHandler.BLOCK,
                     pos.relative(direction), direction.getOpposite());
             if (target == null) {
                 continue;
@@ -486,8 +486,8 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
     // ------------------------------------------------------------------ serialisation
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.put("Seed", seed.serializeNBT(registries));
         tag.put("Outputs", outputs.serializeNBT(registries));
         tag.put("Cards", cards.serializeNBT(registries));
@@ -502,8 +502,8 @@ public class OmniGreenhouseBlockEntity extends BlockEntity implements MenuProvid
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         if (tag.contains("Seed")) {
             seed.deserializeNBT(registries, tag.getCompound("Seed"));
         }

@@ -33,8 +33,8 @@ public final class ReturnDimensionBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         if (owner != null && dimension != null) {
             tag.putUUID("Owner", owner);
             tag.putString("Dimension", dimension.location().toString());
@@ -47,8 +47,8 @@ public final class ReturnDimensionBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
         ResourceLocation location = ResourceLocation.tryParse(tag.getString("Dimension"));
         dimension = location == null ? null : ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, location);

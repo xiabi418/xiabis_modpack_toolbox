@@ -172,8 +172,8 @@ public final class CompressedCondenserBlockEntity extends AENetworkedBlockEntity
     }
 
     @Override public void saveChanges() { setChanged(); }
-    @Override public void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    @Override public void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.put("Filters", filters.serializeNBT(registries));
         tag.put("Cards", cards.serializeNBT(registries));
         if (!disk.isEmpty()) tag.put("Disk", disk.save(registries));

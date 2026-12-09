@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraftforge.common.capabilities.Capabilities;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.util.FakePlayerFactory;
@@ -116,7 +116,7 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
         int cellsPerChunk = cells(level.getMinBuildHeight());
         boolean complete = earliestCursor(cellsPerChunk) == cellsPerChunk;
         if (pending.isEmpty() && complete) { status = 4; return; }
-        IItemHandler output = level.getCapability(Capabilities.ItemHandler.BLOCK, pos.above(), Direction.DOWN);
+        IItemHandler output = level.getCapability(ForgeCapabilities.ItemHandler.BLOCK, pos.above(), Direction.DOWN);
         if (output == null || !flush(output)) { status = 2; return; }
         if (complete) { status = 4; return; }
         if (energy.getEnergyStored() < FE_PER_ORE) { status = 3; return; }
@@ -213,8 +213,8 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putInt("Energy", energy.getEnergyStored());
         tag.putIntArray("ChunkCursors", chunkCursors.clone());
         tag.putBoolean("Enabled", enabled);
@@ -229,8 +229,8 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         energy.restore(tag.getInt("Energy"));
         Arrays.fill(chunkCursors, 0);
         if (tag.contains("ChunkCursors", Tag.TAG_INT_ARRAY)) {

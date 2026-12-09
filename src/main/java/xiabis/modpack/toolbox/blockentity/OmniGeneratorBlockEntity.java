@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraftforge.common.capabilities.Capabilities;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.energy.EnergyStorage;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
@@ -240,13 +240,13 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
             BlockPos neighbour = pos.relative(direction);
             Direction opposite = direction.getOpposite();
             if (mode.acceptsItems()) {
-                IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, neighbour, opposite);
+                IItemHandler handler = level.getCapability(ForgeCapabilities.ItemHandler.BLOCK, neighbour, opposite);
                 if (handler != null) {
                     pullItems(handler);
                 }
             }
             if (mode.acceptsFluid() && tank.getFluidAmount() < tank.getCapacity()) {
-                IFluidHandler handler = level.getCapability(Capabilities.FluidHandler.BLOCK, neighbour, opposite);
+                IFluidHandler handler = level.getCapability(ForgeCapabilities.FluidHandler.BLOCK, neighbour, opposite);
                 if (handler != null) {
                     pullFluid(handler);
                 }
@@ -305,7 +305,7 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
 
     private int pushFe(Level level, BlockPos pos, Direction side, int budget) {
         net.minecraftforge.energy.IEnergyStorage storage =
-                level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, side);
+                level.getCapability(ForgeCapabilities.EnergyStorage.BLOCK, pos, side);
         if (storage == null) {
             return 0;
         }
@@ -406,8 +406,8 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
     // ------------------------------------------------------------------ persistence
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.put("Fuel", fuel.serializeNBT(registries));
         tag.put("Cards", cards.serializeNBT(registries));
         tag.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
@@ -423,8 +423,8 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         if (tag.contains("Fuel")) {
             fuel.deserializeNBT(registries, tag.getCompound("Fuel"));
         }
