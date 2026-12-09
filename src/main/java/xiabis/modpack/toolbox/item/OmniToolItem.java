@@ -18,6 +18,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraftforge.common.ForgeMod;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -80,7 +81,7 @@ public class OmniToolItem extends Item {
             builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(SPEED_ID,
                     "omni_tool_attack_speed", XmtConfig.toolAttackSpeed() - 4.0D,
                     AttributeModifier.Operation.ADDITION));
-            builder.put(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(BLOCK_RANGE_ID,
+            builder.put(ForgeMod.BLOCK_REACH.get(), new AttributeModifier(BLOCK_RANGE_ID,
                     "omni_tool_block_range", XmtConfig.toolBlockReach(),
                     AttributeModifier.Operation.ADDITION));
         }
@@ -152,10 +153,8 @@ public class OmniToolItem extends Item {
 
     @SuppressWarnings("deprecation")
     private static void applyEnchantments(ItemStack stack, boolean silk) {
-        Enchantment fortune = net.minecraft.core.registries.BuiltInRegistries.ENCHANTMENT
-                .getOrThrow(Enchantments.BLOCK_FORTUNE);
-        Enchantment silkTouch = net.minecraft.core.registries.BuiltInRegistries.ENCHANTMENT
-                .getOrThrow(Enchantments.SILK_TOUCH);
+        Enchantment fortune = Enchantments.BLOCK_FORTUNE;
+        Enchantment silkTouch = Enchantments.SILK_TOUCH;
         java.util.Map<Enchantment, Integer> enchantments = new java.util.HashMap<>(
                 EnchantmentHelper.getEnchantments(stack));
         enchantments.put(fortune, silk ? 0 : XmtConfig.toolFortuneLevel());

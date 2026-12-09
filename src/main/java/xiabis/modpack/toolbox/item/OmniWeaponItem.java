@@ -7,7 +7,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -22,6 +21,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraftforge.common.ForgeMod;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ArrowItem;
@@ -94,7 +94,7 @@ public class OmniWeaponItem extends Item {
     }
 
     private static void seedEnchantments(ItemStack stack) {
-        Enchantment looting = BuiltInRegistries.ENCHANTMENT.getOrThrow(Enchantments.MOB_LOOTING);
+        Enchantment looting = Enchantments.MOB_LOOTING;
         Map<Enchantment, Integer> enchantments = new HashMap<>(EnchantmentHelper.getEnchantments(stack));
         enchantments.put(looting, XmtConfig.weaponLootingLevel());
         EnchantmentHelper.setEnchantments(enchantments, stack);
@@ -110,7 +110,7 @@ public class OmniWeaponItem extends Item {
                 Math.max(0.0D, attackDamage() - 1.0D), AttributeModifier.Operation.ADDITION));
         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(SPEED_ID, "omni_weapon_attack_speed",
                 XmtConfig.weaponAttackSpeed() - 4.0D, AttributeModifier.Operation.ADDITION));
-        builder.put(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(ENTITY_RANGE_ID,
+        builder.put(ForgeMod.ENTITY_REACH.get(), new AttributeModifier(ENTITY_RANGE_ID,
                 "omni_weapon_entity_range", XmtConfig.weaponEntityReach(), AttributeModifier.Operation.ADDITION));
         return builder.build();
     }
@@ -155,8 +155,7 @@ public class OmniWeaponItem extends Item {
 
     /** Ticks needed for a full draw, shortened by quick charge (like a crossbow). */
     public static int fullChargeTicks(ItemStack stack) {
-        int quickCharge = EnchantmentHelper.getItemEnchantmentLevel(
-                BuiltInRegistries.ENCHANTMENT.getOrThrow(Enchantments.QUICK_CHARGE), stack);
+        int quickCharge = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.QUICK_CHARGE, stack);
         return Math.max(3, BASE_CHARGE_TICKS - 5 * quickCharge);
     }
 
@@ -176,19 +175,19 @@ public class OmniWeaponItem extends Item {
             return;
         }
 
-        float spread = EnchantmentHelper.processProjectileSpread(serverLevel, stack, player, 0.0F);
-        int arrows = spread > 0.0F ? 3 : 1;
-        float step = arrows == 1 ? 0.0F : 2.0F * spread / (float) (arrows - 1);
-        float start = (float) ((arrows - 1) % 2) * step / 2.0F;
+        // 1.20.1 has no projectile-spread helper; the crossbow's multishot spread is a fixed 10 degrees.
+        int arrows = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MULTISHOT, stack) > 0 ? 3 : 1;
+        float step = arrows == 3 ? 10.0F : 0.0F;
+        float start = 0.0F;
         float sign = 1.0F;
         double modBonus = Math.max(0.0D, attackDamage() - 1.0D) * 0.5D;
         for (int i = 0; i < arrows; i++) {
-            float offset = start + sign * (float) ((i + 1) / 2) * step;
+            float offset = start + (arrows == 3 ? (i - 1) * step : 0.0F);
             sign = -sign;
             ItemStack projectile = ammo.copyWithCount(1);
             AbstractArrow arrow = projectile.getItem() instanceof ArrowItem arrowItem
                     ? arrowItem.createArrow(serverLevel, projectile, player)
-                    : new net.minecraft.world.entity.projectile.Arrow(serverLevel, player, projectile);
+                    : new net.minecraft.world.entity.projectile.Arrow(serverLevel, player);
             arrow.shootFromRotation(player, player.getXRot(), player.getYRot() + offset, 0.0F, power * 3.0F, 1.0F);
             if (charge >= 1.0F) {
                 arrow.setCritArrow(true);
