@@ -28,11 +28,6 @@ public final class ReturnDimensionBlock extends BaseEntityBlock {
     
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
-    }
-
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ReturnDimensionBlockEntity(pos, state);
     }

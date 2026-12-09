@@ -84,7 +84,7 @@ public final class FloorBuilderMenu extends AbstractContainerMenu {
             if (state.isAir() || state == floorAt(pos, border, fill)) continue;
             if (!replace) return fail(player, "occupied");
             if (!canRemove(level, pos, state) || MinecraftForge.EVENT_BUS.post(
-                    new BlockEvent.BreakEvent(level, pos.immutable(), state, player)).isCanceled()) {
+                    new BlockEvent.BreakEvent(level, pos.immutable(), state, player))) {
                 return fail(player, "protected");
             }
         }

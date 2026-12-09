@@ -165,7 +165,7 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
                 cursor++;
                 continue;
             }
-            if (MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, target, ore, actor)).isCanceled()) {
+            if (MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, target, ore, actor))) {
                 cursor++;
                 continue;
             }

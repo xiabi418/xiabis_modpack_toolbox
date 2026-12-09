@@ -29,7 +29,7 @@ public final class OmniFluidTankBlock extends BaseEntityBlock {
         if (!(level instanceof ServerLevel serverLevel)) return;
         ItemStack drop = new ItemStack(xiabis.modpack.toolbox.registry.ModItems.OMNI_FLUID_TANK_ITEM.get());
         if (blockEntity != null) {
-            blockEntity.saveToItem(drop, serverLevel.registryAccess());
+            blockEntity.saveToItem(drop);
         }
         popResource(level, pos, drop);
     }

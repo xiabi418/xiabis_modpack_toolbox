@@ -80,7 +80,7 @@ public final class NuclearFuelMenu extends AbstractContainerMenu {
         if (machine != null && player instanceof ServerPlayer server && (++syncTicks % 5 == 0 || lastSent == null)) {
             long[] values = machine.menuState();
             state = values; layoutInputs();
-            if (!Arrays.equals(lastSent, values)) { PacketDistributor.sendToPlayer(server, new FuelStatePayload(containerId, values)); lastSent = values; }
+            if (!Arrays.equals(lastSent, values)) { xiabis.modpack.toolbox.network.ModNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> server), new FuelStatePayload(containerId, values)); lastSent = values; }
         }
     }
     public Direction guiDirection(int index) {
