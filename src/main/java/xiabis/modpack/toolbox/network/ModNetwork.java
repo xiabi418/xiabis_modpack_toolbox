@@ -31,7 +31,7 @@ public final class ModNetwork {
     public static void register() {
         CHANNEL.messageBuilder(SetToolModePayload.class, nextId++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(SetToolModePayload::encode).decoder(SetToolModePayload::decode)
-                .consumerMainThread(ModNetwork::handle).add();
+                .consumerMainThread((msg, ctx) -> handle(msg, ctx)).add();
         CHANNEL.messageBuilder(CondenserConfigPayload.class, nextId++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(CondenserConfigPayload::encode).decoder(CondenserConfigPayload::decode)
                 .consumerMainThread(ModNetwork::handleCondenserConfig).add();
@@ -206,8 +206,7 @@ public final class ModNetwork {
             player.openMenu(new net.minecraft.world.SimpleMenuProvider(
                     (id, inventory, ignored) -> new xiabis.modpack.toolbox.menu.OmniArmorMenu(id, inventory, target),
                     net.minecraft.network.chat.Component
-                            .translatable("gui.xiabis_modpack_toolbox.omni_armor.title")),
-                    buffer -> buffer.writeVarInt(target.ordinal()));
+                            .translatable("gui.xiabis_modpack_toolbox.omni_armor.title")));
         });
         context.setPacketHandled(true);
     }

@@ -3,7 +3,6 @@ package xiabis.modpack.toolbox.item;
 import java.util.List;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -13,7 +12,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.FluidStack;
@@ -28,10 +26,13 @@ public final class OmniFluidTankBlockItem extends BlockItem {
     @Override
     public void appendHoverText(ItemStack stack, Level context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
-        CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
-        if (data == null || !data.contains("Fluids")) return;
+        // 1.20.1 keeps the block entity payload in the stack's "BlockEntityTag" NBT.
+        CompoundTag tag = stack.getTag();
+        if (tag == null || !tag.contains("BlockEntityTag", Tag.TAG_COMPOUND)) return;
+        CompoundTag blockEntity = tag.getCompound("BlockEntityTag");
+        if (!blockEntity.contains("Fluids", Tag.TAG_LIST)) return;
 
-        ListTag entries = data.copyTag().getList("Fluids", Tag.TAG_COMPOUND);
+        ListTag entries = blockEntity.getList("Fluids", Tag.TAG_COMPOUND);
         for (int i = 0; i < entries.size(); i++) {
             CompoundTag entry = entries.getCompound(i);
             Fluid fluid;
