@@ -39,6 +39,8 @@ public record NuclearFuelRecipe(FuelMode mode, FuelFeed feed, int uranium, int n
     @Override public boolean canCraftInDimensions(int width, int height) { return false; }
     @Override public ItemStack getResultItem(RegistryAccess registries) { return ItemStack.EMPTY; }
     @Override public boolean isSpecial() { return true; }
+    @Override public net.minecraft.resources.ResourceLocation getId() { return new net.minecraft.resources.ResourceLocation("xiabis_modpack_toolbox", "nuclear_fuel"); }
+
     @Override public RecipeSerializer<?> getSerializer() { return ModRecipes.NUCLEAR_FUEL_SERIALIZER.get(); }
     @Override public RecipeType<?> getType() { return ModRecipes.NUCLEAR_FUEL_TYPE.get(); }
 

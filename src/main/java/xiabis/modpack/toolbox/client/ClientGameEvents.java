@@ -12,7 +12,10 @@ import xiabis.modpack.toolbox.item.OmniToolItem;
 @EventBusSubscriber(modid = XmtMod.MOD_ID, value = Dist.CLIENT)
 public final class ClientGameEvents {
     @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent.Post event) {
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null) {
             return;

@@ -102,7 +102,7 @@ public class ContainerUpgradeRecipe implements CraftingRecipe {
 
     @Override
     public CraftingBookCategory category() {
-        return this.compose.craftingBookCategory();
+        return this.compose.getCategory();
     }
 
     @Override
