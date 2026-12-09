@@ -30,10 +30,10 @@ public final class IronsCompat {
         }
         try {
             Class<?> registry = Class.forName(ATTRIBUTE_REGISTRY);
-            spellPower = attribute(registry, "SPELL_POWER");
-            maxMana = attribute(registry, "MAX_MANA");
-            cooldownReduction = attribute(registry, "COOLDOWN_REDUCTION");
-            manaRegen = attribute(registry, "MANA_REGEN");
+            spellPower = holder(registry, "SPELL_POWER");
+            maxMana = holder(registry, "MAX_MANA");
+            cooldownReduction = holder(registry, "COOLDOWN_REDUCTION");
+            manaRegen = holder(registry, "MANA_REGEN");
         } catch (ReflectiveOperationException | LinkageError exception) {
             spellPower = null;
             maxMana = null;

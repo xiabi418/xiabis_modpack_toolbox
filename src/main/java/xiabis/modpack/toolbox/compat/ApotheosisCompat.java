@@ -1,6 +1,5 @@
 package xiabis.modpack.toolbox.compat;
 
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.ModList;
 
@@ -12,35 +11,25 @@ import net.minecraftforge.fml.ModList;
 public final class ApotheosisCompat {
     public static final int DEFAULT_SOCKETS = 4;
 
-    private static DataComponentType<Integer> sockets;
     private static boolean resolved;
+    private static boolean available;
 
     public static void applyDefaults(ItemStack stack) {
-        DataComponentType<Integer> type = sockets();
-        if (type != null && stack.getOrDefault(type, 0) < DEFAULT_SOCKETS) {
-            // Also upgrades stacks that were created while the default was lower.
-            stack.set(type, DEFAULT_SOCKETS);
+        if (!available()) {
+            return;
+        }
+        // 1.20.1 Apotheosis stores the socket count in the stack's NBT.
+        if (stack.getOrCreateTag().getInt("affix_sockets") < DEFAULT_SOCKETS) {
+            stack.getOrCreateTag().putInt("affix_sockets", DEFAULT_SOCKETS);
         }
     }
 
-    @SuppressWarnings("unchecked")
-    private static DataComponentType<Integer> sockets() {
+    private static boolean available() {
         if (!resolved) {
             resolved = true;
-            if (ModList.get() != null && ModList.get().isLoaded("apotheosis")) {
-                try {
-                    Class<?> components =
-                            Class.forName("dev.shadowsoffire.apotheosis.Apoth$Components");
-                    Object value = components.getField("SOCKETS").get(null);
-                    if (value instanceof DataComponentType<?> type) {
-                        sockets = (DataComponentType<Integer>) type;
-                    }
-                } catch (ReflectiveOperationException | LinkageError ignored) {
-                    sockets = null;
-                }
-            }
+            available = ModList.get() != null && ModList.get().isLoaded("apotheosis");
         }
-        return sockets;
+        return available;
     }
 
     private ApotheosisCompat() {

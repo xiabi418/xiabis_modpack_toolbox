@@ -34,8 +34,8 @@ public final class ArmorSupport {
     /** Ids of the armor/toughness modifiers. */
     public static final java.util.UUID ARMOR_ID = java.util.UUID.nameUUIDFromBytes("omni_armor_armor".getBytes(java.nio.charset.StandardCharsets.UTF_8));
     public static final java.util.UUID TOUGHNESS_ID = java.util.UUID.nameUUIDFromBytes("omni_armor_toughness".getBytes(java.nio.charset.StandardCharsets.UTF_8));
-    private static final ResourceLocation CURIO_ARMOR_ID = XmtMod.id("omni_armor_curio_armor");
-    private static final ResourceLocation CURIO_TOUGHNESS_ID = XmtMod.id("omni_armor_curio_toughness");
+    private static final java.util.UUID CURIO_ARMOR_ID = java.util.UUID.nameUUIDFromBytes("omni_armor_curio_armor".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    private static final java.util.UUID CURIO_TOUGHNESS_ID = java.util.UUID.nameUUIDFromBytes("omni_armor_curio_toughness".getBytes(java.nio.charset.StandardCharsets.UTF_8));
 
     private ArmorSupport() {
     }
@@ -143,11 +143,11 @@ public final class ArmorSupport {
         if (needed) {
             if (armor != null) {
                 armor.addOrUpdateTransientModifier(
-                        new AttributeModifier(CURIO_ARMOR_ID, ARMOR_BONUS, Operation.ADD_VALUE));
+                        new AttributeModifier(CURIO_ARMOR_ID, "omni_armor_curio_armor", ARMOR_BONUS, Operation.ADDITION));
             }
             if (toughness != null) {
                 toughness.addOrUpdateTransientModifier(
-                        new AttributeModifier(CURIO_TOUGHNESS_ID, TOUGHNESS_BONUS, Operation.ADD_VALUE));
+                        new AttributeModifier(CURIO_TOUGHNESS_ID, "omni_armor_curio_toughness", TOUGHNESS_BONUS, Operation.ADDITION));
             }
         } else {
             if (armor != null) {
@@ -177,7 +177,7 @@ public final class ArmorSupport {
         stack.getOrCreateTag().putBoolean("Unbreakable", true);
         java.util.Map<net.minecraft.world.item.enchantment.Enchantment, Integer> enchantments =
                 new java.util.HashMap<>(EnchantmentHelper.getEnchantments(stack));
-        enchantments.put(Enchantments.PROTECTION, PROTECTION_LEVEL);
+        enchantments.put(Enchantments.ALL_DAMAGE_PROTECTION, PROTECTION_LEVEL);
         enchantments.put(Enchantments.RESPIRATION, RESPIRATION_LEVEL);
         enchantments.put(Enchantments.AQUA_AFFINITY, 1);
         EnchantmentHelper.setEnchantments(enchantments, stack);
