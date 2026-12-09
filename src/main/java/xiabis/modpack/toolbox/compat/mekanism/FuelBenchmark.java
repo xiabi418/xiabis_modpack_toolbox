@@ -34,6 +34,6 @@ public final class FuelBenchmark {
         // documented value when the block is absent or not a Mekanism machine.
         var block = BuiltInRegistries.BLOCK.get(new net.minecraft.resources.ResourceLocation(id));
         var attribute = mekanism.common.block.attribute.Attribute.get(block, mekanism.common.block.attribute.AttributeEnergy.class);
-        return attribute == null ? fallback : attribute.getUsage();
+        return attribute == null ? fallback : attribute.getUsage().longValue();
     }
 }

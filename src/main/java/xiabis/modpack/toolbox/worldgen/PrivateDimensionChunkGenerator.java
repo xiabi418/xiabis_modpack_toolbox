@@ -94,7 +94,8 @@ public final class PrivateDimensionChunkGenerator extends NoiseBasedChunkGenerat
 
     /** The native decoration hook delegates here so biome and structure registries stay shared. */
     public boolean allowsBiomeFeature(Holder<ConfiguredFeature<?, ?>> feature) {
-        return mode != Mode.END || !(feature.is(net.minecraft.data.worldgen.features.EndFeatures.END_PLATFORM) || feature.is(net.minecraft.data.worldgen.features.EndFeatures.END_SPIKE));
+        // 1.20.1 has no END_PLATFORM key; the obsidian platform is placed by the teleport logic.
+        return mode != Mode.END || !feature.is(net.minecraft.data.worldgen.features.EndFeatures.END_SPIKE);
     }
 
     private static void clearAncientCitySpace(WorldGenRegion region, StructureManager structures, ChunkAccess chunk) {

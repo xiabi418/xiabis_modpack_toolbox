@@ -114,6 +114,9 @@ public final class OmniFluidTankBlockEntity extends BlockEntity {
         if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER) {
             return LazyOptional.of(this::fluidHandler).cast();
         }
+        if (capability == appeng.capabilities.Capabilities.STORAGE) {
+            return LazyOptional.of(() -> OmniFluidTankAeStorage.of(this)).cast();
+        }
         return super.getCapability(capability, side);
     }
 }

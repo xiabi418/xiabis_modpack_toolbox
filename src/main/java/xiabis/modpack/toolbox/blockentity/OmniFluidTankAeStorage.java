@@ -7,8 +7,6 @@ import appeng.api.stacks.AEKey;
 import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.MEStorage;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
-import xiabis.modpack.toolbox.registry.ModBlockEntities;
 import net.minecraft.world.level.material.Fluid;
 
 /** Optional AE2 storage-bus view; loaded only when AE2 is installed. */
@@ -16,9 +14,9 @@ public final class OmniFluidTankAeStorage implements MEStorage {
     private final OmniFluidTankBlockEntity tank;
     public OmniFluidTankAeStorage(OmniFluidTankBlockEntity tank) { this.tank = tank; }
 
-    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(appeng.capabilities.Capabilities.STORAGE, ModBlockEntities.OMNI_FLUID_TANK.get(),
-                (tank, side) -> new OmniFluidTankAeStorage(tank));
+    /** 1.20.1 exposes the ME storage view from the tank's own getCapability override. */
+    public static OmniFluidTankAeStorage of(OmniFluidTankBlockEntity tank) {
+        return new OmniFluidTankAeStorage(tank);
     }
     @Override public long insert(AEKey key, long amount, Actionable action, IActionSource source) { return 0; }
     @Override public long extract(AEKey key, long amount, Actionable action, IActionSource source) {
