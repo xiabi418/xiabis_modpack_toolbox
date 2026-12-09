@@ -60,11 +60,6 @@ public class OmniDiggerBlock extends BaseEntityBlock {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override
-    public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
-    }
-
         @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new OmniDiggerBlockEntity(pos, state);
