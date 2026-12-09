@@ -19,16 +19,12 @@ import xiabis.modpack.toolbox.worldgen.DimensionReturnPoint;
 
 /** A reusable return block; the return destination belongs to the player, not the block. */
 public final class ReturnDimensionBlock extends BaseEntityBlock {
-    private static final MapCodec<ReturnDimensionBlock> CODEC = simpleCodec(ReturnDimensionBlock::new);
 
     public ReturnDimensionBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
+    
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

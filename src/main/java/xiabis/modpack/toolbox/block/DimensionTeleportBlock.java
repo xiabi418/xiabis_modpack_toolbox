@@ -22,7 +22,6 @@ import xiabis.modpack.toolbox.registry.ModBlocks;
 
 /** Sends a player to a shared private dimension and creates or reuses a return block. */
 public final class DimensionTeleportBlock extends Block {
-    private static final MapCodec<DimensionTeleportBlock> CODEC = simpleCodec(DimensionTeleportBlock::new);
 
     public DimensionTeleportBlock(Properties properties) {
         super(properties);

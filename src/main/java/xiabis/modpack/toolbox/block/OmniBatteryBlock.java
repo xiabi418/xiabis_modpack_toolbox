@@ -7,6 +7,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import java.util.List;
 
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -33,7 +34,6 @@ import xiabis.modpack.toolbox.util.ItemData;
  * action bar.
  */
 public class OmniBatteryBlock extends BaseEntityBlock {
-    private static final MapCodec<OmniBatteryBlock> CODEC = simpleCodec(OmniBatteryBlock::new);
 
     public OmniBatteryBlock(Properties properties) {
         super(properties);
@@ -46,10 +46,7 @@ public class OmniBatteryBlock extends BaseEntityBlock {
         return RenderShape.MODEL;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
+    
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -97,7 +94,7 @@ public class OmniBatteryBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }

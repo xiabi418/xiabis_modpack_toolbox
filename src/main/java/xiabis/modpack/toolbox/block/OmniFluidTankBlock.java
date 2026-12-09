@@ -18,9 +18,8 @@ import xiabis.modpack.toolbox.blockentity.OmniFluidTankBlockEntity;
 import xiabis.modpack.toolbox.registry.ModBlockEntities;
 
 public final class OmniFluidTankBlock extends BaseEntityBlock {
-    private static final MapCodec<OmniFluidTankBlock> CODEC = simpleCodec(OmniFluidTankBlock::new);
     public OmniFluidTankBlock(Properties properties) { super(properties); }
-    @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
+    
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
     @Nullable @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new OmniFluidTankBlockEntity(pos, state); }
     @Override
