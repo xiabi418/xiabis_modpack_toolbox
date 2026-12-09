@@ -26,63 +26,63 @@ requiredMods = ["allthemodium"]
 
 [[dependencies.xiabis_modpack_toolbox]]
 modId = "forge"
-type = "required"
+mandatory = true
 versionRange = "[47,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.xiabis_modpack_toolbox]]
 modId = "minecraft"
-type = "required"
+mandatory = true
 versionRange = "[1.20.1, 1.20.2)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.xiabis_modpack_toolbox]]
 modId = "curios"
-type = "required"
+mandatory = true
 versionRange = "[5.0.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.xiabis_modpack_toolbox]]
 modId = "fusion"
-type = "required"
+mandatory = false
 versionRange = "[1.3.16,)"
 ordering = "AFTER"
 side = "CLIENT"
 
 [[dependencies.xiabis_modpack_toolbox]]
 modId = "create"
-type = "optional"
+mandatory = false
 versionRange = "*"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.xiabis_modpack_toolbox]]
 modId = "irons_spellbooks"
-type = "optional"
+mandatory = false
 versionRange = "*"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.xiabis_modpack_toolbox]]
 modId = "apotheosis"
-type = "optional"
+mandatory = false
 versionRange = "*"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.xiabis_modpack_toolbox]]
 modId = "mekanism"
-type = "optional"
-versionRange = "[10.7.19,)"
+mandatory = false
+versionRange = "[10.4.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.xiabis_modpack_toolbox]]
 modId = "mekanism_extras"
-type = "optional"
-versionRange = "[1.4.2,)"
+mandatory = false
+versionRange = "[1.0.0,)"
 ordering = "AFTER"
 side = "BOTH"
