@@ -19,7 +19,7 @@ public final class CuriosSupport {
             return null;
         }
         try {
-            return top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player)
+            return top.theillusivec4.curios.api.CuriosApi.getCuriosHelper().getCuriosHandler(player)
                     .flatMap(handler -> handler.getStacksHandler(SLOT))
                     .map(top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler::getStacks)
                     .orElse(null);

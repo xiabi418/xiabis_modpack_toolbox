@@ -24,7 +24,7 @@ public final class BulkFuelInventory implements IItemHandlerModifiable {
     @Override public ItemStack getStackInSlot(int slot) { return types[slot].copyWithCount(Math.min(counts[slot], types[slot].getMaxStackSize())); }
     @Override public boolean isItemValid(int slot, ItemStack stack) {
         return !stack.isEmpty() && stack.is(TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation(TAGS[slot])))
-                && (counts[slot] == 0 || ItemStack.isSameItemSameComponents(types[slot], stack));
+                && (counts[slot] == 0 || net.minecraft.world.item.ItemStack.isSameItemSameTags(types[slot], stack));
     }
     @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
         if (!isItemValid(slot, stack)) return stack;

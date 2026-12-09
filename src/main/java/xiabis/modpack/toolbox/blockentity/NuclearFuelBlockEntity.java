@@ -410,7 +410,7 @@ public final class NuclearFuelBlockEntity extends BlockEntity implements MenuPro
     @Override public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) { return new NuclearFuelMenu(id, inventory, this); }
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        tag.put("Materials", materials.save(new CompoundTag())); tag.put("Upgrades", upgrades.serializeNBT());
+        tag.put("Materials", materials.serializeNBT()); tag.put("Upgrades", upgrades.serializeNBT());
         tag.put("Water", water.writeToNBT(new CompoundTag())); tag.putLong("Energy", energy.stored);
         for (int slot = 0; slot < 3; slot++) tag.put("Chemical" + slot, chemicals[slot].serializeNBT());
         for (int slot = 0; slot < 4; slot++) tag.put("Fuel" + slot, fuels[slot].serializeNBT());
