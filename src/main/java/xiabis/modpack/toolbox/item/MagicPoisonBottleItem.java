@@ -49,6 +49,7 @@ public class MagicPoisonBottleItem extends Item implements ICurioItem {
 
         MarkedEffects marked = marked(stack);
         MarkedEffects updated = marked;
+        int markedBefore = marked.entries().size();
         List<net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>> consumed = new java.util.ArrayList<>();
         int minimumTicks = XmtConfig.poisonMinDurationSeconds() * 20;
         for (MobEffectInstance active : player.getActiveEffects()) {
@@ -86,7 +87,11 @@ public class MagicPoisonBottleItem extends Item implements ICurioItem {
         }
         level.playSound(null, player.blockPosition(), SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS,
                 0.7F, 1.6F);
-        player.displayClientMessage(Component.translatable(MESSAGE_PREFIX + "marked", updated.entries().size()), true);
+        // A level upgrade on an already marked effect is not a new effect, so report the growth in
+        // entry count rather than the number of consumed effects.
+        int added = updated.entries().size() - markedBefore;
+        player.displayClientMessage(Component.translatable(MESSAGE_PREFIX + "marked",
+                added, updated.entries().size()), true);
         return InteractionResultHolder.sidedSuccess(stack, false);
     }
 

@@ -33,7 +33,7 @@
   "key.categories.xiabis_modpack_toolbox": "xiabi 的整合包工具箱",
   "key.xiabis_modpack_toolbox.open_menu": "打开工具菜单",
   "message.xiabis_modpack_toolbox.magic_poison_bottle.already_marked": "这些效果已经标记过了",
-  "message.xiabis_modpack_toolbox.magic_poison_bottle.marked": "已标记 %s 种效果",
+  "message.xiabis_modpack_toolbox.magic_poison_bottle.marked": "已标记 %s 种新效果，现在共有 %s 种效果",
   "message.xiabis_modpack_toolbox.magic_poison_bottle.no_effects": "你身上没有任何效果可标记",
   "screen.xiabis_modpack_toolbox.current": "当前：%s",
   "screen.xiabis_modpack_toolbox.off": "关",
