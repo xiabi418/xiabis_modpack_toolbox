@@ -4,6 +4,8 @@ import java.util.Map;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -33,10 +35,16 @@ public final class StorageUpgradeSupport {
             BACKPACK_ID, "库存不足恐惧症",
             BARREL_ID, "容量不足恐惧症");
 
-    private static final ResourceLocation INVENTORY_SLOTS =
-            new net.minecraft.resources.ResourceLocation("sophisticatedcore:number_of_inventory_slots");
-    private static final ResourceLocation UPGRADE_SLOT_COUNT =
-            new net.minecraft.resources.ResourceLocation("sophisticatedcore:number_of_upgrade_slots");
+    /**
+     * 1.20.1 keeps the slot counts in plain NBT, but the two mods disagree on where and under which
+     * name: backpacks store {@code inventorySlots}/{@code upgradeSlots} on the stack root, while
+     * storage blocks nest {@code numberOfInventorySlots}/{@code numberOfUpgradeSlots} inside the
+     * {@code BlockEntityTag} they need for their block entity anyway.
+     */
+    private static final String BACKPACK_SLOTS_TAG = "inventorySlots";
+    private static final String BACKPACK_UPGRADE_TAG = "upgradeSlots";
+    private static final String STORAGE_SLOTS_TAG = "numberOfInventorySlots";
+    private static final String STORAGE_UPGRADE_TAG = "numberOfUpgradeSlots";
 
     private StorageUpgradeSupport() {
     }
@@ -55,10 +63,22 @@ public final class StorageUpgradeSupport {
         stack.setHoverName(display.withStyle(Style.EMPTY.withItalic(false)));
     }
 
-    /** Writes the oversized slot counts, ignoring the call when the Sophisticated components are absent. */
+    /** Writes the oversized slot counts in the shape the target mod actually reads. */
     public static void applySlotCounts(ItemStack stack, int inventorySlots, int upgradeSlots) {
-        setInt(stack, INVENTORY_SLOTS, inventorySlots);
-        setInt(stack, UPGRADE_SLOT_COUNT, upgradeSlots);
+        String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        if (BACKPACK_ID.equals(id)) {
+            CompoundTag tag = stack.getOrCreateTag();
+            tag.putInt(BACKPACK_SLOTS_TAG, inventorySlots);
+            tag.putInt(BACKPACK_UPGRADE_TAG, upgradeSlots);
+        } else if (BARREL_ID.equals(id)) {
+            CompoundTag tag = stack.getOrCreateTag();
+            CompoundTag blockEntity = tag.contains("BlockEntityTag", Tag.TAG_COMPOUND)
+                    ? tag.getCompound("BlockEntityTag")
+                    : new CompoundTag();
+            blockEntity.putInt(STORAGE_SLOTS_TAG, inventorySlots);
+            blockEntity.putInt(STORAGE_UPGRADE_TAG, upgradeSlots);
+            tag.put("BlockEntityTag", blockEntity);
+        }
     }
 
     /** The upgrade result as shown in the creative tab, or an empty stack when the mod is missing. */
@@ -84,8 +104,4 @@ public final class StorageUpgradeSupport {
         return stack;
     }
 
-    private static void setInt(ItemStack stack, ResourceLocation id, int value) {
-        // 1.20.1 keeps the Sophisticated slot counts in the stack's NBT.
-        stack.getOrCreateTag().putInt(id.getPath(), value);
-    }
 }

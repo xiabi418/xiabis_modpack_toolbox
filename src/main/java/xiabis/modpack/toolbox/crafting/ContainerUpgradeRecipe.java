@@ -3,6 +3,7 @@ package xiabis.modpack.toolbox.crafting;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
@@ -24,8 +25,19 @@ import xiabis.modpack.toolbox.util.StorageUpgradeSupport;
  * preserves both the contents and the wooden look of a barrel.
  */
 public class ContainerUpgradeRecipe implements CraftingRecipe {
-    /** Recipe keys that must win over the input's own values. */
-    private static final String[] KEEP_FROM_RECIPE = {"number_of_inventory_slots", "number_of_upgrade_slots", "custom_name"};
+    /**
+     * Slot-count keys that the recipe declares itself. 1.20.1 Sophisticated keeps them in plain NBT
+     * and the two mods spell them differently, so both spellings have to be dropped from the source
+     * tag before it is merged into the result.
+     */
+    private static final String[] SLOT_KEYS = {
+            "number_of_inventory_slots", "number_of_upgrade_slots",
+            "numberOfInventorySlots", "numberOfUpgradeSlots",
+            "inventorySlots", "upgradeSlots"
+    };
+
+    /** Merged recursively so a barrel keeps its BlockEntityTag wrapper. */
+    private static final String BLOCK_ENTITY_TAG = "BlockEntityTag";
 
     private final ShapedRecipe compose;
 
@@ -59,13 +71,35 @@ public class ContainerUpgradeRecipe implements CraftingRecipe {
             return;
         }
         CompoundTag copy = source.copy();
-        for (String keep : KEEP_FROM_RECIPE) {
-            copy.remove(keep);
+        for (String key : SLOT_KEYS) {
+            copy.remove(key);
         }
-        CompoundTag target = result.getOrCreateTag();
-        for (String key : copy.getAllKeys()) {
-            if (!target.contains(key)) {
-                target.put(key, copy.get(key).copy());
+        // The counts live inside the block entity payload for storage blocks.
+        if (copy.contains(BLOCK_ENTITY_TAG, Tag.TAG_COMPOUND)) {
+            CompoundTag blockEntity = copy.getCompound(BLOCK_ENTITY_TAG).copy();
+            for (String key : SLOT_KEYS) {
+                blockEntity.remove(key);
+            }
+            if (blockEntity.isEmpty()) {
+                copy.remove(BLOCK_ENTITY_TAG);
+            } else {
+                copy.put(BLOCK_ENTITY_TAG, blockEntity);
+            }
+        }
+        merge(copy, result.getOrCreateTag());
+    }
+
+    /** Result values (the recipe's own slot counts) win; everything else is inherited from the input. */
+    private static void merge(CompoundTag source, CompoundTag target) {
+        for (String key : source.getAllKeys()) {
+            Tag value = source.get(key);
+            if (value == null) {
+                continue;
+            }
+            if (value instanceof CompoundTag nested && target.contains(key, Tag.TAG_COMPOUND)) {
+                merge(nested, target.getCompound(key));
+            } else if (!target.contains(key)) {
+                target.put(key, value.copy());
             }
         }
     }

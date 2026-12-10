@@ -22,10 +22,7 @@
   },
   "result": {
     "count": 1,
-    "components": {
-      "sophisticatedcore:number_of_inventory_slots": 8192,
-      "sophisticatedcore:number_of_upgrade_slots": 15
-    },
-    "item": "sophisticatedstorage:netherite_barrel"
+    "item": "sophisticatedstorage:netherite_barrel",
+    "nbt": "{BlockEntityTag:{numberOfInventorySlots:8192,numberOfUpgradeSlots:15}}"
   }
 }

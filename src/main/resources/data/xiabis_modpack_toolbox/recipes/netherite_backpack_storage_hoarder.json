@@ -22,10 +22,7 @@
   },
   "result": {
     "count": 1,
-    "components": {
-      "sophisticatedcore:number_of_inventory_slots": 4096,
-      "sophisticatedcore:number_of_upgrade_slots": 15
-    },
-    "item": "sophisticatedbackpacks:netherite_backpack"
+    "item": "sophisticatedbackpacks:netherite_backpack",
+    "nbt": "{inventorySlots:4096,upgradeSlots:15}"
   }
 }
