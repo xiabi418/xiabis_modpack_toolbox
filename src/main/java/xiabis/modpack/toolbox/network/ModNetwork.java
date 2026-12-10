@@ -30,7 +30,7 @@ public final class ModNetwork {
 
     /** Convenience for client screens: 1.20.1 SimpleChannel has no sendToServer shortcut. */
     public static void sendToServer(Object message) {
-        xiabis.modpack.toolbox.network.ModNetwork.sendToServer(message);
+        CHANNEL.sendToServer(message);
     }
 
     public static void register() {
