@@ -33,7 +33,7 @@
   "key.categories.xiabis_modpack_toolbox": "xiabi's Modpack Toolbox",
   "key.xiabis_modpack_toolbox.open_menu": "Open Tool Menu",
   "message.xiabis_modpack_toolbox.magic_poison_bottle.already_marked": "Those effects are already marked",
-  "message.xiabis_modpack_toolbox.magic_poison_bottle.marked": "Marked effects: %s",
+  "message.xiabis_modpack_toolbox.magic_poison_bottle.marked": "Marked %s new effect(s), %s total",
   "message.xiabis_modpack_toolbox.magic_poison_bottle.no_effects": "You have no effects to mark",
   "screen.xiabis_modpack_toolbox.current": "Current: %s",
   "screen.xiabis_modpack_toolbox.off": "OFF",
