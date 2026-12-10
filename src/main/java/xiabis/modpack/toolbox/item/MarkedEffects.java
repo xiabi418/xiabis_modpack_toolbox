@@ -18,7 +18,6 @@ import net.minecraft.world.effect.MobEffect;
  * lower level does not change anything.
  */
 public record MarkedEffects(List<MarkedEffect> entries) {
-    public static final int MAX_ENTRIES = 16;
     public static final MarkedEffects EMPTY = new MarkedEffects(List.of());
 
     public MarkedEffects {
@@ -50,9 +49,6 @@ public record MarkedEffects(List<MarkedEffect> entries) {
             }
             copy.set(copy.indexOf(entry), new MarkedEffect(effect, level));
             return new MarkedEffects(copy);
-        }
-        if (copy.size() >= MAX_ENTRIES) {
-            return this;
         }
         copy.add(new MarkedEffect(effect, level));
         return new MarkedEffects(copy);
