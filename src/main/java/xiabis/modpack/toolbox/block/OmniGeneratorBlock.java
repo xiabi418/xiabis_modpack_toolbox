@@ -95,4 +95,13 @@ public class OmniGeneratorBlock extends BaseEntityBlock {
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
+
+    /**
+     * 1.20.1 BaseEntityBlock renders INVISIBLE by default; these machines use ordinary block
+     * models, so they have to opt back into MODEL rendering explicitly.
+     */
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
 }

@@ -40,4 +40,13 @@ public final class CompressedCondenserBlock extends BaseEntityBlock {
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
         return !level.isClientSide && type == ModBlockEntities.COMPRESSED_CONDENSER.get() ? (l,p,s,b) -> CompressedCondenserBlockEntity.serverTick((net.minecraft.server.level.ServerLevel)l,p,s,(CompressedCondenserBlockEntity)b) : null;
     }
+
+    /**
+     * 1.20.1 BaseEntityBlock renders INVISIBLE by default; these machines use ordinary block
+     * models, so they have to opt back into MODEL rendering explicitly.
+     */
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
 }
