@@ -31,6 +31,7 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraft.tags.BlockTags;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.energy.EnergyStorage;
@@ -160,7 +161,7 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
             int cell = cursor % CELLS_PER_LAYER;
             BlockPos target = new BlockPos(minX + cell % CHUNK_WIDTH, y, minZ + cell / CHUNK_WIDTH);
             BlockState ore = scanChunk.getBlockState(target);
-            if (!ore.is(Tags.Blocks.ORES) || ore.getDestroySpeed(level, target) < 0
+            if (!isOre(ore) || ore.getDestroySpeed(level, target) < 0
                     || !level.mayInteract(actor, target)) {
                 cursor++;
                 continue;
@@ -274,5 +275,21 @@ public final class OmniDiggerBlockEntity extends BlockEntity implements MenuProv
             return LazyOptional.of(this::energyStorage).cast();
         }
         return super.getCapability(capability, side);
+    }
+
+    /**
+     * Ores the digger may harvest.
+     *
+     * <p>The {@code #forge:ores} tag is the primary source, but plenty of mods never populate it and
+     * only register their ores through the vanilla tool-tier tags. Those blocks still need a tool to
+     * drop, which is exactly the ore contract, so accept them too. Plain stone is unaffected because
+     * it carries no tier requirement.
+     */
+    private static boolean isOre(BlockState state) {
+        return state.is(Tags.Blocks.ORES)
+                || state.is(BlockTags.NEEDS_STONE_TOOL)
+                || state.is(BlockTags.NEEDS_IRON_TOOL)
+                || state.is(BlockTags.NEEDS_DIAMOND_TOOL)
+                || state.is(net.minecraftforge.common.Tags.Blocks.NEEDS_NETHERITE_TOOL);
     }
 }

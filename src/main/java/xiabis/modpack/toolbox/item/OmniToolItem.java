@@ -246,7 +246,18 @@ public class OmniToolItem extends Item {
         return speed > 1.0F ? speed : ToolComponents.MINING_SPEED;
     }
 
-    /** Netherite harvesting tier: everything that needs a tool drops for this item. */
+    /**
+     * Everything that needs a tool drops for this item.
+     *
+     * <p>1.20.1 asks {@code isCorrectToolForDrops(BlockState)} when deciding drops, while the
+     * two-argument form is only the Forge extension point. Both have to answer, otherwise the
+     * vanilla default of {@code false} wins and nothing drops.
+     */
+    @Override
+    public boolean isCorrectToolForDrops(BlockState state) {
+        return true;
+    }
+
     @Override
     public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
         return true;
