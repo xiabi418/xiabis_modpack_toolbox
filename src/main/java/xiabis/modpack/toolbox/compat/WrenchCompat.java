@@ -22,13 +22,26 @@ import xiabis.modpack.toolbox.util.ItemDelegates;
 
 /** Generic wrench support: a tag / class-name proxy item first, then block-state rotation. */
 public final class WrenchCompat {
-    private static final TagKey<Item> WRENCH_TAG =
-            TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation("c", "tools/wrench"));
-    private static final TagKey<Item> WRENCH_TAG_ALT =
-            TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation("c", "wrenches"));
+    /**
+     * Wrench tags. 1.20.1 mods register through Forge's namespaces rather than the newer {@code c:}
+     * convention, so both are consulted.
+     */
+    @SuppressWarnings("unchecked")
+    private static final TagKey<Item>[] WRENCH_TAGS = new TagKey[] {
+            TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation("forge", "tools/wrench")),
+            TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation("forge", "wrenches")),
+            TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation("c", "tools/wrench")),
+            TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation("c", "wrenches")),
+    };
 
     public static InteractionResult wrench(UseOnContext context) {
-        Item proxy = findProxy(WRENCH_TAG, WRENCH_TAG_ALT, "wrench", "screwdriver");
+        // Mods that handle wrenches through a static hook (AE2) must be called directly: a proxied
+        // item stack never reaches their handler.
+        InteractionResult hooked = HookedWrenches.tryWrench(context);
+        if (hooked.consumesAction()) {
+            return hooked;
+        }
+        Item proxy = findProxy(WRENCH_TAGS, "wrench", "screwdriver");
         if (proxy != null) {
             InteractionResult result = ItemDelegates.delegateOn(context, proxy);
             if (result.consumesAction()) {
@@ -56,18 +69,17 @@ public final class WrenchCompat {
 
     public static Item findProxy(String tagNamespace, String tagPath, String... nameKeywords) {
         return findProxy(
-                TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation(tagNamespace, tagPath)),
-                null,
+                new TagKey[] {TagKey.create(Registries.ITEM,
+                        new net.minecraft.resources.ResourceLocation(tagNamespace, tagPath))},
                 nameKeywords);
     }
 
-    private static Item findProxy(TagKey<Item> primary, TagKey<Item> secondary, String... nameKeywords) {
-        Item tagged = firstInTag(primary);
-        if (tagged == null && secondary != null) {
-            tagged = firstInTag(secondary);
-        }
-        if (tagged != null) {
-            return tagged;
+    private static Item findProxy(TagKey<Item>[] tags, String... nameKeywords) {
+        for (TagKey<Item> tag : tags) {
+            Item tagged = firstInTag(tag);
+            if (tagged != null) {
+                return tagged;
+            }
         }
         for (Item item : BuiltInRegistries.ITEM) {
             if (isForeign(item)) {
