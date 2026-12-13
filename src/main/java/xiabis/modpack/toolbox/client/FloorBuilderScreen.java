@@ -19,9 +19,14 @@ public final class FloorBuilderScreen extends AbstractContainerScreen<FloorBuild
     private static final String KEY = "menu.xiabis_modpack_toolbox.floor_builder.";
 
     /** Swatch geometry: 16 colours laid out as two rows of eight. */
-    private static final int SWATCH = 14;
-    private static final int SWATCH_GAP = 2;
+    private static final int SWATCH = 21;
+    private static final int SWATCH_GAP = 4;
     private static final int COLUMNS = 8;
+
+    private static final int PALETTE_LEFT = 12;
+    private static final int PALETTE_TOP = 32;
+    private static final int PALETTE_STRIDE = 64;
+    private static final int BUTTON_TOP = 150;
 
     private static final int[] BUTTON_IDS = {
             FloorBuilderMenu.GLOW, FloorBuilderMenu.SIZE, FloorBuilderMenu.REPLACE, FloorBuilderMenu.BUILD};
@@ -30,16 +35,14 @@ public final class FloorBuilderScreen extends AbstractContainerScreen<FloorBuild
     public FloorBuilderScreen(FloorBuilderMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         imageWidth = 220;
-        imageHeight = 240;
+        imageHeight = 250;
     }
 
     @Override
     protected void init() {
         super.init();
         // Rows: border palette, fill palette, then glow / size / replace / build.
-        int y = topPos + 22;
-        y += paletteHeight() + 12;
-        y += paletteHeight() + 12;
+        int y = topPos + BUTTON_TOP;
         for (int i = 0; i < BUTTON_IDS.length; i++) {
             final int id = BUTTON_IDS[i];
             buttons[i] = addRenderableWidget(Button.builder(label(id), button -> {
@@ -55,7 +58,7 @@ public final class FloorBuilderScreen extends AbstractContainerScreen<FloorBuild
     }
 
     private int paletteTop(int row) {
-        return topPos + 22 + row * (paletteHeight() + 12);
+        return topPos + PALETTE_TOP + row * PALETTE_STRIDE;
     }
 
     @Override
@@ -80,7 +83,7 @@ public final class FloorBuilderScreen extends AbstractContainerScreen<FloorBuild
     private int swatchAt(int row, double mouseX, double mouseY) {
         int top = paletteTop(row);
         for (int i = 0; i < DyeColor.values().length; i++) {
-            int x = leftPos + 10 + (i % COLUMNS) * (SWATCH + SWATCH_GAP);
+            int x = leftPos + PALETTE_LEFT + (i % COLUMNS) * (SWATCH + SWATCH_GAP);
             int y = top + (i / COLUMNS) * (SWATCH + SWATCH_GAP);
             if (mouseX >= x && mouseX < x + SWATCH && mouseY >= y && mouseY < y + SWATCH) {
                 return i;
@@ -128,7 +131,7 @@ public final class FloorBuilderScreen extends AbstractContainerScreen<FloorBuild
         int selected = menu.option(optionId);
         int top = paletteTop(row);
         for (int i = 0; i < DyeColor.values().length; i++) {
-            int x = leftPos + 10 + (i % COLUMNS) * (SWATCH + SWATCH_GAP);
+            int x = leftPos + PALETTE_LEFT + (i % COLUMNS) * (SWATCH + SWATCH_GAP);
             int y = top + (i / COLUMNS) * (SWATCH + SWATCH_GAP);
             graphics.fill(x, y, x + SWATCH, y + SWATCH, 0xFF000000 | DyeColor.byId(i).getTextColor());
             // A bright frame marks the active colour. 1.20.1 has no renderOutline, so draw the
@@ -149,6 +152,6 @@ public final class FloorBuilderScreen extends AbstractContainerScreen<FloorBuild
                 10, 20, 0xA0A0A0, false);
         graphics.drawString(font, Component.translatable(KEY + "fill",
                 Component.translatable("color.minecraft." + DyeColor.byId(menu.option(FloorBuilderMenu.FILL)).getName())),
-                10, 20 + paletteHeight() + 12, 0xA0A0A0, false);
+                10, PALETTE_TOP + PALETTE_STRIDE - 12, 0xA0A0A0, false);
     }
 }
