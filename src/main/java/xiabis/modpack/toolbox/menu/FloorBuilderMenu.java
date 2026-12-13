@@ -23,6 +23,15 @@ import xiabis.modpack.toolbox.registry.ModMenus;
 
 public final class FloorBuilderMenu extends AbstractContainerMenu {
     public static final int BORDER = 0, FILL = 1, GLOW = 2, SIZE = 3, REPLACE = 4, BUILD = 5;
+
+    /** Colour picks are encoded above the plain button ids: row * 16 + colour index. */
+    private static final int COLOR_BASE = 100;
+    private static final int COLOR_ROW_STRIDE = 16;
+
+    /** Button id that selects one specific dye colour for the given row. */
+    public static int colorButton(int row, int colorIndex) {
+        return COLOR_BASE + row * COLOR_ROW_STRIDE + colorIndex;
+    }
     private final SimpleContainerData options = new SimpleContainerData(BUILD);
     private final BlockPos origin;
     private final Level openedLevel;
@@ -48,6 +57,15 @@ public final class FloorBuilderMenu extends AbstractContainerMenu {
     @Override
     public boolean clickMenuButton(Player player, int id) {
         if (!(player instanceof ServerPlayer serverPlayer) || !stillValid(player) || !player.getAbilities().mayBuild) return false;
+        if (id >= COLOR_BASE) {
+            int encoded = id - COLOR_BASE;
+            int row = encoded / COLOR_ROW_STRIDE;
+            int color = encoded % COLOR_ROW_STRIDE;
+            if (row > FILL || color >= DyeColor.values().length) return false;
+            // An explicit pick, so the palette keeps showing the chosen colour.
+            options.set(row, color);
+            return true;
+        }
         switch (id) {
             case BORDER, FILL -> options.set(id, (option(id) + 1) % DyeColor.values().length);
             case SIZE -> options.set(id, (option(id) + 1) % 3);
