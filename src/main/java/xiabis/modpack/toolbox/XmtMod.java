@@ -12,6 +12,7 @@ import xiabis.modpack.toolbox.network.ModNetwork;
 import xiabis.modpack.toolbox.registry.ModBlockEntities;
 import xiabis.modpack.toolbox.registry.ModBlocks;
 import xiabis.modpack.toolbox.registry.ModItems;
+import xiabis.modpack.toolbox.registry.ModEnchantments;
 import xiabis.modpack.toolbox.registry.ModMenus;
 import xiabis.modpack.toolbox.registry.ModPotions;
 import xiabis.modpack.toolbox.registry.ModRecipes;
@@ -36,6 +37,7 @@ public class XmtMod {
         ModItems.ITEMS.register(modBus);
         ModItems.CREATIVE_TABS.register(modBus);
         ModPotions.POTIONS.register(modBus);
+        ModEnchantments.ENCHANTMENTS.register(modBus);
         ModRecipes.RECIPE_SERIALIZERS.register(modBus);
         ModRecipes.RECIPE_TYPES.register(modBus);
         ModNetwork.register();

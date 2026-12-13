@@ -265,5 +265,7 @@
   "gui.xiabis_modpack_toolbox.nuclear_fuel.speed_tooltip": "输入 1–%s mB/t，回车或点击应用；调速保留进度，每批耗料与电耗相同",
   "gui.xiabis_modpack_toolbox.nuclear_fuel.control.17": "应用输入的生产速度，保留当前进度",
   "gui.xiabis_modpack_toolbox.nuclear_fuel.control.18": "设置为默认 1000 mB/t",
-  "gui.xiabis_modpack_toolbox.nuclear_fuel.control.19": "设置为最大 10000 mB/t"
+  "gui.xiabis_modpack_toolbox.nuclear_fuel.control.19": "设置为最大 10000 mB/t",
+  "enchantment.xiabis_modpack_toolbox.unbreakable": "无法破坏",
+  "enchantment.xiabis_modpack_toolbox.unbreakable.desc": "物品永不损耗耐久"
 }
