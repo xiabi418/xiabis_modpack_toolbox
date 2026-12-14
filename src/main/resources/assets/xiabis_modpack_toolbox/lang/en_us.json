@@ -264,5 +264,6 @@
   "gui.xiabis_modpack_toolbox.nuclear_fuel.speed_tooltip": "Enter 1–%s mB/t, then press Enter or Apply; retains progress and batch inputs/energy",
   "gui.xiabis_modpack_toolbox.nuclear_fuel.control.17": "Apply the entered production rate, retaining progress",
   "gui.xiabis_modpack_toolbox.nuclear_fuel.control.18": "Set the default rate of 1000 mB/t",
-  "gui.xiabis_modpack_toolbox.nuclear_fuel.control.19": "Set the maximum rate of 10000 mB/t"
+  "gui.xiabis_modpack_toolbox.nuclear_fuel.control.19": "Set the maximum rate of 10000 mB/t",
+  "enchantment.xiabis_modpack_toolbox.unbreakable": "Unbreakable"
 }

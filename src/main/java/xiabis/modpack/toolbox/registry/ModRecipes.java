@@ -26,6 +26,10 @@ public final class ModRecipes {
     public static final Supplier<xiabis.modpack.toolbox.crafting.NuclearFuelRecipe.Serializer> NUCLEAR_FUEL_SERIALIZER =
             RECIPE_SERIALIZERS.register("nuclear_fuel", xiabis.modpack.toolbox.crafting.NuclearFuelRecipe.Serializer::new);
 
+    public static final Supplier<xiabis.modpack.toolbox.crafting.UnbreakableBookRecipe.Serializer> UNBREAKABLE_BOOK =
+            RECIPE_SERIALIZERS.register("unbreakable_book",
+                    xiabis.modpack.toolbox.crafting.UnbreakableBookRecipe.Serializer::new);
+
     private ModRecipes() {
     }
 }

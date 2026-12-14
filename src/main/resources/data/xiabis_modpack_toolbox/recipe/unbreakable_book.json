@@ -1,0 +1,28 @@
+{
+  "type": "xiabis_modpack_toolbox:unbreakable_book",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    [
+      {
+        "item": "xiabis_modpack_toolbox:omni_tool"
+      },
+      {
+        "item": "xiabis_modpack_toolbox:omni_weapon"
+      }
+    ]
+  ],
+  "result": {
+    "id": "minecraft:enchanted_book",
+    "count": 1,
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "xiabis_modpack_toolbox:unbreakable": 1
+        }
+      }
+    }
+  }
+}
