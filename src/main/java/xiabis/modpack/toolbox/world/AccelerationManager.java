@@ -36,6 +36,10 @@ public final class AccelerationManager {
         }
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity != null) {
+            // AE2 machines work from the grid tick, not from a block entity ticker.
+            if (xiabis.modpack.toolbox.compat.Ae2Acceleration.isAccelerable(blockEntity)) {
+                return true;
+            }
             return tickerFor(level, state, blockEntity) != null;
         }
         return state.isRandomlyTicking();
@@ -86,6 +90,11 @@ public final class AccelerationManager {
         BlockState state = level.getBlockState(pos);
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity != null) {
+            // AE2 machines advance through the grid tick; calling tickingRequest is what the grid
+            // itself would do, so the machine speeds up exactly as if the world ran faster.
+            if (xiabis.modpack.toolbox.compat.Ae2Acceleration.accelerate(level, pos, blockEntity, times)) {
+                return;
+            }
             BlockEntityTicker<BlockEntity> ticker = tickerFor(level, state, blockEntity);
             if (ticker == null) {
                 return;
