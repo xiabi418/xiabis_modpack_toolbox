@@ -31,11 +31,15 @@ public final class ModBlocks {
     public static final RegistryObject<Block> TIME_LAYER = registerBlock("time_layer", Block::new,
             BlockBehaviour.Properties.of().noCollission().noOcclusion().strength(-1.0F, 3_600_000.0F)
                     .noLootTable().isViewBlocking((state, level, pos) -> false)
-                    .isSuffocating((state, level, pos) -> false));
+                    .isSuffocating((state, level, pos) -> false)
+                    // Purely a technical barrier; it must stay invisible on maps.
+                    .mapColor(net.minecraft.world.level.material.MapColor.NONE));
 
     public static final RegistryObject<Block> COMPRESSED_CONDENSER = ModList.get().isLoaded("ae2")
             ? registerBlock("compressed_condenser", CompressedCondenserBlock::new,
-                    BlockBehaviour.Properties.of().strength(4.0F, 9.0F).requiresCorrectToolForDrops().noOcclusion())
+                    BlockBehaviour.Properties.of().strength(4.0F, 9.0F)
+                            .requiresCorrectToolForDrops().noOcclusion()
+                            .mapColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA))
             : null;
 
     public static final RegistryObject<OmniGeneratorBlock> OMNI_GENERATOR = registerBlock("omni_generator",
@@ -62,7 +66,8 @@ public final class ModBlocks {
             "end_teleport", DimensionTeleportBlock::new, machineProperties());
     public static final RegistryObject<ReturnDimensionBlock> RETURN_DIMENSION = registerBlock(
             "return_dimension", ReturnDimensionBlock::new,
-            BlockBehaviour.Properties.of().strength(-1.0F, 3_600_000.0F).noLootTable().noOcclusion());
+            BlockBehaviour.Properties.of().strength(-1.0F, 3_600_000.0F).noLootTable().noOcclusion()
+                    .mapColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA));
 
     public static final Map<DyeColor, RegistryObject<PolishedConcreteBlock>> POLISHED_CONCRETE = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, RegistryObject<PolishedConcreteBlock>> GLOWING_POLISHED_CONCRETE = new EnumMap<>(DyeColor.class);
@@ -71,18 +76,29 @@ public final class ModBlocks {
         for (DyeColor color : DyeColor.values()) {
             String name = color.getName();
             POLISHED_CONCRETE.put(color, registerBlock(name + "_polished_concrete",
-                    properties -> new PolishedConcreteBlock(properties, color, false), concreteProperties()));
+                    properties -> new PolishedConcreteBlock(properties, color, false),
+                    concreteProperties(color)));
             GLOWING_POLISHED_CONCRETE.put(color, registerBlock("glowing_" + name + "_polished_concrete",
-                    properties -> new PolishedConcreteBlock(properties, color, true), concreteProperties()));
+                    properties -> new PolishedConcreteBlock(properties, color, true),
+                    concreteProperties(color)));
         }
     }
 
+    /** Machines and functional blocks share one map colour so they stand out on a map. */
     private static BlockBehaviour.Properties machineProperties() {
-        return BlockBehaviour.Properties.of().strength(4.0F, 9.0F).requiresCorrectToolForDrops().noOcclusion();
+        return BlockBehaviour.Properties.of().strength(4.0F, 9.0F)
+                .requiresCorrectToolForDrops().noOcclusion()
+                .mapColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA);
     }
 
-    private static BlockBehaviour.Properties concreteProperties() {
-        return BlockBehaviour.Properties.of().strength(1.8F, 6.0F).requiresCorrectToolForDrops();
+    /**
+     * Vanilla concrete's map colour, so a polished block shows the same tint on maps and minimap
+     * mods as the concrete it is made from. Without an explicit map colour the block falls back to
+     * {@code MapColor.NONE}, which renders as transparent.
+     */
+    private static BlockBehaviour.Properties concreteProperties(DyeColor color) {
+        return BlockBehaviour.Properties.of().strength(1.8F, 6.0F)
+                .requiresCorrectToolForDrops().mapColor(color.getMapColor());
     }
 
     private ModBlocks() {
