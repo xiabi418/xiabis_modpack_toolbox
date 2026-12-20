@@ -95,6 +95,11 @@ public final class ModItems {
     }
 
     /** Upgrade card that doubles the generator's internal energy buffer per card. */
+    /** Smithing template that turns any tool unbreakable; the tool itself is kept. */
+    public static final DeferredItem<Item> TENACITY_UPGRADE_SMITHING_TEMPLATE =
+            ITEMS.registerItem("tenacity_upgrade_smithing_template", Item::new,
+                    new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+
     public static final DeferredItem<Item> INFINITE_STORAGE_COMPONENT = ModList.get().isLoaded("ae2")
             ? ITEMS.registerItem("infinite_storage_component", Item::new, new Item.Properties().stacksTo(64).rarity(Rarity.EPIC)) : null;
     public static final DeferredItem<Item> INFINITY_BUILD_MATERIALS_CELL = ModList.get().isLoaded("ae2")
@@ -162,6 +167,8 @@ public final class ModItems {
                         if (COMPRESSED_CONDENSER_ITEM != null) {
                             output.accept(COMPRESSED_CONDENSER_ITEM.get());
                         }
+
+                        output.accept(TENACITY_UPGRADE_SMITHING_TEMPLATE.get());
 
                         if (INFINITE_STORAGE_COMPONENT != null) {
                             output.accept(INFINITE_STORAGE_COMPONENT.get());

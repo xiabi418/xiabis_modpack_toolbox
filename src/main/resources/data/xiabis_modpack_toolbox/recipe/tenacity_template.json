@@ -1,0 +1,19 @@
+{
+  "type": "xiabis_modpack_toolbox:tenacity_template",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "xiabis_modpack_toolbox:omni_tool"
+    },
+    {
+      "item": "minecraft:iron_block"
+    },
+    {
+      "item": "minecraft:iron_block"
+    }
+  ],
+  "result": {
+    "id": "xiabis_modpack_toolbox:tenacity_upgrade_smithing_template",
+    "count": 1
+  }
+}
