@@ -265,6 +265,5 @@
   "gui.xiabis_modpack_toolbox.nuclear_fuel.control.17": "Apply the entered production rate, retaining progress",
   "gui.xiabis_modpack_toolbox.nuclear_fuel.control.18": "Set the default rate of 1000 mB/t",
   "gui.xiabis_modpack_toolbox.nuclear_fuel.control.19": "Set the maximum rate of 10000 mB/t",
-  "enchantment.xiabis_modpack_toolbox.unbreakable": "Unbreakable",
-  "enchantment.xiabis_modpack_toolbox.unbreakable.desc": "The item never loses durability"
+  "item.xiabis_modpack_toolbox.tenacity_upgrade_smithing_template": "Tenacity Upgrade Smithing Template"
 }

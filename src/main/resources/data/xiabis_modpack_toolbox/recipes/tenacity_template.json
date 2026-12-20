@@ -1,0 +1,6 @@
+{
+  "type": "xiabis_modpack_toolbox:tenacity_template",
+  "tool": {"item": "xiabis_modpack_toolbox:omni_tool"},
+  "block": {"item": "minecraft:iron_block"},
+  "block_count": 2
+}

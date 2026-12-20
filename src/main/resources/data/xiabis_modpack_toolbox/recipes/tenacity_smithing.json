@@ -1,0 +1,5 @@
+{
+  "type": "xiabis_modpack_toolbox:tenacity_smithing",
+  "template": {"item": "xiabis_modpack_toolbox:tenacity_upgrade_smithing_template"},
+  "addition": {"item": "minecraft:iron_ingot"}
+}

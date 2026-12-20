@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "xiabis_modpack_toolbox:item/tenacity_upgrade_smithing_template"
+  }
+}
