@@ -106,6 +106,12 @@ public final class ModItems {
 
     /** Upgrade card that doubles the generator's internal energy buffer per card. */
     /** Smithing template that makes any item unbreakable; the item itself is kept. */
+    /** Places the 3x3x3 generator. */
+    public static final RegistryObject<Item> BIG_OMNI_GENERATOR_ITEM = registerItem("big_omni_generator",
+            properties -> new net.minecraft.world.item.BlockItem(
+                    xiabis.modpack.toolbox.registry.ModBlocks.BIG_OMNI_GENERATOR.get(), properties),
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+
     public static final RegistryObject<Item> TENACITY_UPGRADE_SMITHING_TEMPLATE =
             registerItem("tenacity_upgrade_smithing_template", Item::new,
                     new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
@@ -177,6 +183,7 @@ public final class ModItems {
                             output.accept(COMPRESSED_CONDENSER_ITEM.get());
                         }
 
+                        output.accept(BIG_OMNI_GENERATOR_ITEM.get());
                         output.accept(TENACITY_UPGRADE_SMITHING_TEMPLATE.get());
 
                         if (INFINITE_STORAGE_COMPONENT != null) {

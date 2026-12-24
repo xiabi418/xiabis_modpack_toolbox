@@ -42,6 +42,20 @@ public final class ModBlocks {
                             .mapColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA))
             : null;
 
+    /** 3x3x3 generator core; the fill cells are created at placement time. */
+    public static final RegistryObject<xiabis.modpack.toolbox.block.BigOmniGeneratorBlock> BIG_OMNI_GENERATOR =
+            registerBlock("big_omni_generator", xiabis.modpack.toolbox.block.BigOmniGeneratorBlock::new,
+                    BlockBehaviour.Properties.of().strength(4.0F, 9.0F)
+                            .requiresCorrectToolForDrops().noOcclusion()
+                            .mapColor(net.minecraft.world.level.material.MapColor.COLOR_MAGENTA));
+
+    /** Invisible filler cells of the 3x3x3 generator. */
+    public static final RegistryObject<xiabis.modpack.toolbox.block.BigGeneratorFillBlock> BIG_GENERATOR_FILL =
+            registerBlock("big_generator_fill", xiabis.modpack.toolbox.block.BigGeneratorFillBlock::new,
+                    BlockBehaviour.Properties.of().strength(-1.0F, 3_600_000.0F)
+                            .noLootTable().noOcclusion().noCollission()
+                            .mapColor(net.minecraft.world.level.material.MapColor.NONE));
+
     public static final RegistryObject<OmniGeneratorBlock> OMNI_GENERATOR = registerBlock("omni_generator",
             OmniGeneratorBlock::new, machineProperties());
     public static final RegistryObject<xiabis.modpack.toolbox.block.NuclearFuelBlock> NUCLEAR_FUEL = ModList.get().isLoaded("mekanism")

@@ -265,5 +265,7 @@
   "gui.xiabis_modpack_toolbox.nuclear_fuel.control.17": "Apply the entered production rate, retaining progress",
   "gui.xiabis_modpack_toolbox.nuclear_fuel.control.18": "Set the default rate of 1000 mB/t",
   "gui.xiabis_modpack_toolbox.nuclear_fuel.control.19": "Set the maximum rate of 10000 mB/t",
-  "item.xiabis_modpack_toolbox.tenacity_upgrade_smithing_template": "Tenacity Upgrade Smithing Template"
+  "item.xiabis_modpack_toolbox.tenacity_upgrade_smithing_template": "Tenacity Upgrade Smithing Template",
+  "block.xiabis_modpack_toolbox.big_omni_generator": "Large Universal Generator",
+  "block.xiabis_modpack_toolbox.big_omni_generator.no_space": "Not enough space for a 3x3x3 structure"
 }

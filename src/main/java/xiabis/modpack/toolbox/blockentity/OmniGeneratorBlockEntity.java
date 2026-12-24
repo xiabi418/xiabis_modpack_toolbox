@@ -54,7 +54,7 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
     private static final Predicate<FluidStack> LAVA = stack ->
             !stack.isEmpty() && stack.getFluid().isSame(Fluids.LAVA);
 
-    private final ItemStackHandler fuel = new ItemStackHandler(FUEL_SLOTS) {
+    protected final ItemStackHandler fuel = new ItemStackHandler(FUEL_SLOTS) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return isFuelItem(stack);
@@ -71,7 +71,7 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
         }
     };
 
-    private final ItemStackHandler cards = new ItemStackHandler(2) {
+    protected final ItemStackHandler cards = new ItemStackHandler(2) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return slot == 0 ? stack.is(ModItems.ENERGY_CARD.get()) : stack.is(ModItems.SPEED_CARD.get());
@@ -88,26 +88,32 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
         }
     };
 
-    private final FluidTank tank = new FluidTank(TANK_CAPACITY, LAVA) {
+    protected final FluidTank tank = new FluidTank(tankCapacity(), LAVA) {
         @Override
         protected void onContentsChanged() {
             setChanged();
         }
     };
 
-    private final GeneratorEnergyStorage energy = new GeneratorEnergyStorage();
-    private final GeneratorFaceMode[] faces = {
+    protected final GeneratorEnergyStorage energy = new GeneratorEnergyStorage();
+    protected final GeneratorFaceMode[] faces = {
             GeneratorFaceMode.INPUT_FLUID, GeneratorFaceMode.INPUT_ITEM, GeneratorFaceMode.OUTPUT_ENERGY,
             GeneratorFaceMode.BOTH, GeneratorFaceMode.OUTPUT_ENERGY, GeneratorFaceMode.INPUT_FLUID
     };
-    private GeneratorEnergyType energyType = GeneratorEnergyType.FE;
-    private boolean activeInput = true;
-    private boolean activeOutput = true;
-    private int burnTime;
-    private int burnTotal;
+    protected GeneratorEnergyType energyType = GeneratorEnergyType.FE;
+    protected boolean activeInput = true;
+    protected boolean activeOutput = true;
+    protected int burnTime;
+    protected int burnTotal;
 
     public OmniGeneratorBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.OMNI_GENERATOR.get(), pos, state);
+        this(ModBlockEntities.OMNI_GENERATOR.get(), pos, state);
+    }
+
+    /** Lets a subclass reuse the whole fuel, card and energy pipeline with its own block entity type. */
+    protected OmniGeneratorBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type,
+            BlockPos pos, BlockState state) {
+        super(type, pos, state);
     }
 
     // ------------------------------------------------------------------ configuration access
@@ -180,6 +186,11 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
 
     public int speedCards() {
         return cards.getStackInSlot(1).getCount();
+    }
+
+    /** Tank size in mB; subclasses scale it. */
+    protected int tankCapacity() {
+        return TANK_CAPACITY;
     }
 
     /** Total FE the internal buffer can hold: 10 240 FE per cache card, linear. */

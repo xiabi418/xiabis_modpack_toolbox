@@ -25,6 +25,18 @@ public final class ModBlockEntities {
                     CompressedCondenserBlockEntity::new, ModBlocks.COMPRESSED_CONDENSER.get()).build(null))
             : null;
 
+    public static final RegistryObject<BlockEntityType<xiabis.modpack.toolbox.blockentity.BigGeneratorFillBlockEntity>> BIG_GENERATOR_FILL =
+            BLOCK_ENTITIES.register("big_generator_fill", () -> BlockEntityType.Builder
+                    .of(xiabis.modpack.toolbox.blockentity.BigGeneratorFillBlockEntity::new,
+                            ModBlocks.BIG_GENERATOR_FILL.get())
+                    .build(null));
+
+    public static final RegistryObject<BlockEntityType<xiabis.modpack.toolbox.blockentity.BigOmniGeneratorBlockEntity>> BIG_OMNI_GENERATOR =
+            BLOCK_ENTITIES.register("big_omni_generator", () -> BlockEntityType.Builder
+                    .of(xiabis.modpack.toolbox.blockentity.BigOmniGeneratorBlockEntity::new,
+                            ModBlocks.BIG_OMNI_GENERATOR.get())
+                    .build(null));
+
     public static final RegistryObject<BlockEntityType<OmniGeneratorBlockEntity>> OMNI_GENERATOR =
             BLOCK_ENTITIES.register("omni_generator", () -> BlockEntityType.Builder
                     .of(OmniGeneratorBlockEntity::new, ModBlocks.OMNI_GENERATOR.get())
