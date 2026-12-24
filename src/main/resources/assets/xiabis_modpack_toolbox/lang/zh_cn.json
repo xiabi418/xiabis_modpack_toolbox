@@ -266,5 +266,7 @@
   "gui.xiabis_modpack_toolbox.nuclear_fuel.control.17": "应用输入的生产速度，保留当前进度",
   "gui.xiabis_modpack_toolbox.nuclear_fuel.control.18": "设置为默认 1000 mB/t",
   "gui.xiabis_modpack_toolbox.nuclear_fuel.control.19": "设置为最大 10000 mB/t",
-  "item.xiabis_modpack_toolbox.tenacity_upgrade_smithing_template": "坚韧升级锻造模板"
+  "item.xiabis_modpack_toolbox.tenacity_upgrade_smithing_template": "坚韧升级锻造模板",
+  "block.xiabis_modpack_toolbox.big_omni_generator": "大型通用发电机",
+  "block.xiabis_modpack_toolbox.big_omni_generator.no_space": "空间不足，无法放置 3×3×3 结构"
 }

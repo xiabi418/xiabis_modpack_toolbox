@@ -85,6 +85,27 @@ public class XmtMod {
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,
                 ModBlockEntities.OMNI_GENERATOR.get(),
                 (generator, side) -> generator.energyHandler(side));
+        // The 3x3x3 generator answers for its own cell and forwards from the 26 fill cells, so pipes
+        // can connect to the three interface cells rather than only the middle one.
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.BIG_OMNI_GENERATOR.get(),
+                (generator, side) -> generator.itemHandler(side));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
+                ModBlockEntities.BIG_OMNI_GENERATOR.get(),
+                (generator, side) -> generator.fluidHandler(side));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.BIG_OMNI_GENERATOR.get(),
+                (generator, side) -> generator.energyHandler(side));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.BIG_GENERATOR_FILL.get(),
+                (fill, side) -> fill.core() == null ? null : fill.core().itemHandler(side));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
+                ModBlockEntities.BIG_GENERATOR_FILL.get(),
+                (fill, side) -> fill.core() == null ? null : fill.core().fluidHandler(side));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.BIG_GENERATOR_FILL.get(),
+                (fill, side) -> fill.core() == null ? null : fill.core().energyHandler(side));
+
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,
                 ModBlockEntities.OMNI_BATTERY.get(),
                 (battery, side) -> battery.energyHandler(side));
