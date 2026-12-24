@@ -70,7 +70,8 @@ public class BigGeneratorFillBlock extends Block implements EntityBlock {
             BlockEntity blockEntity = level.getBlockEntity(core);
             if (blockEntity instanceof xiabis.modpack.toolbox.blockentity.BigOmniGeneratorBlockEntity generator
                     && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
-                serverPlayer.openMenu(generator);
+                // The menu is built for the core position, so pass the core, not the clicked cell.
+                net.minecraftforge.network.NetworkHooks.openScreen(serverPlayer, generator, core);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

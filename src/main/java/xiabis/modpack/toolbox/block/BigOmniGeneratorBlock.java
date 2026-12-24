@@ -87,8 +87,7 @@ public class BigOmniGeneratorBlock extends BaseEntityBlock {
             }
             return;
         }
-        for (BlockPos cell : BlockPos.betweenClosed(pos.offset(-RADIUS, -RADIUS, -RADIUS),
-                pos.offset(RADIUS, RADIUS, RADIUS))) {
+        for (BlockPos cell : BlockPos.betweenClosed(minCell(pos), maxCell(pos))) {
             if (cell.equals(pos)) {
                 continue;
             }
@@ -101,10 +100,26 @@ public class BigOmniGeneratorBlock extends BaseEntityBlock {
         }
     }
 
-    /** True when every cell of the 3x3x3 volume is replaceable and inside loaded chunks. */
+    /**
+     * True when every cell of the 3x3x3 volume is replaceable and inside loaded chunks.
+     *
+     * <p>The core is the middle cell, so the volume reaches one block below it. Placing on the ground
+     * would therefore always fail, because the ground is solid. The volume is checked one block up
+     * instead: {@link #placeCore} puts the core there, leaving the bottom layer resting on the block
+     * the player clicked.
+     */
+    /** Lowest corner of the structure; the core is the top-centre cell. */
+    public static BlockPos minCell(BlockPos core) {
+        return core.offset(-RADIUS, -2 * RADIUS, -RADIUS);
+    }
+
+    /** Highest corner of the structure. */
+    public static BlockPos maxCell(BlockPos core) {
+        return core.offset(RADIUS, 0, RADIUS);
+    }
+
     public static boolean canExpand(Level level, BlockPos core) {
-        for (BlockPos cell : BlockPos.betweenClosed(core.offset(-RADIUS, -RADIUS, -RADIUS),
-                core.offset(RADIUS, RADIUS, RADIUS))) {
+        for (BlockPos cell : BlockPos.betweenClosed(minCell(core), maxCell(core))) {
             if (cell.equals(core)) {
                 continue;
             }
@@ -119,12 +134,21 @@ public class BigOmniGeneratorBlock extends BaseEntityBlock {
         return true;
     }
 
+    /**
+     * The core is the top-centre cell of the structure, so the machine grows downwards from the
+     * block the player placed. That keeps the clicked block as the top of the machine and avoids
+     * needing space below the ground, which is what made placement fail before.
+     */
+    public static int coreOffsetY() {
+        return RADIUS;
+    }
+
     /** Finds the core from any cell of the structure, or null when the structure is incomplete. */
     public static BlockPos findCore(Level level, BlockPos cell, Direction facing) {
         // The core is the cell whose neighbours include the fill block; a scan of the 3x3x3 volume
         // around the clicked cell is enough because the structure is small.
-        for (BlockPos candidate : BlockPos.betweenClosed(cell.offset(-RADIUS, -RADIUS, -RADIUS),
-                cell.offset(RADIUS, RADIUS, RADIUS))) {
+        for (BlockPos candidate : BlockPos.betweenClosed(cell.offset(-RADIUS, -2 * RADIUS, -RADIUS),
+                cell.offset(RADIUS, 2 * RADIUS, RADIUS))) {
             if (level.getBlockState(candidate).is(ModBlocks.BIG_OMNI_GENERATOR.get())) {
                 return candidate.immutable();
             }
@@ -138,8 +162,7 @@ public class BigOmniGeneratorBlock extends BaseEntityBlock {
         if (core == null) {
             return;
         }
-        for (BlockPos target : BlockPos.betweenClosed(core.offset(-RADIUS, -RADIUS, -RADIUS),
-                core.offset(RADIUS, RADIUS, RADIUS))) {
+        for (BlockPos target : BlockPos.betweenClosed(minCell(core), maxCell(core))) {
             BlockState state = level.getBlockState(target);
             if (state.is(ModBlocks.BIG_GENERATOR_FILL.get())) {
                 level.setBlock(target, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
@@ -165,7 +188,8 @@ public class BigOmniGeneratorBlock extends BaseEntityBlock {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity instanceof BigOmniGeneratorBlockEntity generator
                     && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
-                serverPlayer.openMenu(generator);
+                // openMenu alone sends no data; the client constructor needs the position.
+                net.minecraftforge.network.NetworkHooks.openScreen(serverPlayer, generator, pos);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

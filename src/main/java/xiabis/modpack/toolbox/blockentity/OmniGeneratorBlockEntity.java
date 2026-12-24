@@ -416,6 +416,7 @@ public class OmniGeneratorBlockEntity extends BlockEntity implements MenuProvide
         return new OmniGeneratorMenu(id, inventory, this);
     }
 
+
     // ------------------------------------------------------------------ persistence
 
     @Override
