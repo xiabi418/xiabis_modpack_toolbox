@@ -99,6 +99,10 @@ public class BigOmniGeneratorBlock extends BaseEntityBlock {
             if (cell.equals(pos)) {
                 continue;
             }
+            // Never overwrite solid ground under the machine.
+            if (!level.getBlockState(cell).canBeReplaced()) {
+                continue;
+            }
             level.setBlock(cell, ModBlocks.BIG_GENERATOR_FILL.get().defaultBlockState()
                     .setValue(BigGeneratorFillBlock.FACING, facing), Block.UPDATE_ALL);
         }
@@ -109,14 +113,14 @@ public class BigOmniGeneratorBlock extends BaseEntityBlock {
     }
 
     /** True when every cell of the 3x3x3 volume is replaceable and inside loaded chunks. */
-    /** Lowest corner of the structure; the core is the top-centre cell. */
+    /** Lowest corner of the structure; the core is the centre cell, matching the model. */
     public static BlockPos minCell(BlockPos core) {
-        return core.offset(-RADIUS, -2 * RADIUS, -RADIUS);
+        return core.offset(-RADIUS, -RADIUS, -RADIUS);
     }
 
     /** Highest corner of the structure. */
     public static BlockPos maxCell(BlockPos core) {
-        return core.offset(RADIUS, 0, RADIUS);
+        return core.offset(RADIUS, RADIUS, RADIUS);
     }
 
     public static boolean canExpand(Level level, BlockPos core) {
@@ -126,6 +130,11 @@ public class BigOmniGeneratorBlock extends BaseEntityBlock {
             }
             if (!level.isLoaded(cell)) {
                 return false;
+            }
+            // The bottom layer may sit inside the ground: the machine rests on the clicked block and
+            // that layer is simply not part of the visible structure.
+            if (cell.getY() == core.getY() - RADIUS && !level.getBlockState(cell).canBeReplaced()) {
+                continue;
             }
             BlockState state = level.getBlockState(cell);
             if (!state.canBeReplaced()) {
@@ -139,8 +148,8 @@ public class BigOmniGeneratorBlock extends BaseEntityBlock {
     public static BlockPos findCore(Level level, BlockPos cell, Direction facing) {
         // The core is the cell whose neighbours include the fill block; a scan of the 3x3x3 volume
         // around the clicked cell is enough because the structure is small.
-        for (BlockPos candidate : BlockPos.betweenClosed(cell.offset(-RADIUS, -2 * RADIUS, -RADIUS),
-                cell.offset(RADIUS, 2 * RADIUS, RADIUS))) {
+        for (BlockPos candidate : BlockPos.betweenClosed(cell.offset(-RADIUS, -RADIUS, -RADIUS),
+                cell.offset(RADIUS, RADIUS, RADIUS))) {
             if (level.getBlockState(candidate).is(ModBlocks.BIG_OMNI_GENERATOR.get())) {
                 return candidate.immutable();
             }
