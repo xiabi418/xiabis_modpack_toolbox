@@ -7,7 +7,7 @@
     "2": "xiabis_modpack_toolbox:block/big_omni_generator_front",
     "3": "xiabis_modpack_toolbox:block/big_omni_generator_side",
     "4": "xiabis_modpack_toolbox:block/big_omni_generator_top",
-    "particle": "big_omni_generator_back"
+    "particle": "xiabis_modpack_toolbox:block/big_omni_generator_back"
   },
   "elements": [
     {

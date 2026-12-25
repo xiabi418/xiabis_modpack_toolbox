@@ -203,7 +203,13 @@ public class OmniGeneratorMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return stillValid(ContainerLevelAccess.create(player.level(), pos), player, ModBlocks.OMNI_GENERATOR.get());
+        // The menu is shared by the small generator and the 3x3x3 machine, so accept either block
+        // rather than failing the check and letting the client close the screen immediately.
+        if (!stillValid(ContainerLevelAccess.create(player.level(), pos), player, ModBlocks.OMNI_GENERATOR.get())) {
+            return stillValid(ContainerLevelAccess.create(player.level(), pos), player,
+                    ModBlocks.BIG_OMNI_GENERATOR.get());
+        }
+        return true;
     }
 
     private record ClientState(OmniGeneratorBlockEntity generator, IItemHandler fuel, IItemHandler cards,

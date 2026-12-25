@@ -53,7 +53,7 @@ public final class ModBlocks {
     public static final RegistryObject<xiabis.modpack.toolbox.block.BigGeneratorFillBlock> BIG_GENERATOR_FILL =
             registerBlock("big_generator_fill", xiabis.modpack.toolbox.block.BigGeneratorFillBlock::new,
                     BlockBehaviour.Properties.of().strength(-1.0F, 3_600_000.0F)
-                            .noLootTable().noOcclusion().noCollission()
+                            .noLootTable().noOcclusion()
                             .mapColor(net.minecraft.world.level.material.MapColor.NONE));
 
     public static final RegistryObject<OmniGeneratorBlock> OMNI_GENERATOR = registerBlock("omni_generator",

@@ -50,6 +50,11 @@ public class BigOmniGeneratorBlock extends BaseEntityBlock {
     }
 
     @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+    }
+
+    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
     }
@@ -91,6 +96,10 @@ public class BigOmniGeneratorBlock extends BaseEntityBlock {
             if (cell.equals(pos)) {
                 continue;
             }
+            // Never overwrite solid ground under the machine.
+            if (!level.getBlockState(cell).canBeReplaced()) {
+                continue;
+            }
             level.setBlock(cell, ModBlocks.BIG_GENERATOR_FILL.get().defaultBlockState()
                     .setValue(BigGeneratorFillBlock.FACING, facing), Block.UPDATE_ALL);
         }
@@ -108,14 +117,14 @@ public class BigOmniGeneratorBlock extends BaseEntityBlock {
      * instead: {@link #placeCore} puts the core there, leaving the bottom layer resting on the block
      * the player clicked.
      */
-    /** Lowest corner of the structure; the core is the top-centre cell. */
+    /** Lowest corner of the structure; the core is the centre cell, matching the model. */
     public static BlockPos minCell(BlockPos core) {
-        return core.offset(-RADIUS, -2 * RADIUS, -RADIUS);
+        return core.offset(-RADIUS, -RADIUS, -RADIUS);
     }
 
     /** Highest corner of the structure. */
     public static BlockPos maxCell(BlockPos core) {
-        return core.offset(RADIUS, 0, RADIUS);
+        return core.offset(RADIUS, RADIUS, RADIUS);
     }
 
     public static boolean canExpand(Level level, BlockPos core) {
@@ -125,6 +134,11 @@ public class BigOmniGeneratorBlock extends BaseEntityBlock {
             }
             if (!level.isLoaded(cell)) {
                 return false;
+            }
+            // The bottom layer may sit inside the ground: the machine rests on the clicked block and
+            // that layer is simply not part of the visible structure.
+            if (cell.getY() == core.getY() - RADIUS && !level.getBlockState(cell).canBeReplaced()) {
+                continue;
             }
             BlockState state = level.getBlockState(cell);
             if (!state.canBeReplaced()) {
